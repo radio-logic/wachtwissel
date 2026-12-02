@@ -19,7 +19,7 @@
   --c-spo:#fff0b8; --c-spo-t:#6d5600; --c-site:#d2ecf7; --c-site-t:#0b4f69;
   --c-rw:#2b3640; --c-rw-t:#ffffff; --c-w:#16202a; --c-w-t:#ffd5d0;
   --c-abs:#e9edf1; --c-abs-t:#6f7d8b; --c-ev:#e6e0f7; --c-ev-t:#4b3b8f; --c-other:#e4e9ee; --c-other-t:#33414e;
-  --we:#e7ebef; --hol:#f6e9ea; --sel:#0f6e8c;
+  --we:#e7ebef; --hol:#f6e9ea; --sv:#eaf5ea; --sel:#0f6e8c;
   --shadow:0 10px 30px rgba(16,32,42,.18);
   --f-disp:"IBM Plex Sans Condensed","Arial Narrow",sans-serif;
   --f-body:"Source Sans 3","Segoe UI",system-ui,sans-serif;
@@ -33,7 +33,7 @@
   --c-spo:#423812; --c-spo-t:#ffe58a; --c-site:#123a4a; --c-site-t:#a9e2f7;
   --c-rw:#cfd8e0; --c-rw-t:#10171e; --c-w:#e3e9ef; --c-w-t:#9b1c12;
   --c-abs:#1d2730; --c-abs-t:#7f8e9b; --c-ev:#2b2547; --c-ev-t:#cbbff7; --c-other:#22303b; --c-other-t:#c5d0da;
-  --we:#121a21; --hol:#2a1a1d; --sel:#5cc3e0; --shadow:0 10px 30px rgba(0,0,0,.5); color-scheme:dark}}
+  --we:#121a21; --hol:#2a1a1d; --sv:#16241a; --sel:#5cc3e0; --shadow:0 10px 30px rgba(0,0,0,.5); color-scheme:dark}}
 :root[data-theme="dark"]{
   --bg:#0e141a; --panel:#151d25; --fg:#e3e9ef; --muted:#93a1ae; --line:#2a3642; --accent:#5cc3e0; --accent-soft:#16323d;
   --ok:#5fd194; --ok-soft:#173527; --warn:#f0b54a; --warn-soft:#3a2c12; --bad:#ff8a80; --bad-soft:#3d1b19;
@@ -42,7 +42,7 @@
   --c-spo:#423812; --c-spo-t:#ffe58a; --c-site:#123a4a; --c-site-t:#a9e2f7;
   --c-rw:#cfd8e0; --c-rw-t:#10171e; --c-w:#e3e9ef; --c-w-t:#9b1c12;
   --c-abs:#1d2730; --c-abs-t:#7f8e9b; --c-ev:#2b2547; --c-ev-t:#cbbff7; --c-other:#22303b; --c-other-t:#c5d0da;
-  --we:#121a21; --hol:#2a1a1d; --sel:#5cc3e0; --shadow:0 10px 30px rgba(0,0,0,.5); color-scheme:dark}
+  --we:#121a21; --hol:#2a1a1d; --sv:#16241a; --sel:#5cc3e0; --shadow:0 10px 30px rgba(0,0,0,.5); color-scheme:dark}
 body{background:var(--bg);color:var(--fg);font-family:var(--f-body);font-size:15px;line-height:1.45}
 button,select,input{font:inherit;color:inherit}
 .wrap{max-width:1600px;margin:0 auto;padding-block:20px 120px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));display:grid;gap:16px}
@@ -75,7 +75,7 @@ table.r th,table.r td{padding:0;text-align:center;border-bottom:1px solid var(--
 table.r thead th{position:sticky;top:0;background:var(--panel);font:600 11px var(--f-disp);color:var(--muted);padding:4px 0;z-index:3;min-width:42px;cursor:pointer;user-select:none}
 table.r thead th .st{display:block;margin:3px auto 0;width:22px;font:700 10px var(--f-mono);border-radius:3px;padding:1px 0}
 table.r thead th.selday{color:var(--accent);box-shadow:inset 0 -3px 0 var(--accent)}
-.we{background:var(--we)!important}.hol{background:var(--hol)!important}
+.we{background:var(--we)!important}.hol{background:var(--hol)!important}.sv{background:var(--sv)!important}
 table.r .nm{position:sticky;left:0;background:var(--panel);text-align:left;padding:0 8px;font:700 12px var(--f-mono);color:var(--accent);z-index:2;border-right:1px solid var(--line);width:58px;min-width:58px;max-width:58px;box-sizing:border-box}
 table.r thead .nm{z-index:4;cursor:default}
 table.r .nm small{display:block;font:500 9px var(--f-body);color:var(--muted)}
@@ -84,7 +84,7 @@ tr.day td{border-bottom:0}
 tr.eve td{padding-bottom:2px}
 td.c{height:30px;cursor:pointer;position:relative}
 td.c.selday{background:var(--accent-soft)}
-td.c.drop{box-shadow:inset 0 0 0 2px var(--accent)}
+td.c.drop{box-shadow:inset 0 0 0 2px var(--accent)}.cell.versch{box-shadow:0 0 0 2px #e6b800}td.c.nodrop,td.c.nok{position:relative;cursor:not-allowed}td.c.nodrop::after,td.c.nok::after{content:'';position:absolute;inset:0;pointer-events:none;background:repeating-linear-gradient(135deg,color-mix(in srgb,var(--bad) 38%,transparent) 0 3px,color-mix(in srgb,var(--bad) 8%,transparent) 3px 8px)}
 td.c.pick .cell,td.c.pick .empty{outline:2px solid var(--sel);outline-offset:-1px}
 .cell{display:block;margin:2px 1px;border-radius:3px;padding:2px 0;font-weight:700;line-height:1.1;min-height:14px}
 .cell .sub{display:block;font-size:9.5px;font-weight:600;opacity:1;margin-top:1px}
@@ -358,6 +358,41 @@ body.wisselonly{padding-bottom:0!important}
 .vchip{display:inline-flex;align-items:center;gap:4px;border:1px solid var(--line);border-radius:99px;padding:3px 10px;cursor:pointer;user-select:none}
 .vchip input{margin:0;accent-color:var(--bad)}
 .vchip.on{border-color:var(--bad);background:var(--bad-soft);color:var(--bad);text-decoration:line-through}
+/* Medspace-stand ophalen */
+.ms-ov{position:fixed;inset:0;z-index:200;background:rgba(14,20,26,.55);display:grid;place-items:center;padding:16px}
+.ms-ov[hidden]{display:none}
+.ms-box{background:var(--panel);color:var(--fg);border-radius:12px;box-shadow:var(--shadow);padding:18px 20px;width:min(680px,100%);max-height:calc(100vh - 32px);overflow:auto;display:grid;gap:10px;font-size:.92rem}
+.ms-kop{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.ms-kop h2{margin:0}
+.ms-box p{margin:0;line-height:1.45}
+.ms-stap{margin:0;padding-left:1.3em;line-height:1.5}
+.ms-lbl{display:grid;gap:4px;font-size:.88rem;color:var(--muted)}
+.ms-lbl textarea{font:12px var(--f-mono);border:1px solid var(--line);border-radius:6px;padding:6px 8px;background:var(--panel);color:var(--fg);resize:vertical}
+.ms-weg{font-size:.88rem;align-items:flex-start}
+.ms-lijst{display:grid;gap:6px;border-top:1px solid var(--line);padding-top:8px}
+.ms-maand{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;padding:4px 0;border-bottom:1px solid var(--line)}
+.ms-maand>.muted{flex:1;min-width:12em;font-size:.86rem}
+.ms-det{flex-basis:100%;font-size:.85rem;padding:2px 0 6px 26px}
+.ms-det ul{margin:2px 0 6px;padding-left:1.1em}
+.ms-det h4{margin:6px 0 0}
+.ms-verg{border:1px solid var(--line);border-radius:8px;padding:8px 10px}
+.ms-h3{margin:0 0 6px;font-size:1rem}
+.ms-tab{border-collapse:collapse;font-size:.86rem;width:100%}
+.ms-tab th,.ms-tab td{padding:3px 8px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
+.ms-tab th:first-child,.ms-tab td:first-child{text-align:left;white-space:normal}
+.ms-tab td.ms-beter{font-weight:700;color:var(--ok,#1a7f37)}
+.ms-det2{margin-top:6px;font-size:.86rem}
+.ms-det2 summary{cursor:pointer}
+.wu-cur td{background:var(--soft,rgba(127,127,127,.08));font-style:italic}
+.ms-cat{border:1px solid var(--line);border-radius:8px;padding:6px 10px 8px;display:grid;gap:3px;font-size:.9rem}
+.ms-cat legend{font-weight:700;padding:0 4px}
+.ws-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px}
+.ws-grid fieldset{border:1px solid var(--line);border-radius:8px;padding:6px 10px 8px;display:grid;gap:3px;font-size:.9rem;margin:0}
+.ws-grid legend{font-weight:700;padding:0 4px}
+.wzket{border:1px dashed var(--line);border-radius:8px;padding:8px 10px}
+.wzket summary{cursor:pointer;font-size:.9rem}
+.vchip.ochip input{accent-color:var(--accent)}
+.vchip.ochip.on{border-color:var(--accent);background:var(--accent-soft);color:inherit;text-decoration:none}
 
 </style>
 <style>
@@ -417,7 +452,7 @@ body.collega header .webbar .btn:not(#wbUit){display:none}
     <div id="tekBox" class="tekbox" hidden></div>
     <div id="wOpenBox" class="tekbox" hidden></div>
     <div class="scroll" id="gridWrap"><div class="state">Rooster laden…</div></div>
-    <div class="legend"><span>Bovenste rij: dagpost met RX-werklijst</span><span>Onderste rij: wacht</span><span>Rood kader: post die deze persoon volgens de regels niet doet</span><span>Oranje ?: aanwezig zonder verlof maar nog zonder post</span><span>Rood ZV/ZW: ziekte / zwangerschapsverlof</span><span>Kolomkop: rood = aantal tekorten (posten, kransen, ASO), blauw = aantal collega's zonder post, rode W = wacht niet ingevuld</span><span>Sleep een post op een andere om te wisselen, of naar de vuilnisbak om te wissen (op gsm: eerst even vasthouden)</span></div>
+    <div class="legend"><span>Bovenste rij: dagpost met RX-werklijst</span><span>Onderste rij: wacht</span><span>Rood kader: post die deze persoon volgens de regels niet doet</span><span>Oranje ?: aanwezig zonder verlof maar nog zonder post</span><span>Rood ZV/ZW: ziekte / zwangerschapsverlof</span><span>Kolomkop: rood = aantal tekorten (posten, kransen, ASO), blauw = aantal collega's zonder post, rode W = wacht niet ingevuld</span><span><i style="display:inline-block;width:.9em;height:.9em;background:var(--sv);border:1px solid var(--line);vertical-align:-1px"></i> Schoolvakantie</span><span><i style="display:inline-block;width:.9em;height:.9em;box-shadow:0 0 0 2px #e6b800;vertical-align:-1px"></i> Post verschoven van een andere dag</span><span>Sleep een post op een andere om te wisselen, of naar de vuilnisbak om te wissen (op gsm: eerst even vasthouden)</span></div>
   </section>
 
   <section id="v-aanvragen" hidden></section>
@@ -555,7 +590,7 @@ const WCODES=['WGE','WGV','WGZ','WGG','WGF','WZM','WZV','WZZ','WZG','WZF','W2'];
 const WNAMES={WGE:'Genk week',WGV:'Genk vrijdag',WGZ:'Genk zaterdag',WGG:'Genk zondag',WGF:'Genk feestdag',WZM:'ZMK week',WZV:'ZMK vrijdag',WZZ:'ZMK zaterdag',WZG:'ZMK zondag',WZF:'ZMK feestdag',W2:'2de wacht'};
 const OTHER={Adm:'Administratie',CON:'Consultatie / congres',UH:'UHasselt',Ext:'Extern',OPL:'Opleiding'};
 const SICK={ZV:'Ziekte',ZW:'Zwangerschapsverlof'};
-const ABS_FILL=['V08','V09','V10','E26','E25','ZV','ZW','CON','OPL','Ext','UH'];
+const ABS_FILL=['V08','V09','V10','E24','E25','E26','E27','E28','E29','E30','ZV','ZW','CON','OPL','Ext','UH'];
 const CAT_OF=c=>{
   if(!c) return '';
   if(c==='RW-') return 'rw';
@@ -609,6 +644,12 @@ const RX_EXCL=p=>pers[p]&&pers[p].rx!==undefined?pers[p].rx===false:(CFG.rx.uitg
 function mkey(){return `${curY}-${String(curM).padStart(2,'0')}`}
 function cellOf(p,d,key=mkey()){return ((months[key]||{}).cellen||{})[p]?.[d]||{}}
 function val(c,f){const v=c[f]; return v?v:''}
+function wdLangISO(x){if(!x) return ''; const [y,m,d]=x.split('-').map(Number); return `${wdOf(y,m,d)} ${d}/${m}`}
+/* competenties afdwingen (zoals in Medspace): een post kan niet bij iemand zonder die competentie (Instellingen → Postregels) */
+const compStrikt=()=>(regels.posten||{}).competentie_strikt!==false;
+function geenCompetentie(p,codes){return codes.filter(c=>c&&CFG.posten[c]&&!canDo(p,c))}
+function compWeiger(p,codes){const x=geenCompetentie(p,codes); if(!x.length||!compStrikt()) return false;
+  toast(`${p} heeft de competentie ${x.join(', ')} niet. Geef ${p} eerst die competentie (Instellingen → Radiologen), of kies iemand anders.`,'warn'); return true}
 function nmOf(c){return c.n==='-'?'':(c.n!==undefined&&c.n!==''?c.n:(c.d||''))}
 
 /* ---------- day status ---------- */
@@ -649,7 +690,7 @@ function renderGrid(){
     const b=document.getElementById('newMonth'); if(b) b.onclick=createMonth; return;
   }
   const n=dim(curY,curM); const days=[...Array(n)].map((_,i)=>i+1);
-  const cls=d=>(isHol(curY,curM,d)?'hol':(['za','zo'].includes(wdOf(curY,curM,d))?'we':''))+(d===selDay?' selday':'');
+  const cls=d=>(isHol(curY,curM,d)?'hol':(['za','zo'].includes(wdOf(curY,curM,d))?'we':(typeof schoolVak==='function'&&schoolVak(curY,curM,d)?'sv':'')))+(d===selDay?' selday':'');
   let h='<table class="r"><thead><tr><th class="nm">Rad.</th><th class="dp"></th>';
   for(const d of days){const s=dayStatus(d); const open=s.openPosts.length+s.openE.length+s.aso.length; const surplus=s.free.length;
     const tip=[s.openPosts.length?s.openPosts.length+' open posten':'',s.openW.length?s.openW.length+' open wachten':'',s.free.length?s.free.length+' zonder post: '+s.free.join(', '):'',s.openE.length?'kransen open: '+s.openE.join(', '):'',...s.aso].filter(Boolean).join(' · ')||'alles ingevuld';
@@ -669,7 +710,9 @@ function renderGrid(){
       if(code||nm){
         const conf=(code&&CFG.posten[code]&&!canDo(p,code))||(nm&&CFG.posten[nm]&&!canDo(p,nm));
         const sub=[]; if(fh==='NM') sub.push('<span class="half">NM ?</span>'); if(nm&&nm!==code) sub.push(code?nm:'nm '+nm); if(rxs[d][p]) sub.push('<span class="rx">RX'+rxs[d][p]+'</span>');
-        inner=`<span class="cell t-${CAT_OF(code||nm)}${conf?' conf':''}" title="${esc(cellTitle(code,nm))}">${code?esc(code):(fh==='VM'?'<span class="half">VM ?</span>':'—')}${sub.length?`<span class="sub">${sub.join(' ')}</span>`:''}</span>`;
+        const vsP=(c.vs||'').split('|'); const versch=vsP[0]&&(vsP[0]===code||vsP[0]===nm);
+        const vsT=versch?` · verschoven van ${wdLangISO(vsP[1])}`:'';
+        inner=`<span class="cell t-${CAT_OF(code||nm)}${conf?' conf':''}${versch?' versch':''}" title="${esc(cellTitle(code,nm)+vsT)}">${code?esc(code):(fh==='VM'?'<span class="half">VM ?</span>':'—')}${sub.length?`<span class="sub">${sub.join(' ')}</span>`:''}</span>`;
       }
       h+=`<td class="c ${cls(d)}${isPick(p,d,'d')?' pick':''}" data-p="${p}" data-d="${d}" data-s="d">${inner}</td>`;
     }
@@ -684,7 +727,7 @@ function renderGrid(){
   h+=asoRows(days,cls);
   h+='</tbody><tfoot><tr><td class="nm">RX #</td><td class="dp"></td>'+days.map(d=>`<td class="${cls(d)}">${Object.keys(rxs[d]).length||''}</td>`).join('')+'</tr></tfoot></table>';
   const st=wrap.scrollTop, sl=wrap.scrollLeft;
-  wrap.innerHTML=h; wrap.scrollTop=st; wrap.scrollLeft=sl;
+  wrap.innerHTML=h; wrap.scrollTop=st; wrap.scrollLeft=sl; if(typeof markeerGekozen==='function') markeerGekozen(); try{const vcJ=verlofCounts(); wrap.querySelectorAll('tr.day td.nm').forEach(td=>{const p=td.parentElement.nextElementSibling?.querySelector('td.c')?.dataset.p||td.closest('tr').querySelector('td.c')?.dataset.p; if(p) td.title=verlofTip(p,vcJ)})}catch(e){}
 }
 function cellTitle(code,nm){
   const nmName=c=>(CFG.posten[c]||{}).naam||OTHER[c]||c;
@@ -816,6 +859,7 @@ function assign(code,p,d,slot){
   } else {
     let c=code;
     if(code==='VERLOF') c=LEAVE[regimeFor(p,curY)];
+    if(compWeiger(p,[c])) return;
     const single=CFG.posten[c]&&(s.req.posts.includes(c));
     if(single) for(const q of s.holders[c]||[]) if(q!==p){changes.push({p:q,d,f:'d',v:''},{p:q,d,f:'n',v:''}); notes.push(`${c} verplaatst van ${q} naar ${p}`)}
     const w=wdOf(curY,curM,d);
@@ -864,6 +908,7 @@ function doSwap(a,b){
     m.cellen=JSON.parse(saved);
     commit(changes.concat(more),`Wissel wacht: ${a.p} ${a.d}/${curM} ${va||'—'} ⇄ ${b.p} ${b.d}/${curM} ${vb||'—'}`);
   } else if(a.s==='d'&&b.s==='d'){
+    if(compWeiger(a.p,[val(cb,'d'),val(cb,'n')])||compWeiger(b.p,[val(ca,'d'),val(ca,'n')])) return;
     commit([{p:a.p,d:a.d,f:'d',v:val(cb,'d')},{p:a.p,d:a.d,f:'n',v:val(cb,'n')},{p:b.p,d:b.d,f:'d',v:val(ca,'d')},{p:b.p,d:b.d,f:'n',v:val(ca,'n')}],
       `Wissel post: ${a.p} ${a.d}/${curM} ${ca.d||'—'} ⇄ ${b.p} ${b.d}/${curM} ${cb.d||'—'}`);
     const cA=val(cb,'d'), cB=val(ca,'d');
@@ -922,10 +967,11 @@ function renderWachten(){
       `<td class="${off?'':mark(we(p),avgW,keys.length>1?2:1.5)}">${we(p)}</td><td><b>${tot(p)}</b></td><td>${off?'':((tot(p)-avgT)>=0?'+':'')+(tot(p)-avgT).toFixed(1)}</td>${prevW?`<td class="muted">${prevW[p]?Object.entries(prevW[p]).filter(([k])=>k!=='W2').reduce((a,[,b])=>a+b,0):'—'}</td>`:''}</tr>`}
   h+=`</tbody><tfoot><tr><td>Gemiddelde</td><td></td>${cols.map(c=>`<td>${avg[c].toFixed(1)}</td>`).join('')}<td>${avgW.toFixed(1)}</td><td>${avgT.toFixed(1)}</td><td></td>${prevW?'<td></td>':''}</tr></tfoot></table>`;
   el.innerHTML=h;
-  document.getElementById('wNote').textContent=`Gebaseerd op: ${keys.map(k=>MONTHS[+k.slice(5)-1]).join(', ')}. Feestdagwachten tellen mee als weekendwacht. W2 (2de wacht, backup) telt niet mee in Weekend + feestdag en Totaal; de W2-kolommen worden apart eerlijk verdeeld. Oranje = duidelijk boven het gemiddelde, blauw = duidelijk eronder (enkel collega's die wachten doen).`;
+  document.getElementById('wNote').textContent=`${curY} · gebaseerd op: ${keys.map(k=>MONTHS[+k.slice(5)-1]).join(', ')}. Feestdagwachten tellen mee als weekendwacht. W2 (2de wacht, backup) telt niet mee in Weekend + feestdag en Totaal; de W2-kolommen worden apart eerlijk verdeeld. Oranje = duidelijk boven het gemiddelde, blauw = duidelijk eronder (enkel collega's die wachten doen).`;
 }
 
 /* ---------- counters: verlof ---------- */
+function verlofTip(p,vcJ){const vc=(vcJ&&vcJ.res||{})[p]; if(!vc) return ''; return `${curY}: verlof ${fmt(vc.V)} · extra verlof ${evCode(curY)} ${fmt(vc.EV)} · uit ${curY-1} (${ovCode(curY)}) ${fmt(vc.OV)}${vc.ZV?` · ziekte ${fmt(vc.ZV)}`:''} dagen (tabblad Verlof voor de saldi)`}
 function verlofCounts(){
   const keys=monthKeysOfYear(); const res={};
   for(const p of R) res[p]={V:0,EV:0,OV:0,ZV:0,ZW:0};
@@ -951,7 +997,7 @@ function renderVerlof(){
       <td><b class="${totS<0?'neg':''}">${fmt(totS)}</b></td><td>${pi.overdracht_uit?fmt(+pi.overdracht_uit):'—'}</td>
       <td>${res[p].ZV?fmt(res[p].ZV):''}${meter(res[p].ZV,socDagen)}</td><td class="${socDagen-res[p].ZV<0?'neg':''}">${fmt(socDagen-res[p].ZV)}</td><td>${res[p].ZW?fmt(res[p].ZW):''}</td></tr>`}
   h+='</tbody></table>'; el.innerHTML=h;
-  document.getElementById('vNote').innerHTML=`Opgenomen dagen geteld uit: ${keys.map(k=>MONTHS[+k.slice(5)-1]).join(', ')}. Verlof = V10/V09/V08, EV = extra verlof bij overbestaffing (E26), "uit 2025" = overgedragen dagen (E25). Ziekte (ZV) wordt afgeteld van de sociale verlofdagen; zwangerschapsverlof (ZW) wordt apart geteld. Het recht per tewerkstellingsgraad en de overdrachten pas je aan onder <b>Instellingen</b>.`;
+  document.getElementById('vNote').innerHTML=`<b>${curY}</b> · opgenomen dagen geteld uit: ${keys.map(k=>MONTHS[+k.slice(5)-1]).join(', ')}. Verlof = V10/V09/V08, EV = extra verlof bij overbestaffing (${evCode(curY)}), "uit ${curY-1}" = overgedragen dagen (${ovCode(curY)}). Ziekte (ZV) wordt afgeteld van de sociale verlofdagen; zwangerschapsverlof (ZW) wordt apart geteld. Het recht per tewerkstellingsgraad en de overdrachten pas je aan onder <b>Instellingen</b>.`;
 }
 
 /* ---------- instellingen: personen ---------- */
@@ -1023,8 +1069,8 @@ function renderEditor(){
     <div><h4>Posten die ${esc(p)} kan doen (${ps.length})</h4><div style="display:grid;gap:8px">${POSTGROEPEN.concat([['Kransen en events',evDefs().filter(e=>e.wie==='competentie').map(e=>e.code).filter((c,i,a)=>a.indexOf(c)===i)]]).map(([g,codes])=>`<div><div class="muted" style="font-size:.78rem;margin-bottom:3px">${g}</div><div class="toggles">${codes.map(c=>`<button class="tog" data-post="${c}" aria-pressed="${ps.includes(c)}" title="${esc((CFG.posten[c]||{}).naam||c)}"${dis}>${c}</button>`).join('')}</div></div>`).join('')}</div></div>
     <div><h4>Verlof</h4><div class="fields">
       <label for="eEv">EV toegekend (leeg = standaard)<input type="number" step="0.5" min="0" id="eEv" value="${pi.ev??''}"${dis}></label>
-      <label for="eOi">Overgedragen uit 2025<input type="number" step="0.5" min="0" id="eOi" value="${pi.overdracht_in??''}"${dis}></label>
-      <label for="eOu">Over te dragen naar 2027<input type="number" step="0.5" min="0" id="eOu" value="${pi.overdracht_uit??''}"${dis}></label>
+      <label for="eOi">Overgedragen uit ${curY-1}<input type="number" step="0.5" min="0" id="eOi" value="${pi.overdracht_in??''}"${dis}></label>
+      <label for="eOu">Over te dragen naar ${curY+1}<input type="number" step="0.5" min="0" id="eOu" value="${pi.overdracht_uit??''}"${dis}></label>
     </div></div></div>`;
   const num=v=>v===''?'':+v;
   document.getElementById('eReg').onchange=e=>savePers(p,'regime',e.target.value);
@@ -1870,8 +1916,14 @@ function renderPostregels(){
     <div style="margin-top:8px"><div class="muted" style="font-size:.78rem;margin-bottom:4px">Modaliteiten</div><div style="display:grid;gap:3px;font-size:.86rem">${MODS.map(([m,n])=>{const cs=codes.filter(c=>modOf(c)===m); return cs.length?`<div><b>${n}</b>: <span style="font-family:var(--f-mono)">${esc(cs.join(', '))}</span></div>`:''}).join('')}</div></div></div>
     <div class="rblok"><h3 class="rtitel">Toewijzing</h3><div style="display:grid;gap:12px;max-width:420px">
       <label for="pSchaars" style="display:grid;gap:4px">Wie weinig posten kan doen${sel('pSchaars',[['1','krijgt eerst een post'],['0','geen voorrang']],P.schaars_eerst===false?'0':'1')}<span class="muted" style="font-size:.82rem">Wie eerst een post krijgt als er niet genoeg posten zijn.</span></label>
-      <label for="pLijst" style="display:grid;gap:4px">Lijst opvangen bij tekort${sel('pLijst',[['1','voorstellen (lijst schuift naar andere dag)'],['0','niet voorstellen']],P.lijst_opvang?'1':'0')}<span class="muted" style="font-size:.82rem">Bij een tekort stelt de app voor om iemand van een MR-lijst te halen; de lijst schuift dan naar een andere dag.</span></label>
+      <label for="pLijst" style="display:grid;gap:4px">MR-lijst verschuiven bij tekort${sel('pLijst',[['eerst','eerst voorstellen'],['1','voorstellen na andere oplossingen'],['0','niet voorstellen']],P.lijst_opvang==='eerst'?'eerst':P.lijst_opvang?'1':'0')}<span class="muted" style="font-size:.82rem">Verplichte posten moeten de dag zelf, een MR-lijst kan ook op een andere dag. Bij een tekort haalt de app iemand met de juiste competentie van een MR-lijst; de lijst schuift naar een dag met overschot (iemand zonder post of op een overlooppost). Met "eerst voorstellen" komt die oplossing meteen na "iemand zonder post neemt de post".</span></label>
+      <label for="pStrikt" style="display:grid;gap:4px">Post bij iemand zonder die competentie${sel('pStrikt',[['1','niet toelaten'],['0','toelaten met waarschuwing']],P.competentie_strikt===false?'0':'1')}<span class="muted" style="font-size:.82rem">Geldt voor het palet, slepen en wisselen, en voor kransen. Zoals in Medspace: wie een post niet kan, krijgt ze niet.</span></label>
+      <label for="pTeamMr" style="display:grid;gap:4px">MRI-posten binnen een team${sel('pTeamMr',[['1','zo gelijk mogelijk verdelen'],['0','niet opvolgen']],P.team_mr===false?'0':'1')}<span class="muted" style="font-size:.82rem">Per maand, in verhouding tot de aanwezige werkdagen. Teams: ${esc(teamsOf().map(t=>t.naam+' ('+t.posten.join(', ')+')').join(' · '))}. Wie minstens één teampost kan doen, hoort bij het team.</span></label>
     </div></div>
+    <div class="rblok"><h3 class="rtitel">Verschuifbare posten</h3><p class="muted" style="margin:-4px 0 10px;font-size:.85rem">Verplichte posten moeten de dag zelf. Een verschuifbare post mag naar een andere dag als dat nodig is om een verplichte post te vullen. De uitrol doet dat zelf (naar een dag met overschot: iemand zonder post of op een overlooppost); bij tekorten in het rooster staat het bij de suggesties.</p>
+      <div class="scroll" style="max-height:none"><table class="t"><thead><tr><th>Post</th><th style="text-align:left">Mag schuiven naar</th><th>Maximaal (dagen)</th></tr></thead><tbody>
+      ${Object.keys(CFG.posten).filter(c=>modOf(c)==='mr'||(P.verschuifbaar||{})[c]).map(c=>{const V=verschuifOf(c); return `<tr><td class="code">${esc(c)}</td><td style="text-align:left">${sel('vs-'+c,[['','niet (de dag zelf)'],['later','een latere dag'],['vroeger','een eerdere dag'],['beide','een latere of eerdere dag']],V?V.r:'',`data-vsr="${esc(c)}"`)}</td><td>${V?numIn('vsm-'+c,V.max,`min="1" max="28" data-vsm="${esc(c)}" style="width:5em"`):''}</td></tr>`}).join('')}
+      </tbody></table></div></div>
     <div class="rblok"><h3 class="rtitel">Voorkeursposten</h3><p class="muted" style="margin:-4px 0 10px;font-size:.85rem">Per collega, eventueel per weekdag en voor een periode.</p><div style="display:grid;gap:8px">
       ${(()=>{const per={}; for(const v of P.voorkeuren||[]) (per[v.p]=per[v.p]||[]).push(v.post+(v.wd?' ('+v.wd+')':'')); const ks=Object.keys(per).sort((a,b)=>a.localeCompare(b,'nl',{sensitivity:'base'}));
         if(!ks.length) return '<span class="muted">Geen voorkeuren.</span>';
@@ -1907,7 +1959,13 @@ function renderPostregels(){
   on('pModW',['posten','mod_max_week'],v=>v===''?'':Math.max(1,+v),i=>`Maximaal per week in dezelfde modaliteit: ${i.value||'geen limiet'}`);
   on('pSpr',['posten','spreiding'],String,i=>`Spreiding over posten: ${i.value}`);
   on('pSchaars',['posten','schaars_eerst'],v=>v==='1',i=>`Wie weinig posten kan doen: ${i.options[i.selectedIndex].text}`);
-  on('pLijst',['posten','lijst_opvang'],v=>v==='1',i=>`Lijst opvangen: ${i.options[i.selectedIndex].text}`);
+  on('pLijst',['posten','lijst_opvang'],v=>v==='eerst'?'eerst':v==='1',i=>`MR-lijst verschuiven bij tekort: ${i.options[i.selectedIndex].text}`);
+  on('pStrikt',['posten','competentie_strikt'],v=>v==='1',i=>`Post zonder competentie: ${i.options[i.selectedIndex].text}`);
+  on('pTeamMr',['posten','team_mr'],v=>v==='1',i=>`MRI-posten binnen een team: ${i.options[i.selectedIndex].text}`);
+  el.querySelectorAll('[data-vsr]').forEach(x=>x.onchange=()=>{const c=x.dataset.vsr, r=x.value; const V=verschuifOf(c); const max=r?(V&&V.r===r?V.max:(r==='vroeger'?1:14)):0;
+    saveRegel(['posten','verschuifbaar',c],{r,max},`${c} ${r?'mag schuiven naar '+x.options[x.selectedIndex].text+` (max ${max} dagen)`:'kan niet schuiven'}`)});
+  el.querySelectorAll('[data-vsm]').forEach(x=>x.onchange=()=>{const c=x.dataset.vsm, V=verschuifOf(c); if(!V) return; const max=Math.max(1,Math.min(28,+x.value||1));
+    saveRegel(['posten','verschuifbaar',c],{r:V.r,max},`${c} schuift maximaal ${max} dagen`)});
   const op=document.getElementById('oP'); if(op) op.onchange=()=>{oSel=op.value; renderPostregels()};
   el.querySelectorAll('[data-osel]').forEach(b=>b.onclick=()=>{oSel=b.dataset.osel; renderPostregels()});
   el.querySelectorAll('[data-otog]').forEach(b=>b.onclick=()=>{const p=oSel&&R.includes(oSel)?oSel:R[0]; const c=b.dataset.otog; const L=P.ontraden||[]; const on=!L.some(v=>v.p===p&&v.post===c);
@@ -2015,8 +2073,10 @@ function vrijPerCode(){const W=regels.wacht, T=W.vrij_per_type||{}; const grp={}
   return {grp,mnG,stG}}
 let wu={y:null,prep:null,variants:[],running:false,progress:'',sel:-1,worker:null};
 
-function wuPrepare(y){
-  const W=regels.wacht; const days=periodDays(y);
+const FEEST_W=new Set(['WGF','WZF']);
+// herverdeel: ook vastliggende wachten (bv. uit Medspace) opnieuw verdelen, behalve feestdagwachten; hun recup (RW- zonder ru) telt dan niet
+function wuPrepare(y,opt){
+  const W=regels.wacht; const days=periodDays(y); const herv=!!(opt&&opt.herverdeel);
   const persons=R.filter(p=>days.some(dd=>doetWacht(p,iso(dd.y,dd.m,dd.d))));
   const pIdx=new Map(persons.map((p,i)=>[p,i]));
   const P=persons.map(p=>({p,sys:(pers[p]||{}).wachtsysteem||'enkel-recup',unav:new Array(days.length).fill(false),leave:new Array(days.length).fill(false),vrij:new Array(days.length).fill(false),weAdj:new Array(days.length).fill(false),weight:1}));
@@ -2034,7 +2094,7 @@ function wuPrepare(y){
         if(LEAVEISH(c.d)||LEAVEISH(nmOf(c))||(c.a&&LEAVEISH(c.a))) P[i].unav[t]=true;
         if(isVerlofCode(c.d)) P[i].leave[t]=true;
       }
-      if(c.a&&WCODES.includes(c.a)){ if(c.au) auto++; else {holders[c.a]=p; if(!doetWacht(p,sD)&&pers[p]) conflicts.push(`${p} ${dd.d}/${dd.m} ${c.a}`)} }
+      if(c.a&&WCODES.includes(c.a)){ if(c.au||(herv&&!FEEST_W.has(c.a))) auto++; else {holders[c.a]=p; if(!doetWacht(p,sD)&&pers[p]) conflicts.push(`${p} ${dd.d}/${dd.m} ${c.a}`)} }
     }
     for(const code of codes){
       const cat=code==='W2'?(dd.work?'W2':'W2we'):code;
@@ -2063,7 +2123,7 @@ function wuPrepare(y){
     const pool=R.filter(q=>!isExt(q)&&!isAso(q));
     days.forEach((dd,t)=>{ if(!dd.work) return; const sD=iso(dd.y,dd.m,dd.d);
       const req=[...new Set(requiredFor(dd.y,dd.m,dd.d).posts||[])].filter(c=>CFG.posten[c]&&!postGesloten(c,sD)); if(!req.length) return;
-      const av=pool.filter(q=>{ if(!inDienst(q,sD)) return false; const c=cellAt(dd.key,q,dd.d); return !(LEAVEISH(c.d)&&LEAVEISH(nmOf(c)||c.d)) && !(c.d==='RW-'&&!c.ru) });
+      const av=pool.filter(q=>{ if(!inDienst(q,sD)) return false; const c=cellAt(dd.key,q,dd.d); return !(LEAVEISH(c.d)&&LEAVEISH(nmOf(c)||c.d)) && !(c.d==='RW-'&&!c.ru&&!herv) });
       const pools=req.map(c=>new Set(av.filter(q=>canDo(q,c))));
       req.forEach((c,i)=>{ const P_=pools[i]; let need=0; pools.forEach(o=>{ if([...o].every(q=>P_.has(q))) need++ });
         const spare=P_.size-need; const w=spare<=0?60:spare===1?12:0; if(!w) return;
@@ -2173,7 +2233,7 @@ function WU_WORKER(){
     }
     // simulated annealing
     const UNF=400; let T0=25, T1=0.05;
-    for(let it=0;it<iters;it++){
+    for(let it=0;it<(free.length?iters:0);it++){
       const T=T0*Math.pow(T1/T0,it/iters);
       if(rng()<0.6||free.length<2){
         const s=free[Math.floor(rng()*free.length)]; const o=owner[s]; const q=Math.floor(rng()*N); if(q===o) continue;
@@ -2223,15 +2283,17 @@ function wuWaarom(prep,v,i){
 }
 function wuStart(){
   const y=+document.getElementById('wuYear').value; wu.y=y;
-  const prep=wuPrepare(y); wu.prep=prep; wu.variants=[]; wu.sel=-1;
+  wu.herv=!!document.getElementById('wuHerv')?.checked;
+  const prep=wuPrepare(y,{herverdeel:wu.herv}); wu.prep=prep; wu.variants=[]; wu.sel=-1; wu.cur=null;
   if(!prep.persons.length){toast('Er zijn geen collega\'s met een wachtsysteem.','warn');return}
+  if(!prep.slots.some(s=>!s.fixed)){toast(`Alle wachten van ${y} liggen al vast. Vink "Ook vastliggende wachten herverdelen" aan om een nieuwe variant te berekenen.`,'warn');renderUitrol();return}
   if(wu.worker) wu.worker.terminate();
   const src='('+WU_WORKER.toString()+')()';
   let worker; try{worker=new Worker(URL.createObjectURL(new Blob([src],{type:'text/javascript'})))}catch(e){toast('De berekening kon niet starten in deze browser.','warn');return}
   wu.worker=worker; wu.running=true; wu.progress=`Variant 0 van ${regels.wacht.varianten||5}…`; renderUitrol();
   worker.onmessage=e=>{const m=e.data;
     if(m.type==='progress'){wu.progress=`Variant ${m.v} van ${m.n} berekend…`; renderUitrol()}
-    if(m.type==='done'){wu.running=false; wu.variants=m.variants.map((v,i)=>({...v,nr:i+1})).sort((a,b)=>a.stats.cost-b.stats.cost); wu.sel=0; worker.terminate(); wu.worker=null; renderUitrol()}};
+    if(m.type==='done'){wu.running=false; try{wu.cur=typeof msScore==='function'?msScore(y,months).res.stats:null}catch(e){wu.cur=null} wu.variants=m.variants.map((v,i)=>({...v,nr:i+1})).sort((a,b)=>a.stats.cost-b.stats.cost); wu.sel=0; worker.terminate(); wu.worker=null; renderUitrol()}};
   worker.onerror=()=>{wu.running=false; wu.progress=''; toast('De berekening liep vast. Probeer opnieuw.','warn'); renderUitrol()};
   worker.postMessage({data:{slots:prep.slots,persons:prep.persons,days:prep.days,rules:prep.rules},n:Math.max(1,Math.min(12,+regels.wacht.varianten||5)),iters:220000,seed:Math.floor(Math.random()*1e9)});
 }
@@ -2242,20 +2304,20 @@ function recupTargets(p,y,days,t,code){
   if((['ma','di','wo','do','zo'].includes(dd.wd)||code==='WGF')&&t+1<days.length&&days[t+1].work) out.push(t+1);
   return out;
 }
-function wuClearPatch(y,byKey){
+function wuClearPatch(y,byKey,herv){
   for(const dd of periodDays(y)){const cel=(months[dd.key]||{}).cellen||{};
     for(const p in cel){const c=(cel[p]||{})[dd.d]; if(!c) continue;
-      if(c.au) putCell(byKey,dd.key,p,dd.d,{a:'',au:0});
-      if(c.ru&&c.d==='RW-') putCell(byKey,dd.key,p,dd.d,{d:'',n:'',ru:0});}}
+      if(c.au||(herv&&c.a&&WCODES.includes(c.a)&&!FEEST_W.has(c.a))) putCell(byKey,dd.key,p,dd.d,{a:'',au:0});
+      if(c.d==='RW-'&&(c.ru||herv)) putCell(byKey,dd.key,p,dd.d,{d:'',n:'',ru:0});}}
   // recup op de maandag na de periode die bij een uitgerolde wacht hoort
   const na=wachtEinde(y); na.setDate(na.getDate()+1); const nk=ymKey(na.getFullYear(),na.getMonth()+1); const ncel=(months[nk]||{}).cellen||{};
-  for(const p in ncel){const c=ncel[p][na.getDate()]; if(c&&c.ru&&c.d==='RW-') putCell(byKey,nk,p,na.getDate(),{d:'',n:'',ru:0})}
+  for(const p in ncel){const c=ncel[p][na.getDate()]; if(c&&(c.ru||herv)&&c.d==='RW-') putCell(byKey,nk,p,na.getDate(),{d:'',n:'',ru:0})}
 }
 function wuApply(){
   const v=wu.variants[wu.sel]; const prep=wu.prep; if(!v||!prep) return;
   if(!canWrite){toast('Je kan dit rooster niet wijzigen.','warn');return}
   const y=prep.y; const days=periodDays(y,1); const byKey={}; // +1 dag: recup na de laatste zondag
-  wuClearPatch(y,byKey);
+  wuClearPatch(y,byKey,wu.herv);
   let n=0;
   prep.slots.forEach((s,i)=>{ if(s.fixed) return; const o=v.owner[i]; if(o<0) return; const p=prep.persons[o].p; const dd=days[s.t];
     putCell(byKey,dd.key,p,dd.d,{a:s.code,au:1}); n++;
@@ -2268,10 +2330,10 @@ function wuApply(){
   wu.variants=[]; wu.sel=-1; renderUitrol();
 }
 function wuClear(){
-  const y=+document.getElementById('wuYear').value; const byKey={}; wuClearPatch(y,byKey);
+  const y=+document.getElementById('wuYear').value; const herv=!!document.getElementById('wuHerv')?.checked; const byKey={}; wuClearPatch(y,byKey,herv);
   const n=Object.values(byKey).reduce((a,k)=>a+Object.values(k).reduce((b,p)=>b+Object.keys(p).length,0),0);
-  if(!n){toast(`Er staan geen uitgerolde wachten in ${y}.`);return}
-  writeCells(byKey,`Uitgerolde wachten ${y} gewist`); toast(`Uitgerolde wachten en hun recup in ${y} gewist.`);
+  if(!n){toast(`Er staan geen ${herv?'wachten (buiten feestdagwachten)':'uitgerolde wachten'} in ${y}.`);return}
+  writeCells(byKey,herv?`Wachten ${y} gewist (behalve feestdagwachten)`:`Uitgerolde wachten ${y} gewist`); toast(herv?`Wachten en recup in ${y} gewist, behalve feestdagwachten.`:`Uitgerolde wachten en hun recup in ${y} gewist.`);
 }
 
 /* ---------- postuitrol ---------- */
@@ -2289,6 +2351,15 @@ function hungarian(C){ // n rijen <= m kolommen, minimale kost
   const res=new Array(n).fill(-1); for(let j=1;j<=m;j++) if(p[j]) res[p[j]-1]=j-1; return res;
 }
 let pu={plan:null};
+/* verschuifbare posten: {r:'later'|'vroeger'|'beide', max: kalenderdagen}. Niet ingesteld: MR-lijsten later (max 14), andere posten niet. */
+function verschuifOf(c){const P=regels.posten||{}; const v=(P.verschuifbaar||{})[c];
+  if(v) return v.r?{r:v.r,max:Math.max(1,+v.max||(v.r==='vroeger'?1:14))}:null;
+  if((CFG.posten[c]||{}).type==='lijst') return {r:P.lijst_richting==='beide'?'beide':'later',max:14};
+  return null}
+/* teams voor de gelijke verdeling van MRI-posten: lid = wie minstens één teampost kan doen */
+const TEAMS_STD=[{naam:'MSK',posten:['MSK','MMK','KNI']},{naam:'Neuro',posten:['NZO','NMK']},{naam:'Mammo',posten:['MAM']},{naam:'Abdomen',posten:['ABD']},{naam:'ORL',posten:['ORL']}];
+function teamsOf(){const t=(regels.posten||{}).teams; return Array.isArray(t)&&t.length?t:TEAMS_STD}
+const dagVerschil=(y1,m1,d1,y2,m2,d2)=>Math.round((Date.UTC(y2,m2-1,d2)-Date.UTC(y1,m1-1,d1))/864e5);
 function puCompute(){
   const y=+document.getElementById('puYear').value, m1=+document.getElementById('puFrom').value, m2=+document.getElementById('puTo').value;
   const redo=document.getElementById('puRedo').checked;
@@ -2301,17 +2372,49 @@ function puCompute(){
   const schaars=p=>P.schaars_eerst===false?0:12*(1-nComp[p]/maxComp);
   const work={}; for(let m=m1;m<=m2;m++){const key=`${y}-${String(m).padStart(2,'0')}`; work[key]=clone((months[key]||{cellen:{}}).cellen||{});
     if(redo) for(const p in work[key]) for(const d in work[key][p]){const c=work[key][p][d]; if(c.pu){c.d=''; c.n=''; c.pu=0} if(c.ea) c.ea=[]; if(c.ha) c.ha=''}}
-  const changes={}, gaps=[], idle=[]; let placed=0, days=0; const missing=[]; const xst={ev:0,home:0,gaps:[],cnt:{}};
+  const changes={}, gaps=[], idle=[]; let placed=0, days=0; const missing=[]; const xst={ev:0,home:0,gaps:[],cnt:{},shift:[]};
+  const carry=[]; // verschoven posten die nog een latere dag zoeken
+  const shifts=[]; // voorgestelde verschuivingen: enkel toegepast als WM ze aanvinkt
+  // bij herverdelen tellen de eerder automatisch vervallen posten niet mee
+  const vvBewaar={}; if(redo) for(let m=m1;m<=m2;m++){const key=ymKey(y,m); const M=months[key]; if(!M||!M.vervallenAuto) continue; vvBewaar[key]=M.vervallen;
+    const v={}; for(const d in (M.vervallen||{})) v[d]=(M.vervallen[d]||[]).filter(c=>!((M.vervallenAuto[d]||[]).includes(c))); M.vervallen=v}
+  const terug=sh=>{for(const op of sh.ops){const w=work[op.key]; if(w){w[op.p]=w[op.p]||{}; w[op.p][op.d]={...(w[op.p][op.d]||{}),...op.oud}} putCell(changes,op.key,op.p,op.d,op.oud)} sh.dood=true};
+  const cellW=(Y,M,D,p)=>{const k=ymKey(Y,M); return ((work[k]||((months[k]||{}).cellen)||{})[p]||{})[D]||{}};
+  // een post één of meer dagen vroeger plaatsen bij iemand zonder post (of op een overlooppost), binnen de uitrolperiode
+  const vroegerPlaatsen=(L,Y,M,D,max)=>{for(let k=1;k<=max;k++){const x=new Date(Y,M-1,D-k); const y2=x.getFullYear(),m2=x.getMonth()+1,d2=x.getDate(); const k2=ymKey(y2,m2);
+      if(!work[k2]||!isWork(y2,m2,d2)) continue; const cw=work[k2]; const ovl2=overloopOf();
+      let i=idle.findIndex(o=>o.key===k2&&o.d===d2&&canDo(o.p,L)&&!((cw[o.p]||{})[d2]||{}).d);
+      let q=i>=0?idle[i].p:R.find(r=>{const cc=(cw[r]||{})[d2]||{}; return cc.pu&&ovl2[cc.d]&&canDo(r,L)});
+      if(!q) continue; if(i>=0) idle.splice(i,1);
+      cw[q]=cw[q]||{}; const o0=cw[q][d2]||{}; const oud={d:o0.d||'',n:o0.n||'',pu:o0.pu||0};
+      oud.vs=''; const vs=`${L}|${iso(Y,M,D)}`; cw[q][d2]={...o0,d:L,n:'',pu:1,vs}; putCell(changes,k2,q,d2,{d:L,n:'',pu:1,vs}); return {y2,m2,d2,q,key:k2,oud}}
+    return null};
   const isOff=v=>!v||LEAVEISH(v)||v==='RW-';
   for(let m=m1;m<=m2;m++){
     const key=`${y}-${String(m).padStart(2,'0')}`; if(!months[key]) missing.push(MONTHS[m-1]);
     const cel=work[key]; const count={}; let last={}; let modWeek={};
+    const mrCnt={}, aanw={}, kCnt={}; // per maand: MRI-posten, aanwezige werkdagen, kransen per code
     for(let d=1;d<=dim(y,m);d++){
       if(!isWork(y,m,d)) continue; days++;
       const req=requiredFor(y,m,d); const wd=wdOf(y,m,d); const sD=iso(y,m,d);
       if(wd==='ma') modWeek={};
       const nzSet=new Set(R.filter(p=>!isExt(p)&&naZmk(p,y,m,d))); const NZ=new Set(W.na_zmk_posten||[]);
-      const evPref={}; for(const e of eventsOn(y,m,d)){ if(e.wie!=='competentie') continue; const team=R.filter(p=>postsOf(p).includes(e.code)); for(const c of e.voorkeur||[]){evPref[c]=evPref[c]||new Set(); team.forEach(p=>evPref[c].add(p))}}
+      const evVandaag=eventsOn(y,m,d).filter(e=>e.wie==='competentie');
+      // kransen: voorkeursposten met voorrang voor wie de krans deze maand het minst deed
+      const evBonus={}; for(const e of evVandaag){ const team=R.filter(p=>evTeam(e,p)&&inDienst(p,sD)); if(!team.length) continue;
+        const kc=kCnt[e.code]||{}; const gem=team.reduce((a,p)=>a+(kc[p]||0),0)/team.length;
+        for(const c of e.voorkeur||[]) for(const p of team){const k=p+'|'+c; const df=(kc[p]||0)-gem; evBonus[k]=Math.min(evBonus[k]??0,-5-12*Math.max(0,-df)+8*Math.max(0,df))}}
+      // kransen met een locatie: iemand van het team moet die dag op een post op die locatie staan
+      const opLoc=(p,loc,dp)=>{const c=(cel[p]||{})[d]||{}; const hc=dp==='NM'?[nmOf(c)]:dp==='VM'?[c.d||'']:[c.d||'',nmOf(c)]; return hc.some(x=>x&&locOf(x)===loc)};
+      const locEis=evVandaag.filter(e=>e.loc&&e.verplicht!==false).map(e=>({e,team:new Set(R.filter(p=>evTeam(e,p)))}));
+      for(const L of locEis) L.ok=[...L.team].some(p=>opLoc(p,L.e.loc,L.e.dp));
+      // koppeling: wie eerder deze week de krans deed, krijgt voorrang op de gekoppelde post (bv. CAR op donderdag)
+      const koppel={}; for(const e of evDefs()) if(e.koppelPost&&e.koppelWd===wd){ for(let k=1;k<=6;k++){const x=new Date(y,m-1,d-k); if(x.getDay()===0) break;
+        for(const p of R) if(evOf(cellW(x.getFullYear(),x.getMonth()+1,x.getDate(),p)).includes(e.code)) (koppel[e.koppelPost]=koppel[e.koppelPost]||new Set()).add(p)}}
+      // MRI-posten gelijk verdelen binnen een team (verhouding tot het aantal aanwezige werkdagen)
+      const mrDoel={}; if(P.team_mr!==false) for(const p of R){ const tm=teamsOf().filter(t=>t.posten.some(c=>canDo(p,c))); if(!tm.length) continue;
+        const leden=new Set(); for(const t of tm) for(const q of R) if(!isExt(q)&&t.posten.some(c=>canDo(q,c))) leden.add(q);
+        let s1=0,s2=0; for(const q of leden){s1+=mrCnt[q]||0; s2+=aanw[q]||0} mrDoel[p]=s2?s1/s2*(aanw[p]||0):0}
       const hv={},hn={}; const free=[], vmFree=[], nmFree=[];
       for(const p of R){ if(!inDienst(p,sD)) continue; const c=(cel[p]||{})[d]||{}; const v=c.d||'', n=nmOf(c);
         if(v) (hv[v]=hv[v]||[]).push(p); if(n) (hn[n]=hn[n]||[]).push(p);
@@ -2321,6 +2424,8 @@ function puCompute(){
       for(const c of req.posts.concat(req.gewenst)){const lv=req.need[c]||{}; const base=(lv.VM==='V'||lv.NM==='V')?-1000:-300;
         const wv=!!lv.VM&&!hv[c], wn=!!lv.NM&&!hn[c];
         if(wv&&wn) opn.push({c,w:'dag',base}); else if(wv) opn.push({c,w:'VM',base}); else if(wn) opn.push({c,w:'NM',base});}
+      // eerder verschoven posten: enkel bij overschot (na de verplichte posten, voor gewenste en overloop)
+      for(const cr of carry) if(!cr.klaar&&!cr.weg){const dd=dagVerschil(cr.y,cr.m,cr.d,y,m,d); if(dd>0&&dd<=cr.max&&!postGesloten(cr.c,sD)) opn.push({c:cr.c,w:'dag',base:-600,carry:cr})}
       const costFor=(p,c,base)=>{
         if(!canDo(p,c)) return 1e9;
         const sys=(pers[p]||{}).wachtsysteem; const a=((cel[p]||{})[d]||{}).a;
@@ -2336,7 +2441,10 @@ function puCompute(){
         if(prefL.some(v=>v.p===p&&v.post===c&&(!v.wd||v.wd===wd)&&binnen(v,sD))) x-=10;
         const wn_=wensenOp(p,sD).filter(w=>opn.some(o=>wensPast(w,o.c)&&canDo(p,o.c))); if(wn_.length) x+=wn_.some(w=>wensPast(w,c))?-40:40;
         if(nzSet.has(p)&&NZ.has(c)) x-=14;
-        if(evPref[c]&&evPref[c].has(p)) x-=5;
+        if(evBonus[p+'|'+c]) x+=evBonus[p+'|'+c];
+        for(const L of locEis) if(!L.ok&&L.team.has(p)&&locOf(c)===L.e.loc) x-=30+((L.e.voorkeur||[]).includes(c)?10:0);
+        if(koppel[c]&&koppel[c].has(p)) x-=25;
+        if(mrDoel[p]!==undefined&&modOf(c)==='mr') x+=4*((mrCnt[p]||0)-mrDoel[p]);
         x-=schaars(p);
         if(ontr[p]&&ontr[p].has(c)) x+=8;
         return x+Math.random()*0.5;
@@ -2357,6 +2465,9 @@ function puCompute(){
           else if(col.w==='VM'){const nm=(half[wd]||{})[col.c]; set(p,{d:col.c,n:nm||'-'}); if(nm) done.add(nm+'|NM'); else nmFree.push(p)}
           else {set(p,{d:'',n:col.c}); vmFree.push(p)}
           if(col.base<0||ovl[col.c]) {placed++; done.add(col.c+'|'+col.w); (count[p]=count[p]||{})[col.c]=((count[p]||{})[col.c]||0)+1}
+          if(col.carry){const cr=col.carry; cr.klaar=true; const sh=cr.sh; sh.ops.push({key,p,d,oud:{d:'',n:'',pu:0,vs:''}}); sh.vv.push({key:ymKey(cr.y,cr.m),d:cr.d,c:cr.c});
+            sh.tekst=`${cr.kt?cr.kt+'; ':`${cr.d}/${cr.m}: niemand voor ${cr.c}; `}${cr.c} schuift naar ${wd} ${d}/${m} bij ${p}`;
+            cel[p][d].vs=`${cr.c}|${iso(cr.y,cr.m,cr.d)}`; putCell(changes,key,p,d,{vs:cel[p][d].vs}); sh.ops[sh.ops.length-1].oud.vs=''}
         });
       }
       // ronde 2: wie nog een halve dag vrij heeft
@@ -2369,33 +2480,101 @@ function puCompute(){
           if(half_==='VM') set(p,{d:o.c}); else set(p,{n:o.c});
           placed++; done.add(o.c+'|'+half_);});
       }
-      for(const o of opn) if(o.base===-1000&&!done.has(o.c+'|'+o.w)&&!(o.w!=='dag'&&done.has(o.c+'|dag'))) gaps.push({key,d,c:o.c+(o.w!=='dag'?' '+o.w:'')});
+      const isOpen=o=>o.base===-1000&&!done.has(o.c+'|'+o.w)&&!(o.w!=='dag'&&done.has(o.c+'|dag'));
+      // verplichte post open: iemand van een verschuifbare post halen; die post schuift naar een dag met overschot
+      for(const o of opn.filter(isOpen)){
+        const Vo=verschuifOf(o.c);
+        if(Vo&&o.w==='dag'){ // de verschuifbare post zelf is open
+          if(Vo.r!=='later'){const r=vroegerPlaatsen(o.c,y,m,d,Vo.r==='vroeger'?Vo.max:Math.min(Vo.max,1)); if(r){done.add(o.c+'|dag'); shifts.push({tekst:`${d}/${m}: niemand voor ${o.c}; ${o.c} schuift naar ${wdOf(r.y2,r.m2,r.d2)} ${r.d2}/${r.m2} bij ${r.q}`,ops:[{key:r.key,p:r.q,d:r.d2,oud:r.oud}],vv:[{key,d,c:o.c}],gap:{key,d,c:o.c}}); continue}}
+          if(Vo.r!=='vroeger'){const sh={tekst:'',ops:[],vv:[],gap:{key,d,c:o.c}}; shifts.push(sh); carry.push({c:o.c,y,m,d,max:Vo.max,sh}); done.add(o.c+'|dag'); continue}
+        }
+        if(Vo) continue;
+        /* wisselketen (max 4 stappen) tussen automatisch geplaatste posten van vandaag: A neemt de open post, B neemt de post van A, ...
+           Einde: iemand zonder post vandaag, een overlooppost die mag vallen, of een verschuifbare post (enkel als voorstel). */
+        const vrijeVandaag=()=>idle.filter(x=>x.key===key&&x.d===d&&!((cel[x.p]||{})[d]||{}).d).map(x=>x.p);
+        const heelDag=p=>{const cc=(cel[p]||{})[d]||{}; return cc.pu&&cc.d&&(!cc.n||cc.n===cc.d||cc.n==='-')?cc.d:''};
+        let auto=null, schuif=null; const q0=[{post:o.c,stappen:[],used:new Set()}];
+        while(q0.length&&!auto){const st=q0.shift(); if(st.stappen.length>=4) continue;
+          for(const h of R){ if(st.used.has(h)||!canDo(h,st.post)) continue; const x=heelDag(h); if(!x||x===o.c||st.stappen.some(z=>z.van===x)) continue;
+            const stappen=st.stappen.concat({p:h,van:x,naar:st.post}); const used=new Set(st.used).add(h);
+            const vq=vrijeVandaag().find(q=>!used.has(q)&&canDo(q,x));
+            if(vq){auto={stappen,eind:{t:'vrij',q:vq,post:x}}; break}
+            if((ovl[x]&&!req.posts.includes(x))||(!req.posts.includes(x)&&!req.gewenst.includes(x))){auto={stappen,eind:{t:'leeg',post:x}}; break}
+            const V=verschuifOf(x); if(V){ if(!schuif) schuif={stappen,V,L:x}; continue}
+            if(req.posts.includes(x)||req.gewenst.includes(x)) q0.push({post:x,stappen,used})}}
+        const zet=(st,eerste)=>{const nm=(half[wd]||{})[st.naar]||''; set(st.p,eerste&&o.w==='NM'?{d:'',n:st.naar}:eerste&&o.w==='VM'?{d:st.naar,n:nm||'-'}:{d:st.naar,n:nm});
+          (count[st.p]||{})[st.van]=Math.max(0,((count[st.p]||{})[st.van]||1)-1); (count[st.p]=count[st.p]||{})[st.naar]=((count[st.p]||{})[st.naar]||0)+1};
+        const ketTxt=stappen=>stappen.map(z=>`${z.p} ${z.van} → ${z.naar}`).join(', ');
+        if(auto){ auto.stappen.forEach((z,i)=>zet(z,i===0));
+          if(auto.eind.t==='vrij'){const nm=(half[wd]||{})[auto.eind.post]||''; set(auto.eind.q,{d:auto.eind.post,n:nm}); const i=idle.findIndex(x=>x.key===key&&x.d===d&&x.p===auto.eind.q); if(i>=0) idle.splice(i,1); placed++}
+          done.add(o.c+'|'+o.w); (xst.ketens=xst.ketens||[]).push(`${d}/${m}: ${ketTxt(auto.stappen)}${auto.eind.t==='vrij'?`, ${auto.eind.q} neemt ${auto.eind.post}`:` (${auto.eind.post} valt weg)`}`); continue}
+        if(!schuif) continue;
+        { const k=schuif; let r=null; if(k.V.r!=='later') r=vroegerPlaatsen(k.L,y,m,d,k.V.r==='vroeger'?k.V.max:1);
+          if(!r&&k.V.r==='vroeger') continue;
+          const ops=k.stappen.map(z=>{const c0=(cel[z.p]||{})[d]||{}; return {key,p:z.p,d,oud:{d:c0.d||'',n:c0.n||'',pu:c0.pu||0}}});
+          const sh={tekst:'',ops,vv:[{key,d,c:k.L}],gap:{key,d,c:o.c+(o.w!=='dag'?' '+o.w:'')}}; shifts.push(sh);
+          k.stappen.forEach((z,i)=>zet(z,i===0)); done.add(o.c+'|'+o.w);
+          const kt=`${d}/${m}: ${o.c} open; ${ketTxt(k.stappen)}`;
+          if(r){sh.ops.push({key:r.key,p:r.q,d:r.d2,oud:r.oud}); sh.tekst=`${kt}; ${k.L} schuift naar ${wdOf(r.y2,r.m2,r.d2)} ${r.d2}/${r.m2} bij ${r.q}`}
+          else carry.push({c:k.L,y,m,d,max:k.V.max,kt,sh}); }
+      }
+      for(const o of opn) if(isOpen(o)) gaps.push({key,d,c:o.c+(o.w!=='dag'?' '+o.w:'')});
+      for(const cr of carry) if(!cr.klaar&&!cr.weg&&dagVerschil(cr.y,cr.m,cr.d,y,m,d)>=cr.max){cr.weg=true; terug(cr.sh); gaps.push(cr.sh.gap)}
       for(const p of R){const ws=wensenOp(p,sD); if(!ws.length||!inDienst(p,sD)) continue; const c=(cel[p]||{})[d]||{}; if(c.d&&!CFG.posten[c.d]) continue;
         xst.wensTot=(xst.wensTot||0)+1; if(c.d&&ws.some(w=>wensPast(w,c.d))) xst.wensOk=(xst.wensOk||0)+1; else (xst.wensMis=xst.wensMis||[]).push({key,d,p,w:ws[0].post||(ws[0].home?'homepost':ws[0].loc)})}
       dayExtras(y,m,d,cel,nzSet,xst);
-      last={}; for(const p of R){const c=(cel[p]||{})[d]||{}; if(c.d) last[p]=c.d; if(c.d&&CFG.posten[c.d]){const mo=modOf(c.d); (modWeek[p]=modWeek[p]||{})[mo]=((modWeek[p]||{})[mo]||0)+1}}
+      last={}; for(const p of R){const c=(cel[p]||{})[d]||{}; if(c.d) last[p]=c.d; if(c.d&&CFG.posten[c.d]){const mo=modOf(c.d); (modWeek[p]=modWeek[p]||{})[mo]=((modWeek[p]||{})[mo]||0)+1}
+        if(inDienst(p,sD)&&!(LEAVEISH(c.d)&&LEAVEISH(nmOf(c)||c.d))) aanw[p]=(aanw[p]||0)+1;
+        for(const h of [c.d,nmOf(c)===c.d?'':nmOf(c)]) if(h&&CFG.posten[h]&&modOf(h)==='mr') mrCnt[p]=(mrCnt[p]||0)+(nmOf(c)===c.d||!c.n?1:.5);
+        for(const ev of evOf(c)) (kCnt[ev]=kCnt[ev]||{})[p]=((kCnt[ev]||{})[p]||0)+1}
     }
   }
+  for(const cr of carry) if(!cr.klaar&&!cr.weg){cr.weg=true; terug(cr.sh); gaps.push(cr.sh.gap)}
+  const voorstel=shifts.filter(sh=>!sh.dood&&sh.tekst); pu.kies=new Set(document.getElementById('puShAuto')?.checked?voorstel.map((_,i)=>i):[]); pu.shAuto=!!document.getElementById('puShAuto')?.checked;
+  for(const k in vvBewaar) months[k].vervallen=vvBewaar[k];
   if(redo) for(let m=m1;m<=m2;m++){const key=`${y}-${String(m).padStart(2,'0')}`; const cel=(months[key]||{}).cellen||{};
     for(const p in cel) for(const d in cel[p]) if(cel[p][d].pu&&!(((changes[key]||{})[p]||{})[d])) putCell(changes,key,p,d,{d:'',n:'',pu:0});}
   // kransen en thuiswerk: verschil met wat er nu staat
   for(let m=m1;m<=m2;m++){const key=`${y}-${String(m).padStart(2,'0')}`; const w=work[key]; const orig=(months[key]||{}).cellen||{};
     for(const p in w) for(const d in w[p]){const a=w[p][d], o=(orig[p]||{})[d]||{};
       if(JSON.stringify(a.ea||[])!==JSON.stringify(o.ea||[])||(a.ha||'')!==(o.ha||'')) putCell(changes,key,p,d,{ea:a.ea||[],ha:a.ha||''});}}
-  pu.plan={y,m1,m2,changes,gaps,idle,placed,days,missing,xst};
+  pu.plan={y,m1,m2,changes,gaps,idle,placed,days,missing,xst,shifts:voorstel,redo};
   renderUitrol();
 }
 function puApply(){
   const pl=pu.plan; if(!pl) return; if(!canWrite){toast('Je kan dit rooster niet wijzigen.','warn');return}
-  writeCells(pl.changes,`Posten uitgerold ${MONTHS[pl.m1-1]}–${MONTHS[pl.m2-1]} ${pl.y}: ${pl.placed} posten`);
+  const fin=clone(pl.changes); const ok=pl.shifts.filter((_,i)=>pu.kies.has(i));
+  pl.shifts.forEach((sh,i)=>{ if(!pu.kies.has(i)) for(const op of sh.ops) putCell(fin,op.key,op.p,op.d,op.oud)});
+  pl.vervAuto=ok.flatMap(sh=>sh.vv);
+  writeCells(fin,`Posten uitgerold ${MONTHS[pl.m1-1]}–${MONTHS[pl.m2-1]} ${pl.y}: ${pl.placed} posten${ok.length?`, ${ok.length} verschuiving${ok.length>1?'en':''} bevestigd`:''}`);
+  // automatisch verschoven posten: "laten vervallen" op de oorspronkelijke dag (apart bijgehouden, zodat herverdelen ze kan vervangen)
+  for(let m=pl.m1;m<=pl.m2;m++){const key=ymKey(pl.y,m); const M=months[key]; if(!M) continue;
+    const oudA=pl.redo?(M.vervallenAuto||{}):{}; const nieuwA={}; for(const v of pl.vervAuto) if(v.key===key) (nieuwA[v.d]=nieuwA[v.d]||[]).push(v.c);
+    const dagen=new Set([...Object.keys(oudA),...Object.keys(nieuwA)]); if(!dagen.size) continue;
+    const vv={}, va={}; for(const d of dagen){const cur=((M.vervallen||{})[d]||[]).filter(c=>!(oudA[d]||[]).includes(c)); vv[d]=[...new Set([...cur,...(nieuwA[d]||[])])]; va[d]=nieuwA[d]||[]}
+    M.vervallen={...(M.vervallen||{}),...vv}; M.vervallenAuto={...(pl.redo?{}:(M.vervallenAuto||{})),...va};
+    if(db) queueWrite(()=>db.doc('rooster/'+key).update({vervallen:vv,vervallenAuto:va}))}
   toast(`${pl.placed} posten in het rooster gezet.`); pu.plan=null; renderUitrol();
+}
+/* markeringen "laten vervallen" in een periode opheffen (horen bij de dagpostplanning; anders slaat een nieuwe uitrol die posten over) */
+function vervallenWissen(y,m1,m2){
+  let n=0;
+  for(let m=m1;m<=m2;m++){const key=`${y}-${String(m).padStart(2,'0')}`; const M=months[key]; if(!M||!M.vervallen) continue;
+    const patch={}; for(const d in M.vervallen){ if((M.vervallen[d]||[]).length){n+=M.vervallen[d].length; patch[d]=[]} }
+    if(Object.keys(patch).length){M.vervallen={...M.vervallen,...patch}; const pa={}; for(const d in (M.vervallenAuto||{})) pa[d]=[]; M.vervallenAuto={...(M.vervallenAuto||{}),...pa};
+      if(db) queueWrite(()=>db.doc('rooster/'+key).update({vervallen:patch,...(Object.keys(pa).length?{vervallenAuto:pa}:{})}))}}
+  return n;
 }
 function puClear(){
   const y=+document.getElementById('puYear').value, m1=+document.getElementById('puFrom').value, m2=+document.getElementById('puTo').value;
   const byKey={}; for(let m=m1;m<=m2;m++){const key=`${y}-${String(m).padStart(2,'0')}`; const cel=(months[key]||{}).cellen||{};
     for(const p in cel) for(const d in cel[p]) if(cel[p][d].pu||(cel[p][d].ea||[]).length||cel[p][d].ha) putCell(byKey,key,p,d,{...(cel[p][d].pu?{d:'',n:'',pu:0}:{}),ea:[],ha:''});}
-  if(!Object.keys(byKey).length){toast('Er staan geen automatisch geplaatste posten in deze periode.');return}
-  writeCells(byKey,`Automatisch geplaatste posten gewist ${MONTHS[m1-1]}–${MONTHS[m2-1]} ${y}`); toast('Automatisch geplaatste posten gewist.');
+  const nv=vervallenWissen(y,m1,m2);
+  if(!Object.keys(byKey).length&&!nv){toast('Er staan geen automatisch geplaatste posten in deze periode.');return}
+  const extra=nv?` en ${nv} ${nv===1?'post':'posten'} "laten vervallen" terug nodig`:'';
+  if(Object.keys(byKey).length) writeCells(byKey,`Automatisch geplaatste posten gewist ${MONTHS[m1-1]}–${MONTHS[m2-1]} ${y}${extra}`);
+  else {renderAll(); if(db) queueWrite(()=>db.collection('wissels').add({t:Date.now(),maand:`${y}-${String(m1).padStart(2,'0')}`,wie:uid||null,tekst:`${MONTHS[m1-1]}–${MONTHS[m2-1]} ${y}: ${nv} posten "laten vervallen" terug nodig`}))}
+  toast('Automatisch geplaatste posten gewist'+extra+'.');
 }
 
 /* ---------- tabblad Uitrol ---------- */
@@ -2405,16 +2584,19 @@ function renderUitrol(){
   const yrs=[PLANJAAR()-1,PLANJAAR(),PLANJAAR()+1,PLANJAAR()+2];
   const yOpts=y=>yrs.map(v=>[v,v]);
   const prevPu={y:pu.zelf?document.getElementById('puYear')?.value:'',f:pu.zelf?document.getElementById('puFrom')?.value:'',t:pu.zelf?document.getElementById('puTo')?.value:'',r:document.getElementById('puRedo')?.checked};
-  const prep=wuPrepare(yy); const info=prep.info;
+  if(wu.herv===undefined) wu.herv=false; const hvEl=document.getElementById('wuHerv'); if(hvEl) wu.herv=hvEl.checked;
+  const prep=wuPrepare(yy,{herverdeel:wu.herv}); const info=prep.info;
   const monthsThere=[...Array(12)].filter((_,i)=>months[`${yy}-${String(i+1).padStart(2,'0')}`]).length;
   let h=`<div class="panel"><div class="phead"><h2>Wachten uitrollen per jaar</h2><div class="bar"><label for="wuYear" class="muted" style="font-size:.88rem">Jaar</label>${sel('wuYear',yOpts(),yy)}</div></div>
    <div class="eb" style="padding:14px 16px;display:grid;gap:12px">
-    <div class="bar" style="gap:6px 14px;font-size:.92rem"><span><b>${info.total}</b> wachtbeurten in de wachtperiode ${yy} (${esc(periodLabel(yy))})</span><span><b>${info.fixed}</b> staan al vast${info.extern?` (waarvan ${info.extern} bij collega's zonder wachtsysteem)`:''}</span><span><b>${info.auto}</b> eerder uitgerold, worden herverdeeld</span><span><b>${prep.persons.length}</b> collega's doen wachten</span><span class="muted">${monthsThere}/12 maanden staan in het rooster</span></div>
-    <div class="bar"><button class="btn primary" id="wuGo"${wu.running?' disabled':''}${DIS()}>${wu.variants.length?'Opnieuw berekenen':'Varianten berekenen'}</button><button class="btn" id="wuClr"${DIS()}>Uitgerolde wachten wissen</button>${monthsThere<12?`<button class="btn" id="wuMk"${DIS()}>Ontbrekende maanden aanmaken</button>`:''}<span class="muted" style="font-size:.88rem">${esc(wu.running?wu.progress:'')}</span></div>
+    <div class="bar" style="gap:6px 14px;font-size:.92rem"><span><b>${info.total}</b> wachtbeurten in de wachtperiode ${yy} (${esc(periodLabel(yy))})</span><span><b>${info.fixed}</b> staan al vast${info.extern?` (waarvan ${info.extern} bij collega's zonder wachtsysteem)`:''}</span><span><b>${info.auto}</b> ${wu.herv?'worden herverdeeld':'eerder uitgerold, worden herverdeeld'}</span><span><b>${prep.persons.length}</b> collega's doen wachten</span><span class="muted">${monthsThere}/12 maanden staan in het rooster</span></div>
+    <div class="bar"><button class="btn primary" id="wuGo"${wu.running?' disabled':''}${DIS()}>${wu.variants.length?'Opnieuw berekenen':'Varianten berekenen'}</button><button class="btn" id="wuClr"${DIS()}>${wu.herv?'Wachten wissen (behalve feestdagwachten)':'Uitgerolde wachten wissen'}</button>${monthsThere<12?`<button class="btn" id="wuMk"${DIS()}>Ontbrekende maanden aanmaken</button>`:''}<span class="muted" style="font-size:.88rem">${esc(wu.running?wu.progress:'')}</span></div>
+    <label class="bar" for="wuHerv" style="font-size:.9rem"><input type="checkbox" id="wuHerv"${wu.herv?' checked':''}${wu.running?' disabled':''}> Ook vastliggende wachten herverdelen (bv. uit Medspace), behalve feestdagwachten (WGF, WZF)</label>
     ${info.conflicts.length?`<p class="err" style="margin:0">Vastliggende wachten bij iemand die op die datum geen wacht (meer) doet of niet in dienst is: ${esc(info.conflicts.join(', '))}. Ze blijven staan; wissel ze zelf als dat nodig is.</p>`:''}
     <p class="muted" style="margin:0;font-size:.88rem">De uitrol houdt rekening met verlof, de wachtsystemen, de regels onder Instellingen → Wachtregels en met wachten die al vaststaan. Hij vermijdt ook een Genk-wacht met recup of precup voor wie op die dag een van de laatste beschikbare collega's is voor een verplichte post (bv. mammo in een vakantieweek); de kolom Posttekort door wacht telt de gevallen die toch overblijven. Elke berekening is een nieuwe willekeurige verdeling; kies de variant die je het best vindt.</p>`;
   if(wu.variants.length&&wu.y===yy){
     h+=`<div class="scroll" style="max-height:none"><table class="t"><thead><tr><th>Variant</th><th>Grootste afwijking per persoon</th><th>Kort op elkaar</th><th>Weekend naast verlof</th><th>Gewenste combinaties</th><th title="Recup of precup van iemand die die dag nodig is voor een verplichte post">Posttekort door wacht</th><th>Niet ingevuld</th><th>Score</th><th></th></tr></thead><tbody>
+      ${wu.cur?`<tr class="wu-cur"><td class="code">Huidig rooster${(months[ymKey(yy,6)]||{}).medspace?' <span class="pill">Medspace</span>':''}</td><td>±${String(wu.cur.maxDev).replace('.',',')}</td><td>${wu.cur.close}</td><td>${wu.cur.weL}</td><td>${wu.cur.comboOk}</td><td class="${wu.cur.krit?'neg':''}">${wu.cur.krit??'–'}</td><td class="${wu.cur.unfilled?'neg':''}">${wu.cur.unfilled}</td><td><b>${wu.cur.cost}</b></td><td></td></tr>`:''}
       ${wu.variants.map((v,i)=>`<tr class="clk${i===wu.sel?' selrow':''}" data-wv="${i}"><td class="code">#${v.nr}${i===0?' <span class="pill ok">beste</span>':''}</td><td>±${String(v.stats.maxDev).replace('.',',')}</td><td>${v.stats.close}</td><td>${v.stats.weL}</td><td>${v.stats.comboOk}</td><td class="${v.stats.krit?'neg':''}">${v.stats.krit??'–'}</td><td class="${v.stats.unfilled?'neg':''}">${v.stats.unfilled}</td><td>${v.stats.cost}</td><td><button class="btn" data-wv="${i}">Bekijk</button></td></tr>`).join('')}
       </tbody></table></div>`;
     const v=wu.variants[wu.sel];
@@ -2428,7 +2610,7 @@ function renderUitrol(){
         <p class="muted" style="margin:0;font-size:.82rem">Klik op een datum om de dag in het rooster te openen. De minimale vrije dagen per type wacht stel je in bij Instellingen → Wachtregels.</p></div>`;
       h+=`<h4 class="lbl" style="margin-top:6px">Variant #${v.nr}: wachten per collega in ${yy}</h4><div class="scroll" style="max-height:none"><table class="t"><thead><tr><th>Rad.</th>${cats.map(c=>`<th>${c==='W2we'?'W2 wkd':c}</th>`).join('')}<th title="Vrijdag, zaterdag, zondag en feestdagen Genk en ZMK, zonder W2">Weekend + feestdag</th><th>Totaal zonder W2</th><th>Doel</th><th title="2de wacht week en weekend samen, apart verdeeld">W2 samen</th></tr></thead><tbody>
         ${v.stats.per.map((s,i)=>{const p=prep.persons[i].p; const dv=s.tot-s.totT; return `<tr><td class="code">${esc(p)}${prep.persons[i].nw?' <span class="tag">nachtweek</span>':''}</td>${cats.map(c=>`<td>${s.cats[c]||''}</td>`).join('')}<td>${s.we}</td><td><b>${s.tot}</b></td><td class="${Math.abs(dv)>=2?'neg':''}">${String(s.totT).replace('.',',')}</td><td>${s.w2}</td></tr>`}).join('')}
-        </tbody></table></div><div class="bar"><button class="btn primary" id="wuApply"${DIS()}>Variant #${v.nr} in het rooster zetten</button><span class="muted" style="font-size:.88rem">Vervangt eerder uitgerolde wachten in ${yy}. Recup wordt mee ingevuld.</span></div>`;
+        </tbody></table></div><div class="bar"><button class="btn primary" id="wuApply"${DIS()}>Variant #${v.nr} in het rooster zetten</button><span class="muted" style="font-size:.88rem">${wu.herv?`Vervangt alle wachten en recup in ${yy}, behalve feestdagwachten.`:`Vervangt eerder uitgerolde wachten in ${yy}.`} Recup wordt mee ingevuld.</span></div>`;
     }
   }
   h+=`</div></div>`;
@@ -2437,25 +2619,34 @@ function renderUitrol(){
   const pl=pu.plan;
   h+=`<div class="panel"><div class="phead"><h2>Dagposten uitrollen</h2></div><div class="eb" style="padding:14px 16px;display:grid;gap:12px">
     <div class="bar"><label for="puYear">Jaar</label>${sel('puYear',yOpts(),prevPu.y||PLANJAAR())}<label for="puFrom">van</label>${sel('puFrom',MONTHS.map((n,i)=>[i+1,n]),prevPu.f||(regels.posten||{}).uitrol_van||curM)}<label for="puTo">t/m</label>${sel('puTo',MONTHS.map((n,i)=>[i+1,n]),prevPu.t||(regels.posten||{}).uitrol_tot||curM)}
-      <label class="bar" for="puRedo" style="font-size:.9rem"><input type="checkbox" id="puRedo"${prevPu.r===false?'':' checked'}> eerder automatisch geplaatste posten herverdelen</label></div>
+      <label class="bar" for="puRedo" style="font-size:.9rem"><input type="checkbox" id="puRedo"${prevPu.r===false?'':' checked'}> eerder automatisch geplaatste posten herverdelen</label>
+      <label class="bar" for="puShAuto" style="font-size:.9rem" title="Verschuivingen blijven voorstellen; met dit vakje staan ze al aangevinkt"><input type="checkbox" id="puShAuto"${pu.shAuto?' checked':''}> verschuivingen van lijsten meteen aanvinken</label></div>
     <div class="bar"><button class="btn primary" id="puGo"${DIS()}>Voorstel berekenen</button><button class="btn" id="puClr"${DIS()}>Automatisch geplaatste posten wissen</button></div>
     <p class="muted" style="margin:0;font-size:.88rem">Vult enkel lege vakjes van aanwezige collega's. Wat al in het rooster staat (verlof, recup, manueel geplaatste posten) blijft staan. Rolt eerst de wachten uit, zodat de dagpost bij een wacht kan meespelen.</p>`;
   if(pl){
-    h+=`<div class="bar" style="gap:6px 14px;font-size:.92rem"><span><b>${pl.placed}</b> posten over ${pl.days} werkdagen</span><span class="${pl.gaps.length?'neg':''}"><b>${pl.gaps.length}</b> verplichte posten blijven open</span><span><b>${pl.idle.length}</b> keer iemand zonder post</span><span><b>${pl.xst.ev}</b> kransen/events</span><span><b>${pl.xst.home}</b> keer thuiswerk na ZMK-wacht</span>${pl.xst.wensTot?`<span class="${pl.xst.wensOk<pl.xst.wensTot?'neg':''}"><b>${pl.xst.wensOk||0}/${pl.xst.wensTot}</b> wensen op datum ingewilligd</span>`:''}${pl.xst.gaps.length?`<span class="neg"><b>${pl.xst.gaps.length}</b> kransen zonder collega</span>`:''}${pl.missing.length?`<span class="pill warn">nog geen rooster voor ${esc(pl.missing.join(', '))}: wordt aangemaakt</span>`:''}</div>
-      ${pl.gaps.length?`<details><summary>Open verplichte posten bekijken</summary><div class="tags" style="margin-top:6px">${pl.gaps.slice(0,80).map(g=>`<span class="tag" style="background:var(--bad-soft);color:var(--bad)">${g.d}/${+g.key.slice(5)} · ${esc(g.c)}</span>`).join('')}</div><p class="muted" style="font-size:.85rem">In het rooster stelt het palet per dag oplossingen voor.</p></details>`:''}
+    h+=`<div class="bar" style="gap:6px 14px;font-size:.92rem"><span><b>${pl.placed}</b> posten over ${pl.days} werkdagen</span><span class="${pl.gaps.length+pl.shifts.length-pu.kies.size?'neg':''}"><b>${pl.gaps.length+pl.shifts.length-pu.kies.size}</b> verplichte posten blijven open${pl.shifts.length?` (${pl.shifts.length} op te lossen met een verschuiving)`:''}</span><span><b>${pl.idle.length}</b> keer iemand zonder post</span><span><b>${pl.xst.ev}</b> kransen/events</span><span><b>${pl.xst.home}</b> keer thuiswerk na ZMK-wacht</span>${pl.xst.wensTot?`<span class="${pl.xst.wensOk<pl.xst.wensTot?'neg':''}"><b>${pl.xst.wensOk||0}/${pl.xst.wensTot}</b> wensen op datum ingewilligd</span>`:''}${pl.xst.gaps.length?`<span class="neg"><b>${pl.xst.gaps.length}</b> kransen zonder collega</span>`:''}${pl.missing.length?`<span class="pill warn">nog geen rooster voor ${esc(pl.missing.join(', '))}: wordt aangemaakt</span>`:''}</div>
+      ${(pl.gaps.length+pl.shifts.length)?`<details><summary>Open verplichte posten bekijken</summary><div class="tags" style="margin-top:6px">${pl.gaps.concat(pl.shifts.filter((_,i)=>!pu.kies.has(i)).map(x=>x.gap)).slice(0,80).map(g=>`<span class="tag" style="background:var(--bad-soft);color:var(--bad)">${g.d}/${+g.key.slice(5)} · ${esc(g.c)}</span>`).join('')}</div><p class="muted" style="font-size:.85rem">In het rooster stelt het palet per dag oplossingen voor.</p></details>`:''}
       <div class="bar"><button class="btn primary" id="puApply"${DIS()}>In het rooster zetten</button><button class="btn" id="puDrop">Voorstel verwerpen</button></div>`;
   }
   if(pl&&(pl.xst.wensMis||[]).length) h+=`<details style="margin:0 16px 12px"><summary>Wensen op datum die niet lukten</summary><div class="tags" style="margin-top:6px">${pl.xst.wensMis.map(g=>`<span class="tag" style="background:var(--bad-soft);color:var(--bad)">${g.d}/${+g.key.slice(5)} · ${esc(g.p)} · ${esc(g.w)}</span>`).join('')}</div></details>`;
+  if(pl&&(pl.xst.ketens||[]).length) h+=`<details style="margin:0 16px 12px"><summary>Opgeloste tekorten met een wisselketen (${pl.xst.ketens.length})</summary><ul style="margin:6px 0 0;font-size:.88rem">${pl.xst.ketens.map(t=>`<li>${esc(t)}</li>`).join('')}</ul></details>`;
+  if(pl&&pl.shifts.length) h+=`<div class="eb" style="margin:0 16px 12px;display:grid;gap:6px"><h4 class="lbl" style="margin:0">Voorgestelde verschuivingen (${pl.shifts.length}) · enkel wat je aanvinkt, gaat mee in het rooster</h4>
+    <p class="muted" style="margin:0;font-size:.85rem">Deze verplichte posten raken niet ingevuld. De lijsten blijven op hun standaarddag, tenzij je hier een verschuiving bevestigt: dan neemt iemand van een verschuifbare post de verplichte post over, en schuift die post naar een dag met overschot.</p>
+    ${pl.shifts.map((sh,i)=>`<label class="bar" for="puSh${i}" style="font-size:.9rem;align-items:flex-start"><input type="checkbox" id="puSh${i}" data-push="${i}"${pu.kies.has(i)?' checked':''}> ${esc(sh.tekst)}</label>`).join('')}
+    <div class="bar"><button class="btn" id="puShAll">Alles aanvinken</button><button class="btn" id="puShNone">Niets aanvinken</button></div></div>`;
   if(pl&&pl.xst.gaps.length) h+=`<details style="margin:0 16px 12px"><summary>Kransen zonder geschikte collega</summary><div class="tags" style="margin-top:6px">${pl.xst.gaps.slice(0,80).map(g=>`<span class="tag" style="background:var(--bad-soft);color:var(--bad)">${g.d}/${+g.key.slice(5)} · ${esc(g.c)}</span>`).join('')}</div></details>`;
   h+=`</div></div>`;
   h+=asoPanelHtml();
   el.innerHTML=h; bindAsoPanel(); bindVdPanel();
   const on=(id,f)=>{const b=document.getElementById(id); if(b) b.onclick=f};
   document.getElementById('wuYear').onchange=()=>{wu.variants=[]; renderUitrol()};
+  document.getElementById('wuHerv').onchange=e=>{wu.herv=e.target.checked; wu.variants=[]; wu.cur=null; renderUitrol()};
   on('wuGo',wuStart); on('wuClr',wuClear); on('wuApply',wuApply); on('wuMk',()=>ensureYearMonths(yy));
   el.querySelectorAll('[data-wv]').forEach(b=>b.onclick=e=>{e.stopPropagation(); wu.sel=+b.dataset.wv; renderUitrol()});
   el.querySelectorAll('[data-wgo]').forEach(b=>b.onclick=()=>naarDag(b.dataset.wgo));
   ['puYear','puFrom','puTo'].forEach(id=>{const x=document.getElementById(id); if(x) x.addEventListener('change',()=>{pu.zelf=true})});
+  el.querySelectorAll('[data-push]').forEach(x=>x.onchange=()=>{const i=+x.dataset.push; x.checked?pu.kies.add(i):pu.kies.delete(i); renderUitrol()});
+  on('puShAll',()=>{pu.plan.shifts.forEach((_,i)=>pu.kies.add(i)); renderUitrol()}); on('puShNone',()=>{pu.kies.clear(); renderUitrol()});
   on('puGo',puCompute); on('puApply',puApply); on('puClr',puClear); on('puDrop',()=>{pu.plan=null; renderUitrol()});
 }
 
@@ -2467,46 +2658,68 @@ function setVervallen(d,code,on){
   if(db){queueWrite(()=>db.doc('rooster/'+key).update({vervallen:{[d]:cur}})); queueWrite(()=>db.collection('wissels').add({t:Date.now(),maand:key,wie:uid||null,tekst:`${code} op ${d}/${curM} ${on?'laten vervallen':'terug nodig'}`}))}
   renderAll();
 }
+/* Suggesties bij een open verplichte post, gesorteerd op prioriteit (lager = beter):
+   10 iemand zonder post · 15 MR-lijst schuift naar een dag met overschot (als "eerst") · 20 iemand van een overlooppost ·
+   30 wisselketen · 45 MR-lijst schuift (als "na andere oplossingen") · 50 gewenste post blijft open ·
+   60 opofferbare post vervalt · 70 MR-lijst zonder andere dag. Verplichte posten moeten de dag zelf; een MR-lijst kan schuiven. */
 function suggestionsFor(d){
   const s=dayStatus(d); const out=[]; const W=regels.posten; const ovl=overloopOf();
   const opof=regels.bezetting.opofferbaar||[];
   const postOf=p=>cellOf(p,d).d||'';
   const half=halveMap()[wdOf(curY,curM,d)]||{};
+  const lijstEerst=W.lijst_opvang==='eerst', lijstAan=!!W.lijst_opvang;
+  const offsVan=L=>{const V=verschuifOf(L); if(!V) return []; const o=[]; for(let k=1;k<=V.max;k++){if(V.r!=='vroeger') o.push(k); if(V.r!=='later') o.push(-k)} return o};
   const mv=(p,c)=>{const w=(CFG.posten[c]||{}).type==='lijst'?'dag':((s.openWhich||{})[c]||'dag'); const cc=cellOf(p,d);
     if(w==='VM') return [{p,d,f:'d',v:c},{p,d,f:'n',v:(cc.d===c?'':nmOf(cc))||half[c]||'-'}];
     if(w==='NM') return [{p,d,f:'n',v:c},{p,d,f:'d',v:cc.d||''}];
     return [{p,d,f:'d',v:c},{p,d,f:'n',v:half[c]||''}]};
+  // een dag (in deze maand) met overschot voor lijst L: iemand zonder post of op een overlooppost die L kan doen
+  const andereDag=L=>{for(const off of offsVan(L)){const d2=d+off; if(d2<1||d2>dim(curY,curM)||!isWork(curY,curM,d2)) continue;
+      const s2=dayStatus(d2);
+      const q=s2.free.find(x=>canDo(x,L))||R.find(x=>{const pc=cellOf(x,d2).d; return pc&&ovl[pc]&&!s2.req.posts.includes(pc)&&canDo(x,L)});
+      if(q) return {d2,q}} return null};
+  const dagTxt=d2=>`${wdOf(curY,curM,d2)} ${d2}/${curM}`;
   for(const c of s.openPosts){
-    const name=((CFG.posten[c]||{}).naam||c)+((s.openWhich||{})[c]&&s.openWhich[c]!=='dag'?` (${s.openWhich[c]})`:''); let n=0; const push=x=>{if(n<4){out.push({post:c,...x}); n++}};
-    for(const p of s.free) if(canDo(p,c)) push({tekst:`${p} (nog zonder post) neemt ${name}`,changes:mv(p,c)});
+    const name=((CFG.posten[c]||{}).naam||c)+((s.openWhich||{})[c]&&s.openWhich[c]!=='dag'?` (${s.openWhich[c]})`:'');
+    const L=[]; const gezien=new Set(); const push=(prio,x)=>{const k=x.tekst; if(gezien.has(k)) return; gezien.add(k); L.push({prio,post:c,...x})};
+    for(const p of s.free) if(canDo(p,c)) push(10,{tekst:`${p} (nog zonder post) neemt ${name}`,changes:mv(p,c)});
     for(const p of R){const cur=postOf(p); if(!cur||cur===c) continue;
-      if((ovl[cur]&&!s.req.posts.includes(cur))||s.req.gewenst.includes(cur)) if(canDo(p,c)) push({tekst:`${p} schuift van ${cur} naar ${name}${s.req.gewenst.includes(cur)?` (gewenste post ${cur} blijft open)`:''}`,changes:mv(p,c)});}
-    const isLijst=(CFG.posten[c]||{}).type==='lijst';
-    if(W.lijst_opvang&&!isLijst) for(const p of R){const cur=postOf(p); if(!cur||(CFG.posten[cur]||{}).type!=='lijst'||!canDo(p,c)) continue;
-      // lijst naar een andere dag: zoek een dag met een vrije of overloop-collega die de lijst kan doen
-      let alt=null;
-      for(const off of [1,-1,2,-2,3,-3,4,-4,5,-5,6,-6,7,-7]){const d2=d+off; if(d2<1||d2>dim(curY,curM)||!isWork(curY,curM,d2)) continue;
-        const s2=dayStatus(d2);
-        const cand=s2.free.find(q=>canDo(q,cur))||R.find(q=>{const pc=cellOf(q,d2).d; return pc&&ovl[pc]&&!s2.req.posts.includes(pc)&&canDo(q,cur)});
-        if(cand){alt={d2,q:cand}; break}}
-      if(alt) push({tekst:`${p} laat ${cur} en neemt ${name}; ${cur} wordt extra ingepland op ${wdOf(curY,curM,alt.d2)} ${alt.d2}/${curM} bij ${alt.q}`,changes:[...mv(p,c),{p:alt.q,d:alt.d2,f:'d',v:cur},{p:alt.q,d:alt.d2,f:'n',v:''}]});
-      else push({tekst:`${p} laat ${cur} en neemt ${name} (geen andere dag gevonden voor ${cur})`,changes:mv(p,c)});}
-    // wisselketen
-    for(const a of R){const pa=postOf(a); if(!pa||!s.req.posts.includes(pa)||!canDo(a,c)) continue;
-      const b=s.free.find(q=>canDo(q,pa))||R.find(q=>{const pq=postOf(q); return pq&&ovl[pq]&&!s.req.posts.includes(pq)&&canDo(q,pa)});
-      if(b) push({tekst:`${a} schuift van ${pa} naar ${name}, ${b} neemt ${pa}`,changes:[...mv(a,c),...mv(b,pa)]});}
-    if(isLijst){ // een lijst kan altijd naar een andere dag schuiven
-      for(const off of [1,-1,2,-2,3,-3,4,-4,5,-5,6,-6,7,-7]){const d2=d+off; if(d2<1||d2>dim(curY,curM)||!isWork(curY,curM,d2)) continue;
-        const s2=dayStatus(d2); const q=s2.free.find(x=>canDo(x,c))||R.find(x=>{const pc=cellOf(x,d2).d; return pc&&ovl[pc]&&!s2.req.posts.includes(pc)&&canDo(x,c)});
-        if(q){push({tekst:`${name} schuift naar ${wdOf(curY,curM,d2)} ${d2}/${curM} bij ${q}`,changes:[{p:q,d:d2,f:'d',v:c},{p:q,d:d2,f:'n',v:''}],vervalt:c}); break}}
-    } else for(const op of opof){ if(op===c) continue; const h=s.holders[op]||[]; for(const p of h) if(canDo(p,c)) push({tekst:`${p} verlaat ${op} en neemt ${name}; ${op} vervalt die dag`,changes:mv(p,c),vervalt:op});}
-    if(!n) out.push({post:c,tekst:isLijst?`Deze week is er niemand vrij om ${name} over te nemen. Laat de lijst vervallen en plan ze zelf in op een andere dag.`:`Geen oplossing gevonden voor ${name}. Laat de post vervallen of zet iemand van verlof terug.`,changes:[],vervalt:c,enkelVervallen:true});
+      const gew=s.req.gewenst.includes(cur);
+      if((ovl[cur]&&!s.req.posts.includes(cur))||gew) if(canDo(p,c)) push(gew?50:20,{tekst:`${p} schuift van ${cur} naar ${name}${gew?` (gewenste post ${cur} blijft open)`:''}`,changes:mv(p,c)});}
+    const isLijst=!!verschuifOf(c);
+    if(lijstAan&&!isLijst) for(const p of R){const cur=postOf(p); if(!cur||!verschuifOf(cur)||!canDo(p,c)) continue;
+      const alt=andereDag(cur);
+      if(alt) push(lijstEerst?15:45,{tekst:`${p} laat ${cur} en neemt ${name}; ${cur} schuift naar ${dagTxt(alt.d2)} bij ${alt.q}`,changes:[...mv(p,c),{p:alt.q,d:alt.d2,f:'d',v:cur},{p:alt.q,d:alt.d2,f:'n',v:''},{p:alt.q,d:alt.d2,f:'vs',v:`${cur}|${iso(curY,curM,d)}`}],verschuift:{c:cur}});
+      else push(70,{tekst:`${p} laat ${cur} en neemt ${name} (geen dag met overschot gevonden voor ${cur}: zelf inplannen)`,changes:mv(p,c)});}
+    // wisselketens (max 4 stappen): A neemt de open post, B neemt de post van A, ... tot iemand zonder post, een overlooppost of een verschuifbare post
+    { const heel=p=>{const cc=cellOf(p,d); const x=cc.d; return x&&CFG.posten[x]&&(!cc.n||cc.n===x||cc.n==='-')?x:''};
+      const q0=[{post:c,stappen:[],used:new Set()}]; let n=0;
+      const txt=st=>st.map(z=>`${z.p} ${z.van} → ${z.naar}`).join(', ');
+      const ch=st=>st.flatMap((z,i)=>i===0?mv(z.p,z.naar):[{p:z.p,d,f:'d',v:z.naar},{p:z.p,d,f:'n',v:half[z.naar]||''}]);
+      while(q0.length&&n<6){const st=q0.shift(); if(st.stappen.length>=4) continue;
+        for(const h of R){ if(st.used.has(h)||!canDo(h,st.post)) continue; const x=heel(h); if(!x||x===c||st.stappen.some(z=>z.van===x)) continue;
+          const stappen=st.stappen.concat({p:h,van:x,naar:st.post}); const used=new Set(st.used).add(h); const L=stappen.length;
+          if(L>1){ // keten van 1 stap staat al bij de eenvoudige voorstellen hierboven
+            const f=s.free.find(q=>!used.has(q)&&canDo(q,x));
+            if(f){push(22+2*L,{tekst:`${txt(stappen)}, ${f} (nog zonder post) neemt ${x}`,changes:[...ch(stappen),...mv(f,x)]}); n++; continue}
+            if(ovl[x]&&!s.req.posts.includes(x)){push(30+2*L,{tekst:`${txt(stappen)} (overlooppost ${x} valt weg)`,changes:ch(stappen)}); n++; continue}
+            if(lijstAan&&verschuifOf(x)){const alt=andereDag(x); if(alt){push((lijstEerst?18:46)+2*L,{tekst:`${txt(stappen)}; ${x} schuift naar ${dagTxt(alt.d2)} bij ${alt.q}`,changes:[...ch(stappen),{p:alt.q,d:alt.d2,f:'d',v:x},{p:alt.q,d:alt.d2,f:'n',v:''},{p:alt.q,d:alt.d2,f:'vs',v:`${x}|${iso(curY,curM,d)}`}],verschuift:{c:x}}); n++; continue}}
+          }
+          if(s.req.posts.includes(x)||s.req.gewenst.includes(x)||verschuifOf(x)) q0.push({post:x,stappen,used})}}
+    }
+    if(isLijst){ // de lijst zelf kan naar een andere dag
+      const alt=andereDag(c);
+      if(alt) push(lijstEerst?15:45,{tekst:`${name} schuift naar ${dagTxt(alt.d2)} bij ${alt.q}`,changes:[{p:alt.q,d:alt.d2,f:'d',v:c},{p:alt.q,d:alt.d2,f:'n',v:''},{p:alt.q,d:alt.d2,f:'vs',v:`${c}|${iso(curY,curM,d)}`}],vervalt:c});
+    } else for(const op of opof){ if(op===c) continue; const h=s.holders[op]||[]; for(const p of h) if(canDo(p,c)) push(60,{tekst:`${p} verlaat ${op} en neemt ${name}; ${op} vervalt die dag`,changes:mv(p,c),vervalt:op});}
+    L.sort((x,y)=>x.prio-y.prio); out.push(...L.slice(0,6));
+    if(!L.length) out.push({post:c,tekst:isLijst?`Er is geen dag met overschot om ${name} over te nemen. Laat de lijst vervallen en plan ze zelf in op een andere dag.`:`Geen oplossing gevonden voor ${name}. Laat de post vervallen of zet iemand van verlof terug.`,changes:[],vervalt:c,enkelVervallen:true});
   }
   return out;
 }
 function applySuggestion(d,sg){
   if(sg.changes.length) commit(sg.changes,`Tekort ${sg.post} op ${d}/${curM}: ${sg.tekst}`);
   if(sg.vervalt) setVervallen(d,sg.vervalt,true);
+  if(sg.verschuift&&sg.verschuift.c!==sg.vervalt) setVervallen(d,sg.verschuift.c,true);
   toast(sg.enkelVervallen?`${sg.post} vervalt op ${d}/${curM}.`:'Toegepast: '+sg.tekst,'',!!sg.changes.length);
 }
 let showTek=false;
@@ -2522,7 +2735,7 @@ function renderTekorten(){
   if(!rows.length){box.innerHTML='<div class="note">Geen open verplichte posten deze maand.</div>';return}
   box.innerHTML=rows.map(({d,s})=>{const sg=suggestionsFor(d);
     return `<div class="tekrow"><div><button class="linkday" data-tekday="${d}" title="Toon deze dag in het rooster">${wdOf(curY,curM,d)} ${d}/${curM}</button><div class="tags" style="margin-top:3px">${s.openPosts.map(c=>`<span class="tag" style="background:var(--bad-soft);color:var(--bad)">${esc(c)}${s.openWhich[c]&&s.openWhich[c]!=='dag'?' '+s.openWhich[c]:''}</span>`).join('')}</div></div>
-      <div style="display:grid;gap:4px">${s.openPosts.map(c=>waaromOpen(d,c,s)).join('')}${sg.slice(0,3).map((x,i)=>`<div class="bar" style="justify-content:space-between;gap:8px"><span style="font-size:.9rem">${esc(x.tekst)}</span><button class="btn" data-sgd="${d}" data-sgi="${sg.indexOf(x)}"${DIS()}>${x.enkelVervallen?'Laten vervallen':'Toepassen'}</button></div>`).join('')}${sg.length>3?`<span class="muted" style="font-size:.85rem">Meer opties in het palet van deze dag.</span>`:''}</div></div>`}).join('');
+      <div style="display:grid;gap:4px">${s.openPosts.map(c=>waaromOpen(d,c,s)).join('')}${s.openPosts.flatMap(c=>sg.filter(x=>x.post===c).slice(0,2)).map((x,i)=>`<div class="bar" style="justify-content:space-between;gap:8px"><span style="font-size:.9rem">${esc(x.tekst)}</span><button class="btn" data-sgd="${d}" data-sgi="${sg.indexOf(x)}"${DIS()}>${x.enkelVervallen?'Laten vervallen':'Toepassen'}</button></div>`).join('')}${sg.length>s.openPosts.length*2?`<span class="muted" style="font-size:.85rem">Meer opties in het palet van deze dag.</span>`:''}</div></div>`}).join('');
   box.querySelectorAll('[data-tekday]').forEach(b=>b.onclick=()=>{const d=+b.dataset.tekday; openPalette(d); const th=document.querySelector(`#gridWrap th[data-day="${d}"]`); if(th) th.scrollIntoView({block:'nearest',inline:'center',behavior:'smooth'})});
   box.querySelectorAll('[data-sgd]').forEach(b=>b.onclick=()=>{const d=+b.dataset.sgd; applySuggestion(d,suggestionsFor(d)[+b.dataset.sgi])});
 }
@@ -2544,6 +2757,11 @@ const fmtNL=s=>s?s.split('-').reverse().join('/'):'';
 /* ---------- kransen, vergaderingen en andere events ---------- */
 function evDefs(){return (regels.events||{}).defs||[]}
 function evByCode(c){return evDefs().find(e=>e.code===c)}
+// wie kan een krans doen: de eigen code bij de competenties, of (met e.comp) wie die post kan doen, bv. het cardioteam = wie CAR kan
+// afwezigheden die een krans niet tegenhouden (bv. UH: de collega logt 's avonds thuis in voor de krans)
+const kransOk=()=>new Set((regels.posten||{}).krans_ok??['UH']);
+const blokKrans=x=>!!x&&(x==='RW-'||(LEAVEISH(x)&&!kransOk().has(x)));
+function evTeam(e,p){return e.comp?canDo(p,e.comp):postsOf(p).includes(e.code)}
 const evOf=c=>[...new Set([...((c&&c.e)||[]),...((c&&c.ea)||[])])];
 const homeOf=c=>!c||c.h==='-'?'':((c.h||c.ha)?'dag':''); // HOME geldt altijd voor de hele dag
 function mondayUTC(y,m,d){const t=Date.UTC(y,m-1,d); const wd=(new Date(t).getUTCDay()+6)%7; return t-wd*864e5}
@@ -2575,6 +2793,7 @@ function herhTxt(e){const wds=(e.wds||[]).map(w=>WDLANG[w]).join(' en ');
   if(e.herh==='eenmalig') return (e.datums||[]).map(fmtNL).join(', ')||'nog geen datum';
   return 'geen vaste dagen, enkel manueel';
 }
+const evExtraTxt=e=>[e.loc?`op een post in ${e.loc}`:'',e.koppelPost?`bij voorkeur dezelfde als ${e.koppelPost} op ${WDLANG[e.koppelWd]||e.koppelWd}`:''].filter(Boolean).join(' · ');
 
 /* ---------- ASO's ---------- */
 function asoIssues(y,m,d){
@@ -2656,11 +2875,12 @@ function extraAssign(code,p,d,slot){
   }
   if(code[0]==='+'){
     const ev=code.slice(1); const on=!evOf(c).includes(ev);
+    { const def0=evByCode(ev); if(on&&def0&&def0.wie==='competentie'&&!evTeam(def0,p)&&compStrikt()){toast(`${p} heeft de competentie voor ${ev} niet. Geef ${p} eerst die competentie (Instellingen → Kransen), of kies iemand anders.`,'warn'); return true} }
     const ch=[{p,d,f:'e',v:on?[...(c.e||[]),ev]:(c.e||[]).filter(x=>x!==ev)}];
     if(!on&&(c.ea||[]).includes(ev)) ch.push({p,d,f:'ea',v:(c.ea||[]).filter(x=>x!==ev)});
     const def=evByCode(ev); const notes=[];
-    if(on&&def&&def.wie==='competentie'&&!postsOf(p).includes(ev)) notes.push(`Let op: ${ev} staat niet bij de competenties van ${p}`);
-    if(on&&LEAVEISH(c.d)&&LEAVEISH(nmOf(c))) notes.push(`Let op: ${p} is afwezig (${c.d})`);
+    if(on&&def&&def.wie==='competentie'&&!evTeam(def,p)) notes.push(`Let op: ${ev} staat niet bij de competenties van ${p}`);
+    if(on&&blokKrans(c.d)&&blokKrans(nmOf(c)||c.d)) notes.push(`Let op: ${p} is afwezig (${c.d})`);
     const txt=`${p} ${d}/${curM}: ${ev} ${on?'toegevoegd':'verwijderd'}`;
     commit(ch,txt); toast(txt+(notes.length?' · '+notes.join(' · '):''),notes.length?'warn':'',true); return true;
   }
@@ -2685,17 +2905,20 @@ function dayExtras(y,m,d,cel,nzSet,st){
   for(const e of eventsOn(y,m,d)){ if(e.wie==='iedereen') continue;
     let need=(+e.aantal||1)-R.filter(p=>evOf((cel[p]||{})[d]).includes(e.code)).length; if(need<=0) continue;
     const vk=e.voorkeur||[]; const cands=[];
+    // hoe vaak deed elke collega deze krans al deze maand (ook manueel geplaatst)
+    const maandN=p=>{let n=0; for(let dd=1;dd<d;dd++) if(evOf((cel[p]||{})[dd]).includes(e.code)) n++; return n};
     for(const p of R){ if(!inDienst(p,sD)||!puIncl(p,wd)) continue;
       const c=(cel[p]||{})[d]||{}; const hc=e.dp==='NM'?[nmOf(c)]:e.dp==='VM'?[c.d||'']:[c.d||'',nmOf(c)];
-      if(hc.some(x=>LEAVEISH(x)||x==='RW-')) continue;
-      if(e.dp==='AV'&&LEAVEISH(c.a)) continue;
+      if(hc.some(blokKrans)) continue;
+      if(e.dp==='AV'&&blokKrans(c.a)) continue;
+      if(e.loc&&!hc.some(x=>x&&locOf(x)===e.loc)) continue;
       const hasPref=hc.some(x=>vk.includes(x));
-      if(e.wie==='voorkeurpost'){if(!hasPref) continue} else if(!postsOf(p).includes(e.code)) continue;
-      cands.push([(hasPref?-100:0)+(st.cnt[p+'|'+e.code]||0)+(evOf(c).length?3:0)+Math.random()*.5,p]);
+      if(e.wie==='voorkeurpost'){if(!hasPref) continue} else if(!evTeam(e,p)) continue;
+      cands.push([(hasPref?-30:0)+12*maandN(p)+(evOf(c).length?3:0)+Math.random()*.5,p]);
     }
     cands.sort((a,b)=>a[0]-b[0]);
     for(const [,p] of cands.slice(0,need)){cel[p]=cel[p]||{}; const cc=cel[p][d]=cel[p][d]||{}; cc.ea=[...(cc.ea||[]),e.code]; st.ev++; st.cnt[p+'|'+e.code]=(st.cnt[p+'|'+e.code]||0)+1; need--}
-    if(need>0&&e.verplicht!==false) st.gaps.push({key:ymKey(y,m),d,c:e.code});
+    if(need>0&&e.verplicht!==false) st.gaps.push({key:ymKey(y,m),d,c:e.code+(e.loc?` (niemand van het team in ${e.loc})`:'')});
   }
 }
 
@@ -2746,24 +2969,28 @@ const EV_DP=[['VM','voormiddag'],['NM','namiddag'],['AV','avond'],['dag','hele d
 let evEdit=null, evErr='';
 function renderEvents(){
   const el=document.getElementById('sub-events'); const defs=evDefs();
-  const comp=c=>R.filter(p=>postsOf(p).includes(c));
+  const comp=e=>R.filter(p=>evTeam(e,p));
   let h=`<div class="panel"><div class="phead"><h2>Kransen, vergaderingen en events</h2><button class="btn primary" id="evNew"${DIS()}>Nieuw event</button></div>`;
   if(evEdit) h+=evFormHtml();
   h+=`<div class="scroll" style="max-height:none"><table class="t"><thead><tr><th>Code</th><th style="text-align:left">Naam</th><th style="text-align:left">Wanneer</th><th>Dagdeel</th><th style="text-align:left">Wie</th><th>Verplicht</th><th></th></tr></thead><tbody>
-    ${defs.map((e,i)=>`<tr><td class="code">${esc(e.code)}</td><td style="text-align:left">${esc(e.naam)}<br><small class="muted">${esc((EV_SOORT.find(x=>x[0]===e.soort)||['',''])[1])}</small></td><td style="text-align:left">${esc(herhTxt(e))}${e.vakantie===false?'<br><small class="muted">niet in schoolvakanties</small>':''}${e.van||e.tot?`<br><small class="muted">${e.van?'vanaf '+fmtNL(e.van):''} ${e.tot?'t/m '+fmtNL(e.tot):''}</small>`:''}</td><td>${esc(e.dp||'')}</td>
-      <td style="text-align:left">${e.wie==='iedereen'?'iedereen':e.wie==='voorkeurpost'?'wie '+esc((e.voorkeur||[]).join(' of '))+' heeft':`<span class="tags">${comp(e.code).map(p=>`<span class="tag ini">${esc(p)}</span>`).join('')||'<span class="neg">nog niemand</span>'}</span>${(e.voorkeur||[]).length?`<br><small class="muted">bij voorkeur wie ${esc(e.voorkeur.join(' of '))} heeft</small>`:''}`}</td>
+    ${defs.map((e,i)=>`<tr><td class="code">${esc(e.code)}</td><td style="text-align:left">${esc(e.naam)}<br><small class="muted">${esc((EV_SOORT.find(x=>x[0]===e.soort)||['',''])[1])}</small></td><td style="text-align:left">${esc(herhTxt(e))}${evExtraTxt(e)?`<br><small class="muted">${esc(evExtraTxt(e))}</small>`:''}${e.vakantie===false?'<br><small class="muted">niet in schoolvakanties</small>':''}${e.van||e.tot?`<br><small class="muted">${e.van?'vanaf '+fmtNL(e.van):''} ${e.tot?'t/m '+fmtNL(e.tot):''}</small>`:''}</td><td>${esc(e.dp||'')}</td>
+      <td style="text-align:left">${e.wie==='iedereen'?'iedereen':e.wie==='voorkeurpost'?'wie '+esc((e.voorkeur||[]).join(' of '))+' heeft':`<span class="tags">${e.comp?`<small class="muted">wie ${esc(e.comp)} kan:</small> `:''}${comp(e).map(p=>`<span class="tag ini">${esc(p)}</span>`).join('')||'<span class="neg">nog niemand</span>'}</span>${(e.voorkeur||[]).length?`<br><small class="muted">bij voorkeur wie ${esc(e.voorkeur.join(' of '))} heeft</small>`:''}`}</td>
       <td>${e.wie==='iedereen'?'—':e.verplicht===false?'gewenst':'verplicht'}</td><td><span class="bar" style="flex-wrap:nowrap"><button class="btn" data-eved="${i}"${DIS()}>Aanpassen</button><button class="btn" data-evdel="${i}"${DIS()}>Verwijderen</button></span></td></tr>`).join('')||'<tr><td colspan="7" class="muted">Nog geen events.</td></tr>'}
     </tbody></table></div>
+    <div class="bar" style="gap:6px;flex-wrap:wrap"><span style="font-size:.9rem">Afwezigheden die een krans <b>niet</b> tegenhouden:</span>${togList('data-kok',[...ABSENT].filter(c=>!['V08','V09','V10','RW-'].includes(c)&&!/^E\d\d$/.test(c)),[...kransOk()])}</div>
+    <p class="note" style="margin:0">Met een <b>locatie</b> zorgt de uitrol dat iemand van het team die dag op een post op die locatie staat (bv. het punctieteam in Maaseik). Met een <b>koppeling</b> krijgt wie de krans deed voorrang op die post later in de week (bv. CAR op donderdag). De uitrol verdeelt kransen zo gelijk mogelijk binnen de maand.</p>
     <p class="note" style="margin:0">Kransen komen in het rooster in de rij <b>extra</b> onder elke radioloog. De postuitrol wijst ze toe aan een aanwezige collega met de competentie, bij voorkeur iemand die die dag een van de voorkeursposten heeft. Wie een krans kan doen, stel je hier of per radioloog in (Radiologen → Kransen en events). Events voor iedereen (vergadering, personeelsfeest) verschijnen bovenaan in de rij Agenda.</p></div>`;
   el.innerHTML=h;
   document.getElementById('evNew').onclick=()=>{evEdit={i:-1,e:{code:'',naam:'',soort:'krans',dp:'NM',herh:'wekelijks',wds:['ma'],wie:'competentie',voorkeur:[],verplicht:true,vakantie:true,aantal:1}}; evErr=''; renderEvents()};
   el.querySelectorAll('[data-eved]').forEach(b=>b.onclick=()=>{evEdit={i:+b.dataset.eved,e:clone(defs[+b.dataset.eved])}; evErr=''; renderEvents()});
   el.querySelectorAll('[data-evdel]').forEach(b=>b.onclick=()=>{const e=defs[+b.dataset.evdel]; saveRegel(['events','defs'],defs.filter((_,i)=>i!==+b.dataset.evdel),`Event ${e.code} (${herhTxt(e)}) verwijderd`)});
+  el.querySelectorAll('[data-kok]').forEach(b=>b.onclick=()=>{const cur=[...kransOk()], c=b.dataset.kok, on=!cur.includes(c);
+    saveRegel(['posten','krans_ok'],on?cur.concat(c):cur.filter(x=>x!==c),`${c} houdt een krans ${on?'niet':'wel'} tegen`)});
   if(evEdit) bindEvForm();
 }
 function evFormHtml(){
   const e=evEdit.e; const codes=Object.keys(CFG.posten);
-  const comp=evEdit.i>=0&&e.code&&e.wie==='competentie'?`<div><h4 class="lbl">Wie kan ${esc(e.code)} doen</h4><div class="toggles">${R.map(p=>`<button class="tog" data-evp="${esc(p)}" aria-pressed="${postsOf(p).includes(e.code)}"${DIS()}>${esc(p)}</button>`).join('')}</div><p class="muted" style="margin:4px 0 0;font-size:.82rem">Wordt meteen opgeslagen bij de competenties van de radioloog.</p></div>`:'';
+  const comp=evEdit.i>=0&&e.code&&e.wie==='competentie'&&!e.comp?`<div><h4 class="lbl">Wie kan ${esc(e.code)} doen</h4><div class="toggles">${R.map(p=>`<button class="tog" data-evp="${esc(p)}" aria-pressed="${postsOf(p).includes(e.code)}"${DIS()}>${esc(p)}</button>`).join('')}</div><p class="muted" style="margin:4px 0 0;font-size:.82rem">Wordt meteen opgeslagen bij de competenties van de radioloog.</p></div>`:'';
   return `<div class="aform" style="display:grid;gap:12px"><h3 style="margin:0">${evEdit.i<0?'Nieuw event':'Event aanpassen'}</h3>
     <div class="fields">
       <label for="fvCode">Code (kort)<input id="fvCode" maxlength="6" value="${esc(e.code)}"></label>
@@ -2787,6 +3014,12 @@ function evFormHtml(){
       <label for="fvAantal">Aantal collega's${numIn('fvAantal',e.aantal||1,'min="1" max="5"')}</label>
       <label for="fvVerpl">Bezetting${sel('fvVerpl',[['1','verplicht (open = tekort)'],['0','gewenst']],e.verplicht===false?'0':'1')}</label>`:''}
     </div>
+    ${e.wie==='competentie'?`<div class="fields">
+      <label for="fvComp">Wie kan het<span class="muted" style="font-size:.8rem">eigen lijst, of wie een bepaalde post kan</span>${sel('fvComp',[['','eigen lijst (hieronder)'],...Object.keys(CFG.posten).map(c=>[c,'wie '+c+' kan'])],e.comp||'')}</label>
+      <label for="fvLoc">Locatie<span class="muted" style="font-size:.8rem">wie de krans doet, staat die dag op een post in</span>${sel('fvLoc',[['','maakt niet uit'],...locLijst().filter(l=>l!=='Overal (lijst)').map(l=>[l,l])],e.loc||'')}</label>
+      <label for="fvKp">Bij voorkeur dezelfde collega als<span class="muted" style="font-size:.8rem">op een post later in dezelfde week</span>${sel('fvKp',[['','—'],...Object.keys(CFG.posten).map(c=>[c,c])],e.koppelPost||'')}</label>
+      <label for="fvKw">op${sel('fvKw',WD5.map(w=>[w,WDLANG[w]]),e.koppelWd||'do')}</label>
+    </div>`:''}
     ${comp}
     ${evErr?`<p class="err" style="margin:0">${esc(evErr)}</p>`:''}
     <div class="bar"><button class="btn primary" id="fvSave"${DIS()}>Opslaan</button><button class="btn" id="fvCancel">Annuleren</button><span class="muted" style="font-size:.82rem">Codes van posten (${esc(codes.slice(0,6).join(', '))}…) kunnen niet.</span></div></div>`;
@@ -2800,10 +3033,13 @@ function readEvForm(){
   if(v('fvVk')!==undefined) e.voorkeur=v('fvVk').split(/[,;\s]+/).filter(Boolean);
   if(v('fvAantal')!==undefined) e.aantal=Math.max(1,+v('fvAantal')||1);
   if(v('fvVerpl')!==undefined) e.verplicht=v('fvVerpl')!=='0';
+  if(v('fvComp')!==undefined) e.comp=v('fvComp'); if(v('fvLoc')!==undefined) e.loc=v('fvLoc'); if(v('fvKp')!==undefined) e.koppelPost=v('fvKp'); if(v('fvKw')!==undefined) e.koppelWd=v('fvKw');
+  if(!e.comp) delete e.comp;
+  if(e.wie!=='competentie'){delete e.comp; delete e.loc; delete e.koppelPost; delete e.koppelWd} if(!e.koppelPost) delete e.koppelWd; if(!e.loc) delete e.loc; if(!e.koppelPost) delete e.koppelPost;
 }
 function bindEvForm(){
   const rer=()=>{readEvForm(); renderEvents()};
-  for(const id of ['fvHerh','fvWie']) document.getElementById(id).onchange=rer;
+  for(const id of ['fvHerh','fvWie','fvComp']){const x=document.getElementById(id); if(x) x.onchange=rer}
   document.querySelectorAll('[data-evwd]').forEach(b=>b.onclick=()=>{readEvForm(); const w=b.dataset.evwd, e=evEdit.e; e.wds=(e.wds||[]).includes(w)?e.wds.filter(x=>x!==w):[...(e.wds||[]),w]; renderEvents()});
   document.querySelectorAll('[data-evp]').forEach(b=>b.onclick=()=>{readEvForm(); const p=b.dataset.evp, c=evEdit.e.code, cur=postsOf(p); const on=!cur.includes(c);
     savePersFields(p,{posten:on?cur.concat(c):cur.filter(x=>x!==c)},`${p}: ${on?'kan nu':'doet niet langer'} ${c}`)});
@@ -3413,6 +3649,7 @@ function reject(r,reden){setReq(r.id,{status:'afgekeurd',reden,beslist:{t:Date.n
 
 /* eerlijk voorstel per fase: meerdere willekeurige volgordes, behoud de beste */
 function fairProposal(y,fase){
+  if(fase===4) return fase4Proposal(y);
   const pend=aanvragen.filter(a=>a.jaar===y&&['ingediend','wachtlijst'].includes(a.status)&&(a.type==='superprio'||(a.type==='weken'&&(a.fase||1)===fase)));
   if(!pend.length) return null;
   const shuffle=a=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1)); [a[i],a[j]]=[a[j],a[i]]} return a};
@@ -3437,6 +3674,24 @@ function fairProposal(y,fase){
   return best;
 }
 
+/* fase 4: wie eerst komt, eerst maalt. In volgorde van indienen (datum en uur); toekennen zolang de bezetting en het verlofrecht het toelaten. */
+function fase4Proposal(y){
+  const pend=aanvragen.filter(a=>a.jaar===y&&['ingediend','wachtlijst'].includes(a.status)&&['dagen','weken'].includes(a.type)&&(a.fase||4)===4)
+    .sort((a,b)=>stempel(a).localeCompare(stempel(b)));
+  if(!pend.length) return null;
+  const extra=new Map(); const acc=[], rej={};
+  for(const r of pend){
+    const ds=reqDays(r); let fail=null;
+    const q=checkRequest(r).items.find(x=>x.lvl==='bad'&&(x.tekst.includes('Verlofrecht')||x.tekst.includes('wacht tijdens')));
+    if(q) fail=q.tekst;
+    if(!fail) for(const x of ds){const {y:yy,m,d}=parseISO(x.datum); const ex=new Set([r.p,...(extra.get(x.datum)||[])]); const c=coverage(yy,m,d,ex);
+      if(c.length){const who=[...(extra.get(x.datum)||[])]; fail=`tekort aan ${c.map(z=>(CFG.posten[z]||{}).naam||z).join(', ')} op ${fmtD(x.datum)}${who.length?` (al toegekend aan ${who.join(', ')}, die eerder indienden)`:''}`; break}}
+    if(fail){rej[r.id]=fail; continue}
+    acc.push(r.id); for(const x of ds){const s=extra.get(x.datum)||new Set(); s.add(r.p); extra.set(x.datum,s)}
+  }
+  return {score:0,acc:new Set(acc),rej,fase:4,y,ids:pend.map(a=>a.id)};
+}
+
 /* ---------- UI ---------- */
 let af={open:false,p:'',type:'verlof',soort:'V',weken:[],dagen:[],van:'',tot:'',nieuw:'V90',d1:'',p2:'',d2:'',ingediend:'',fase:'',opm:'',err:''};
 let aFilter={status:'open',p:''}; let aJaar=null; let voorstel=null; let rejectOpen=null;
@@ -3445,7 +3700,7 @@ function renderAanvragen(){
   if(aJaar===null) aJaar=curY+1;
   const fz=regels.verlof.fasen||[]; const today=todayISO(); const fNow=faseFor(today,aJaar);
   let h=`<div class="panel"><div class="phead"><div class="bar"><h2>Aanvragen</h2>${sel('aJaar',[curY-1,curY,curY+1,curY+2].map(v=>[v,'verlofjaar '+v]),aJaar)}<span class="pill ${fNow<4?'warn':'ok'}">Vandaag: ${fNow<4?`fase ${fNow} (tot ${ddmm(fz[fNow-1])})`:'losse dagen (fase 4)'}</span></div>
-    <div class="bar"><button class="btn primary" id="aNew"${DIS()}>+ Nieuwe aanvraag</button>${sel('aFase',[[1,'fase 1'],[2,'fase 2'],[3,'fase 3']],Math.min(fNow,3))}<button class="btn" id="aFair"${DIS()}>Eerlijk voorstel</button></div></div>
+    <div class="bar"><button class="btn primary" id="aNew"${DIS()}>+ Nieuwe aanvraag</button>${sel('aFase',[[1,'fase 1'],[2,'fase 2'],[3,'fase 3'],[4,'fase 4 (losse dagen)']],fNow)}<button class="btn" id="aFair"${DIS()}>Eerlijk voorstel</button></div></div>
     <div class="phead" style="border-bottom:1px solid var(--line)"><div class="bar">${sel('aSt',[['open','te beoordelen en wachtlijst'],['alle','alle statussen'],['goedgekeurd','goedgekeurd'],['afgekeurd','afgekeurd']],aFilter.status)}${sel('aP',[['','alle collega\'s'],...R.map(p=>[p,p])],aFilter.p)}</div><span class="muted" style="font-size:.85rem">Deadlines: ${fz.map((f,i)=>`fase ${i+1} ${ddmm(f)}`).join(' · ')} (${aJaar-1})</span></div>`;
   if(af.open) h+=renderAForm();
   if(voorstel&&voorstel.y===aJaar) h+=renderVoorstel();
@@ -3494,9 +3749,9 @@ function defaultReden(r){const b=checkRequest(r).items.find(i=>i.lvl==='bad'); r
 function renderVoorstel(){
   const v=voorstel; const by=id=>aanvragen.find(a=>a.id===id);
   return `<div class="eb voorstel"><h4 class="lbl">Eerlijk voorstel fase ${v.fase} · ${v.acc.size} van ${v.ids.length} aanvragen toekennen</h4>
-    <p class="muted" style="margin:0;font-size:.88rem">Superprioriteitsweken komen eerst. De rest werd in 40 willekeurige volgordes geprobeerd; dit voorstel kent de meeste weken toe aan de meeste collega's zonder de minimumbezetting te breken. De historiek van vorige jaren kent de applicatie nog niet: weeg die zelf mee.</p>
+    ${v.fase===4?`<p class="muted" style="margin:0;font-size:.88rem">Fase 4: wie eerst komt, eerst maalt. De aanvragen staan in volgorde van indienen (datum en uur); elke aanvraag wordt toegekend als de bezetting en het verlofrecht het dan nog toelaten, rekening houdend met wie eerder indiende.</p>`:`<p class="muted" style="margin:0;font-size:.88rem">Superprioriteitsweken komen eerst. De rest werd in 40 willekeurige volgordes geprobeerd; dit voorstel kent de meeste weken toe aan de meeste collega's zonder de minimumbezetting te breken. De historiek van vorige jaren kent de applicatie nog niet: weeg die zelf mee.</p>`}
     <ul class="checks">${v.ids.map(id=>{const r=by(id); if(!r) return ''; return `<li class="${v.acc.has(id)?'ok':'bad'}"><b>${esc(r.p)}</b> ${esc(reqLabel(r))}: ${v.acc.has(id)?'toekennen':'niet toekennen, '+esc(v.rej[id]||'')}</li>`}).join('')}</ul>
-    <div class="bar"><button class="btn primary" id="vOk"${DIS()}>Voorstel overnemen</button><button class="btn" id="vAgain">Andere loting</button><button class="btn" id="vNo">Sluiten</button></div></div>`;
+    <div class="bar"><button class="btn primary" id="vOk"${DIS()}>Voorstel overnemen</button>${v.fase===4?'':'<button class="btn" id="vAgain">Andere loting</button>'}<button class="btn" id="vNo">Sluiten</button></div></div>`;
 }
 function bindAanvragen(list){
   const $=id=>document.getElementById(id); const by=id=>aanvragen.find(a=>a.id===id);
@@ -3504,7 +3759,7 @@ function bindAanvragen(list){
   $('aSt').onchange=e=>{aFilter.status=e.target.value; renderAanvragen()};
   $('aP').onchange=e=>{aFilter.p=e.target.value; renderAanvragen()};
   $('aNew').onclick=()=>{af={open:true,uur:hhmm(Date.now()),p:R[0],type:'verlof',soort:'V',weken:[],dagen:[],van:'',tot:'',nieuw:'V90',d1:'',p2:'',d2:'',ingediend:todayISO(),fase:'',opm:'',err:''}; renderAanvragen()};
-  $('aFair').onclick=()=>{voorstel=fairProposal(aJaar,+$('aFase').value); if(!voorstel) toast(`Geen open verlofweken in fase ${$('aFase').value} voor ${aJaar}.`); renderAanvragen()};
+  $('aFair').onclick=()=>{voorstel=fairProposal(aJaar,+$('aFase').value); if(!voorstel) toast(+$('aFase').value===4?`Geen open aanvragen in fase 4 voor ${aJaar}.`:`Geen open verlofweken in fase ${$('aFase').value} voor ${aJaar}.`); renderAanvragen()};
   if(af.open){
     const keep=()=>{af.p=$('fP').value; af.type=$('fType').value; if($('fSoort')) af.soort=$('fSoort').value; af.ingediend=$('fIn').value; af.uur=$('fUur').value; if($('fFase')) af.fase=+$('fFase').value; if($('fNieuw')) af.nieuw=$('fNieuw').value; if($('fD1')){af.d1=$('fD1').value; af.d2=$('fD2').value; af.p2=$('fP2').value} af.opm=$('fOpm').value};
     $('fType').onchange=()=>{keep(); af.err=''; af.van=''; af.tot=''; renderAanvragen()};
@@ -3530,7 +3785,7 @@ function bindAanvragen(list){
   }
   if(voorstel){
     $('vNo').onclick=()=>{voorstel=null; renderAanvragen()};
-    $('vAgain').onclick=()=>{voorstel=fairProposal(voorstel.y,voorstel.fase); renderAanvragen()};
+    if($('vAgain')) $('vAgain').onclick=()=>{voorstel=fairProposal(voorstel.y,voorstel.fase); renderAanvragen()};
     $('vOk').onclick=()=>{const v=voorstel; voorstel=null; let a=0,b=0;
       for(const id of v.ids){const r=by(id); if(!r||!['ingediend','wachtlijst'].includes(r.status)) continue; if(v.acc.has(id)){approve(r); a++} else {reject(r,v.rej[id]||'niet in te plannen'); b++}}
       toast(`${a} aanvragen goedgekeurd, ${b} afgekeurd. De concept-mails staan bij elke aanvraag.`); renderAanvragen()};
@@ -3554,7 +3809,9 @@ function bindAanvragen(list){
 
 /* ---------- wachtwissel zoeken ---------- */
 const WE_W=new Set(['WGV','WGZ','WGG','WZV','WZZ','WZG']);
-let wz={p:'',datum:'',venster:'jaar',zelfde:'type',res:null,sel:new Set()};
+let wz={p:'',datum:'',venster:'jaar',zelfde:'type',soepel:false,perType:true,w2kort:true,res:null,sel:new Set()};
+// bij breder zoeken eventueel ook 1 vrije dag tussen twee wachten toelaten (nooit twee dagen na elkaar)
+const wzSoepel=()=>wz.zelfde==='breder'&&wz.soepel;
 const dOf=s=>{const [y,m,d]=s.split('-').map(Number); return {y,m,d,key:ymKey(y,m)}};
 const addD=(s,n)=>{const {y,m,d}=dOf(s); const x=new Date(y,m-1,d+n); return iso(x.getFullYear(),x.getMonth()+1,x.getDate())};
 const fmtW=s=>{const {y,m,d}=dOf(s); return `${wdOf(y,m,d)} ${d}/${m}`};
@@ -3574,11 +3831,19 @@ function wachtMogelijk(p,s,code,negeer){
   if(!c.vd&&(LEAVEISH(c.d)||LEAVEISH(nmOf(c))||(c.a&&LEAVEISH(c.a)))) return {ok:false,reden:'afwezig'};
   if(wachtOp(p,s)&&!negeer.includes(s)) return {ok:false,reden:'heeft al een wacht'};
   if((pi.wachtsysteem==='nachtweek')&&(code==='WGE'||code==='WGG')) return {ok:false,reden:'nachtweek'};
-  const W=regels.wacht; const minG=(+W.min_vrij||0)+1, streef=+W.streef_vrij||0; let warn='';
-  for(let k=-Math.max(minG,streef+1);k<=Math.max(minG,streef+1);k++){ if(!k) continue; const s2=addD(s,k); if(negeer.includes(s2)) continue;
-    const a2=wachtOp(p,s2); if(!a2) continue; const g=Math.abs(k);
-    if(g<minG) return {ok:false,reden:`te kort na ${wn(a2)} op ${fmtW(s2)}`};
-    if(g-1<streef) warn=`${g} dag${g>1?'en':''} ${k>0?'vóór':'na'} de eigen ${wn(a2)} van ${fmtW(s2)}`;}
+  const W=regels.wacht; const perType=wz.perType!==false; const V=perType?vrijPerCode():null;
+  const paar=a2=>{ // [minimaal vrije dagen, streefwaarde] tussen 'code' en a2
+    if(perType&&V.grp[code]&&V.grp[code]===V.grp[a2]) return [V.mnG[V.grp[code]],V.stG[V.grp[code]]];
+    return [+W.min_vrij||0,+W.streef_vrij||0]};
+  const bereik=Math.max(+W.min_vrij||0,+W.streef_vrij||0,...(perType?Object.values(V.mnG).concat(Object.values(V.stG)):[0]))+1; let warn='';
+  for(let k=-bereik;k<=bereik;k++){ if(!k) continue; const s2=addD(s,k); if(negeer.includes(s2)) continue;
+    const a2=wachtOp(p,s2); if(!a2) continue; const g=Math.abs(k), vrij=g-1; let [mn,st]=paar(a2);
+    // rond een 2de wacht (W2) volstaat een kortere rust (eigen regel), ook zonder breder te zoeken
+    if(wz.w2kort!==false&&(code==='W2'||a2==='W2')) mn=Math.min(mn,1);
+    const txt=`${vrij} vrije dag${vrij===1?'':'en'} ${k>0?'vóór':'na'} de eigen ${wn(a2)} van ${fmtW(s2)}`;
+    if(g<2) return {ok:false,reden:`te kort na ${wn(a2)} op ${fmtW(s2)}`}; // nooit twee dagen na elkaar
+    if(vrij<mn){ if(wzSoepel()&&vrij>=1&&code!=='W2'&&a2!=='W2'){ warn=txt+' (uitzondering)'; continue } return {ok:false,reden:`te kort na ${wn(a2)} op ${fmtW(s2)}`} }
+    if(vrij<st&&!/uitzondering/.test(warn)) warn=txt;}
   if(rondVerlofweek(p,s)){ if((regels.wacht.weekend_naast_verlof||'verboden')==='verboden') return {ok:false,reden:'weekend rond een verlofweek'}; warn=(warn?warn+'; ':'')+'weekend rond een verlofweek'; }
   const av=aanvraagOp(p,s); if(av) warn=(warn?warn+'; ':'')+av;
   return {ok:true,warn};
@@ -3600,6 +3865,37 @@ function zoekWissels(p,s,venster,zelfde){
   ruil.sort((a,b)=>(a.c2===code?0:a.zelfS?1:2)-(b.c2===code?0:b.zelfS?1:2)||a.afstand-b.afstand);
   return {p,s,code,soort,neem,ruil};
 }
+// ketenruil met drie: q neemt de wacht van p over, r neemt een wacht van q over, p neemt een wacht van r over.
+// Elke schakel volgt dezelfde ruilregel (dezelfde wacht / hetzelfde soort / breder) en dezelfde controles als een gewone ruil.
+// Enkel collega's q met wie geen rechtstreekse ruil bestaat.
+function ruilPast(zelfde,a,sa,b,sb){ if(zelfde==='code') return a===b; const zs=zelfdeSoort(a,sa,b,sb); if(zelfde==='type') return zs; return zs||(PROB.has(a)&&PROB.has(b)) }
+function zoekKetens(res,venster,zelfde,max){
+  if(!res) return []; const {p,s,code}=res; max=max||80;
+  const direct=new Set(res.ruil.map(x=>x.q)); const now=todayISO();
+  const {y:jy,m:jm,d:jd}=dOf(s); const lo=venster==='jaar'?iso(jy,1,1):addD(s,-venster*7), hi=venster==='jaar'?iso(jy,12,31):addD(s,venster*7);
+  const wachtenVan=q=>{const out=[]; for(const k of Object.keys(months).sort()){const [y,m]=k.split('-').map(Number); const row=((months[k].cellen||{})[q])||{};
+    for(const d of Object.keys(row).map(Number)){const a=row[d].a; const s2=iso(y,m,d); if(a&&WCODES.includes(a)&&s2>=now&&s2>=lo&&s2<=hi) out.push([s2,a])}} return out};
+  const ppl=R.filter(q=>q!==p&&!isExt(q)); const W={}; ppl.forEach(q=>W[q]=wachtenVan(q));
+  // (r, s_r) die p kan overnemen in ruil voor zijn wacht op s
+  const voorP=[]; for(const r of ppl) for(const [sr,cr] of W[r]){ if(sr===s) continue; // p blijft anders die dag toch van wacht if(!ruilPast(zelfde,code,s,cr,sr)) continue;
+    const t=wachtMogelijk(p,sr,cr,[s]); if(t.ok) voorP.push({r,sr,cr,warn:t.warn}); }
+  const out=[];
+  for(const q of ppl){ if(direct.has(q)) continue;
+    for(const [sq,cq] of W[q]){ if(!ruilPast(zelfde,code,s,cq,sq)) continue;
+      const hq=wachtMogelijk(q,s,code,[sq]); if(!hq.ok) continue;
+      for(const x of voorP){ if(x.r===q) continue; if(!ruilPast(zelfde,cq,sq,x.cr,x.sr)) continue;
+        const hr=wachtMogelijk(x.r,sq,cq,[x.sr]); if(!hr.ok) continue;
+        const ds=n=>Math.abs(Math.round((Date.parse(n)-Date.parse(s))/864e5));
+        out.push({q,sq,cq,r:x.r,sr:x.sr,cr:x.cr,
+          warn:[hq.warn?`${q}: nieuwe wacht ${hq.warn}`:'',hr.warn?`${x.r}: nieuwe wacht ${hr.warn}`:'',x.warn?`${p}: nieuwe wacht ${x.warn}`:''].filter(Boolean).join(' · '),
+          gelijk:(cq===code&&x.cr===code)?0:(zelfdeSoort(code,s,cq,sq)&&zelfdeSoort(cq,sq,x.cr,x.sr))?1:2,
+          afstand:ds(sq)+ds(x.sr)});
+      }}}
+  out.sort((a,b)=>a.gelijk-b.gelijk||!!a.warn-!!b.warn||a.afstand-b.afstand);
+  return out.slice(0,max);
+}
+const ketKey=k=>`K|${k.q}|${k.sq}|${k.r}|${k.sr}`;
+
 function eigenWachten(p){const out=[]; const now=todayISO();
   for(const k of Object.keys(months).sort()){const [y,m]=k.split('-').map(Number); const row=((months[k].cellen||{})[p])||{};
     for(const d of Object.keys(row).map(Number).sort((a,b)=>a-b)){const a=row[d].a; const s=iso(y,m,d); if(a&&WCODES.includes(a)&&s>=now) out.push([s,a])}}
@@ -3613,8 +3909,12 @@ function wisselMail(r,sel){
   const wie=[...new Set(ruil.map(x=>x.q).concat(neem.map(x=>x.q)))];
   const per=wie.map(q=>{const opt=ruil.filter(x=>x.q===q).map(x=>`jouw ${wn(x.c2)} op ${fmtW(x.s2)}`); const kan=neem.some(x=>x.q===q);
     return `- ${q}: ${opt.length?'ruilen tegen '+opt.join(' of '):''}${opt.length&&kan?', of ':''}${kan?'overnemen zonder ruil':''}`});
-  return {aan:wie.join(', '),onderwerp:`Wachtwissel gezocht: ${wn(r.code)} ${fmtW(r.s)}`,
-    tekst:`Beste collega's,\n\nIk zoek iemand om mijn ${wn(r.code)} op ${fmtW(r.s)}/${dOf(r.s).y} mee te wisselen. Volgens het rooster zou dit passen:\n\n${per.join('\n')}\n\nWie kan, laat het me weten; we geven de wissel dan samen door aan de regulator.\n\nGroeten,\n${r.p}`};
+  const ket=(r.ketens||[]).filter(k=>sel&&sel.has(ketKey(k)));
+  const wieK=[...new Set(ket.flatMap(k=>[k.q,k.r]))].filter(x=>!wie.includes(x)); const alle=wie.concat(wieK);
+  const ketT=ket.map(k=>`- ${k.q} neemt mijn ${wn(r.code)} op ${fmtW(r.s)}, ${k.r} neemt de ${wn(k.cq)} van ${k.q} op ${fmtW(k.sq)}, en ik neem de ${wn(k.cr)} van ${k.r} op ${fmtW(k.sr)}`);
+  const delen=[per.length?per.join('\n'):'', ketT.length?`Een ruil met drie (iedereen geeft één wacht en krijgt er één terug):\n${ketT.join('\n')}`:''].filter(Boolean).join('\n\n');
+  return {aan:alle.join(', '),onderwerp:`Wachtwissel gezocht: ${wn(r.code)} ${fmtW(r.s)}`,
+    tekst:`Beste collega's,\n\nIk zoek iemand om mijn ${wn(r.code)} op ${fmtW(r.s)}/${dOf(r.s).y} mee te wisselen. Volgens het rooster zou dit passen:\n\n${delen}\n\nWie kan, laat het me weten; we geven de wissel dan samen door aan de regulator.\n\nGroeten,\n${r.p}`};
 }
 function wzMailHtml(r){
   const n=[...wz.sel].length; const m=wisselMail(r,wz.sel); const wie=m.aan?m.aan.split(', '):[];
@@ -3637,10 +3937,11 @@ function renderWissel(){
   const inV=wz.p?verlofWachten(wz.p):[]; const inVs=new Set(inV.map(([s])=>s));
   if(!eig.some(([s])=>s===wz.datum)) {wz.datum=inV[0]?inV[0][0]:(eig[0]?eig[0][0]:''); wz.res=null}
   if(wz.zelfde==='breder'&&!PROB.has(wachtOp(wz.p,wz.datum)||'')) {wz.zelfde='type'; wz.res=null}
-  if(!wz.res&&wz.datum) wz.res=zoekWissels(wz.p,wz.datum,wz.venster,wz.zelfde);
+  if(!wz.res&&wz.datum){ wz.res=zoekWissels(wz.p,wz.datum,wz.venster,wz.zelfde); if(wz.res) wz.res.ketens=zoekKetens(wz.res,wz.venster,wz.zelfde); }
   const WDK=['zo','ma','di','wo','do','vr','za'];
   const vermijd=vermijdVan(wz.p);
-  const r=wz.res?{...wz.res,ruil:wz.res.ruil.filter(x=>!vermijd.includes(WDK[new Date(x.s2+'T12:00:00').getDay()]))}:null; const weg=wz.res?wz.res.ruil.length-r.ruil.length:0;
+  const vmd=s2=>vermijd.includes(WDK[new Date(s2+'T12:00:00').getDay()]);
+  const r=wz.res?{...wz.res,ruil:wz.res.ruil.filter(x=>!vmd(x.s2)),ketens:(wz.res.ketens||[]).filter(k=>!vmd(k.sr))}:null; const weg=wz.res?wz.res.ruil.length-r.ruil.length+(wz.res.ketens||[]).length-r.ketens.length:0;
   let vw=''; if(inV.length) vw=`<div class="vwacht"><h4 class="lbl" style="margin:0">${collega&&wz.p===mijnIni?'Jouw wachten':'Wachten van '+esc(wz.p)} tijdens verlof (${inV.length})</h4><p class="muted" style="margin:0;font-size:.85rem">Deze wachten vallen in goedgekeurd verlof, of in het weekend rond een verlofweek. Zoek een ruil en spreek die af met je collega.</p>
     <div class="plist">${inV.map(([s,a])=>`<div class="prow wzrij${s===wz.datum?' on':''}" data-wzrij="${s}" role="button" tabindex="0" aria-label="Ruil zoeken voor ${esc(fmtLang(s))}"><div><b>${esc(fmtLang(s))}</b><span>${esc(wn(a))}</span></div><button type="button" class="btn${s===wz.datum?' primary':''}" data-wzin="${s}">${s===wz.datum?'Geselecteerd':'Ruil zoeken'}</button></div>`).join('')}</div></div>`;
   else if(wz.p&&eig.length) vw=`<p class="muted" style="margin:0;font-size:.88rem">Geen wachten van ${esc(wz.p)} tijdens verlof.</p>`;
@@ -3651,12 +3952,24 @@ function renderWissel(){
     <p class="muted" style="margin:0;font-size:.88rem">${wo?'Kies de wacht':'Kies je naam en de wacht'} die je wil wisselen. Je ziet met wie je kan ruilen en welke wacht je dan in ruil doet, rekening houdend met verlof, wie wachten doet en de minimale rust tussen twee wachten. Zo gaat je vraag enkel naar de collega's voor wie het past.</p>
     <div class="bar">${wo?'':collega&&mijnIni&&ps.includes(mijnIni)?`<span class="muted">Jouw</span>`:`<label for="wzP">Collega</label>${selX('wzP',ps.map(p=>[p,p]),wz.p)}`}<label for="wzD">wacht</label>${selX('wzD',eig.map(([s,a])=>[s,`${fmtW(s)}/${dOf(s).y} · ${wn(a)}${inVs.has(s)?' · in verlof':''}`]),wz.datum)}
       <label for="wzZ">ruilen tegen</label>${selX('wzZ',[['code','dezelfde wacht'],['type','hetzelfde soort wacht'],...(PROB.has(wachtOp(wz.p,wz.datum)||'')?[['breder','breder: ook andere Genk- en ZMK-weekendwachten']]:[])],wz.zelfde)}<label for="wzV">zoeken in</label>${selX('wzV',[['jaar','het hele kalenderjaar'],[2,'2 weken'],[4,'4 weken'],[6,'6 weken'],[10,'10 weken']],wz.venster)}</div>
+    <div class="vermijd" role="group" aria-label="Rustdagen tussen wachten"><span class="muted">Rust tussen wachten</span>
+      <label class="vchip ochip${wz.perType!==false?' on':''}"><input type="checkbox" id="wzPerType"${wz.perType!==false?' checked':''}>zoals de uitrol (per type wacht)</label>
+      <label class="vchip ochip${wz.w2kort!==false?' on':''}"><input type="checkbox" id="wzW2"${wz.w2kort!==false?' checked':''}>W2 mag met 1 vrije dag tot een andere wacht</label>
+      ${wz.zelfde==='breder'?`<label class="vchip ochip${wz.soepel?' on':''}"><input type="checkbox" id="wzSoepel"${wz.soepel?' checked':''}>ook andere wachten met 1 vrije dag ertussen (uitzondering)</label>`:''}</div>
+    <p class="muted" style="margin:-6px 0 0;font-size:.82rem">Standaard wordt gezocht met het minimum aantal vrije dagen tussen wachten zoals bij de uitrol: per type wacht, en een 2de wacht (W2) mag met 1 vrije dag tot een andere wacht. Twee wachten op opeenvolgende dagen worden nooit voorgesteld.</p>
     ${wz.p?`<div class="vermijd" role="group" aria-label="Geen nieuwe wacht op"><span class="muted">Geen nieuwe wacht op</span>${['ma','di','wo','do','vr','za','zo'].map(w=>`<label class="vchip${vermijd.includes(w)?' on':''}"><input type="checkbox" data-vmd="${w}"${vermijd.includes(w)?' checked':''}>${w}</label>`).join('')}${weg?`<span class="muted" style="font-size:.82rem">${weg} ${weg===1?'voorstel':'voorstellen'} verborgen</span>`:''}</div>`:''}`;
   if(!ps.length) h+=`<p class="muted" style="margin:0">Er staan nog geen toekomstige wachten in het rooster.</p>`;
 
   if(r){
     h+=`<div><h4 class="lbl">Ruilen: ${esc(r.p)} geeft ${esc(wn(r.code))} op ${esc(fmtW(r.s))}</h4>${r.ruil.length?`<label class="wzalle"><input type="checkbox" class="wzchk" id="wzAlle"${r.ruil.slice(0,100).every(x=>wz.sel.has(x.q+'|'+x.s2))?' checked':''}> Alle ${Math.min(100,r.ruil.length)} voorstellen selecteren</label><div style="display:grid;gap:5px">${r.ruil.slice(0,100).map(x=>`<div class="sugg${wz.sel.has(x.q+'|'+x.s2)?' on':''}"><input type="checkbox" class="wzchk" id="wzc-${esc(x.q)}-${x.s2}" data-wzs="${esc(x.q)}|${x.s2}"${wz.sel.has(x.q+'|'+x.s2)?' checked':''} aria-label="Voorstel kiezen"><label for="wzc-${esc(x.q)}-${x.s2}" style="flex:1"><b>${esc(x.q)}</b> neemt ${esc(wn(r.code))} op ${esc(fmtW(r.s))} · <b>${esc(r.p)}</b> neemt ${esc(wn(x.c2))} van ${esc(x.q)} op ${esc(fmtW(x.s2))}${!x.zelfS?` <span class="tag">${esc(wSoort(x.c2,x.s2))}</span>`:''}${x.warn?`<br><span class="muted" style="font-size:.85em">${esc(x.warn)}</span>`:''}</label>${!collega&&dOf(x.s2).key===dOf(r.s).key?`<button class="btn" data-wzx="${esc(x.q)}|${x.s2}"${DIS()}>Doorvoeren</button>`:''}</div>`).join('')}</div>${r.ruil.length<5&&(wz.zelfde==='code'||(wz.zelfde==='type'&&PROB.has(r.code)))?`<div class="bar" style="margin-top:6px"><span class="muted" style="font-size:.88rem">Weinig mogelijkheden of dringend?</span><button class="btn" id="wzBreder">Breder zoeken</button></div>`:''}`:`<p class="muted" style="margin:0">Geen ruil gevonden.${(wz.zelfde==='code'||(wz.zelfde==='type'&&PROB.has(r.code)))?' <button class="btn" id="wzBreder">Breder zoeken</button>':''}</p>`}</div>`;
-    if(r.ruil.length) h+=`<div id="wzMail">${wzMailHtml(r)}</div>`;
+    if(r.ketens.length){ const open=r.ruil.length<5||r.ketens.some(k=>wz.sel.has(ketKey(k)));
+      h+=`<details class="wzket"${open?' open':''}><summary><b>Ketenruil met drie</b> · ${r.ketens.length}${r.ketens.length>=80?'+':''} ${r.ketens.length===1?'mogelijkheid':'mogelijkheden'}</summary>
+      <p class="muted" style="margin:6px 0;font-size:.85rem">Voor collega's met wie geen rechtstreekse ruil past: een tweede collega neemt hun wacht over, zodat zij de jouwe kunnen doen. Iedereen geeft één wacht en krijgt er één terug.</p>
+      <div style="display:grid;gap:5px">${r.ketens.map(k=>{const key=ketKey(k), id='wzk-'+esc(key.replace(/\|/g,'-')); const on=wz.sel.has(key);
+        return `<div class="sugg${on?' on':''}"><input type="checkbox" class="wzchk" id="${id}" data-wzk="${esc(key)}"${on?' checked':''} aria-label="Ketenvoorstel kiezen"><label for="${id}" style="flex:1">
+        <b>${esc(k.q)}</b> neemt ${esc(wn(r.code))} op ${esc(fmtW(r.s))} · <b>${esc(k.r)}</b> neemt ${esc(wn(k.cq))} van ${esc(k.q)} op ${esc(fmtW(k.sq))} · <b>${esc(r.p)}</b> neemt ${esc(wn(k.cr))} van ${esc(k.r)} op ${esc(fmtW(k.sr))}${k.gelijk===2?' <span class="tag">breder</span>':''}${k.warn?`<br><span class="muted" style="font-size:.85em">${esc(k.warn)}</span>`:''}</label></div>`}).join('')}</div></details>`;
+    } else if(r.ruil.length<5) h+=`<p class="muted" style="margin:0;font-size:.88rem">Ook geen ketenruil met drie gevonden${wz.zelfde!=='breder'&&PROB.has(r.code)?'; breder zoeken kan er meer opleveren':''}.</p>`;
+    if(r.ruil.length||r.ketens.length) h+=`<div id="wzMail">${wzMailHtml(r)}</div>`;
     h+=collega?`<p class="muted" style="margin:0;font-size:.85rem">Spreek de wissel af met je collega en geef hem door aan de regulator; die past het rooster aan.</p>`:`<p class="muted" style="margin:0;font-size:.85rem">Doorvoeren kan voor een ruil binnen dezelfde maand; precup en recup worden mee aangepast. Een ruil over twee maanden voer je in het rooster uit met Wisselen.</p>`;
   }
   h+=`</div></div>`;
@@ -3669,12 +3982,17 @@ function renderWissel(){
   const kiesVw=d=>{wz.datum=d; rer(); const t=document.querySelector('#v-wissel .sugg,#v-wissel h4.lbl:last-of-type'); if(t) t.scrollIntoView({behavior:'smooth',block:'start'})};
   el.querySelectorAll('[data-wzrij]').forEach(r=>{r.onclick=()=>kiesVw(r.dataset.wzrij); r.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault(); kiesVw(r.dataset.wzrij)}}});
   document.getElementById('wzZ')?.addEventListener('change',e=>{wz.zelfde=e.target.value; rer()});
+  document.getElementById('wzSoepel')?.addEventListener('change',e=>{wz.soepel=e.target.checked; rer()});
+  document.getElementById('wzPerType')?.addEventListener('change',e=>{wz.perType=e.target.checked; rer()});
+  document.getElementById('wzW2')?.addEventListener('change',e=>{wz.w2kort=e.target.checked; rer()});
   document.getElementById('wzV')?.addEventListener('change',e=>{wz.venster=e.target.value==='jaar'?'jaar':+e.target.value; rer()});
   bindWzMail();
   el.querySelectorAll('[data-vmd]').forEach(c=>c.onchange=()=>{const v=new Set(vermijdVan(wz.p)); if(c.checked) v.add(c.dataset.vmd); else v.delete(c.dataset.vmd); zetVermijd(wz.p,[...v]); wz.sel=new Set(); renderWissel()});
   const al=document.getElementById('wzAlle'); if(al) al.onchange=()=>{const keys=r.ruil.slice(0,100).map(x=>x.q+'|'+x.s2); keys.forEach(k=>al.checked?wz.sel.add(k):wz.sel.delete(k));
     el.querySelectorAll('.sugg .wzchk').forEach(c=>{c.checked=al.checked; c.closest('.sugg').classList.toggle('on',al.checked)}); const mb=document.getElementById('wzMail'); if(mb){mb.innerHTML=wzMailHtml(r); bindWzMail()}};
   el.querySelectorAll('.sugg .wzchk').forEach(c=>c.onchange=()=>{const k=c.dataset.wzs; if(c.checked) wz.sel.add(k); else wz.sel.delete(k); c.closest('.sugg')?.classList.toggle('on',c.checked); if(al) al.checked=r.ruil.slice(0,100).every(x=>wz.sel.has(x.q+'|'+x.s2));
+    const mb=document.getElementById('wzMail'); if(mb){mb.innerHTML=wzMailHtml(r); bindWzMail()}});
+  el.querySelectorAll('[data-wzk]').forEach(c=>c.onchange=()=>{const k=c.dataset.wzk; if(c.checked) wz.sel.add(k); else wz.sel.delete(k); c.closest('.sugg')?.classList.toggle('on',c.checked);
     const mb=document.getElementById('wzMail'); if(mb){mb.innerHTML=wzMailHtml(r); bindWzMail()}});
   el.querySelectorAll('[data-wzx]').forEach(b=>b.onclick=()=>{const [q,s2]=b.dataset.wzx.split('|'); const a=dOf(r.s), c=dOf(s2);
     const kY=curY,kM=curM; curY=a.y; curM=a.m; voerRuilUit(r.p,a.d,r.code,q,c.d,wachtOp(q,s2)); curY=kY; curM=kM; wz.res=null; renderAll()});
@@ -3888,6 +4206,342 @@ function bindCollega(el){
     renderCollega()};
 }
 
+/* ---------- Medspace-stand ophalen (data.enc van de wachtwissel) ----------
+   Haalt de versleutelde stand op (raw.githubusercontent.com, dan GitHub Pages; lukt dat niet, dan bestand kiezen of plakken),
+   ontsleutelt in de browser met het wachtwoord dat WM invult (niet bewaard) en voegt per maand samen:
+   per categorie (wachten, verlof, lopende aanvragen, dagposten) uit Medspace, en vergelijkt de wachtscore van app en Medspace. */
+const MS_BRONNEN=['https://raw.githubusercontent.com/radio-logic/wachtwissel/main/data.enc','https://radio-logic.github.io/wachtwissel/data.enc'];
+// In de Claude-artifact mag de pagina geen andere sites aanspreken; daar zet Claude een kopie van data.enc mee als eigen bestand.
+const MS_KOPIE='medspace/data.json';
+const MS_LV=new Set(['V08','V09','V10','Ext','RW-']);
+const MS_W=new Set([...WCODES,'WAS']);
+const ms={env:null,plan:null,kies:{},open:{},bron:'',verg:null,cat:{w:1,v:1,a:1,p:0}};
+
+async function msOntsleutel(env,pw){
+  const b64d=s=>Uint8Array.from(atob(String(s).replace(/\s/g,'')),c=>c.charCodeAt(0));
+  const base=await crypto.subtle.importKey('raw',new TextEncoder().encode(pw),'PBKDF2',false,['deriveKey']);
+  const k=await crypto.subtle.deriveKey({name:'PBKDF2',salt:b64d(env.salt),iterations:env.iter,hash:'SHA-256'},base,{name:'AES-GCM',length:256},false,['decrypt']);
+  const pt=await crypto.subtle.decrypt({name:'AES-GCM',iv:b64d(env.iv)},k,b64d(env.ct));
+  return JSON.parse(new TextDecoder().decode(pt));
+}
+function msLeesEnv(txt){
+  let env; try{env=JSON.parse(String(txt).trim())}catch(e){return null}
+  return env&&env.salt&&env.iv&&env.ct&&env.iter?env:null;
+}
+async function msHaal(){
+  for(const u of MS_BRONNEN){
+    try{const r=await fetch(u+'?t='+Date.now(),{cache:'no-store'}); if(!r.ok) continue; const env=msLeesEnv(await r.text()); if(env){ms.bron=u.includes('raw.')?'GitHub (repository)':'GitHub Pages'; return env}}catch(e){}
+  }
+  if(!window.WEBAPP){ try{const r=await fetch(MS_KOPIE+'?t='+Date.now(),{cache:'no-store'}); if(r.ok){const env=msLeesEnv(await r.text()); if(env){ms.bron='kopie in de app'; return env}}}catch(e){} }
+  return null;
+}
+
+const msW=c=>`${WNAMES[c]||c} (${c})`;
+const msDag=(key,d)=>`${d}/${+key.slice(5)}`;
+const msMaand=key=>`${MONTHS[+key.slice(5)-1]} ${key.slice(0,4)}`;
+
+/* plan: per maand de patch (in de vorm van writeCells) en een lijst wijzigingen, per gekozen categorie (ms.cat):
+   w = wachten (avondrij), v = verlof (V08/V09/V10/Ext/RW-, ook vaste vrije dagen), a = lopende aanvragen,
+   p = dagposten (posten, andere afwezigheden zoals CON, kransen, thuiswerk; userscript v1.6: velden pv/pn/pe/ph).
+   Een aangevinkte categorie wordt in de gekozen maanden exact wat Medspace heeft, ook wat de app zelf uitrolde.
+   Wachten en dagposten worden enkel vervangen in maanden waar Medspace er ook heeft (anders blijft de app-stand).
+   Collega's die niet in Medspace voorkomen, worden niet aangeraakt. ASO-planning (pa) blijft altijd. */
+const MS_CAT=[['w','Wachten'],['v','Verlof en vaste vrije dagen'],['a','Lopende aanvragen'],['p','Dagposten, kransen en thuiswerk']];
+function msPlan(data,cat){
+  cat=cat||{w:1,v:1,a:1,p:0};
+  const docs=data.docs||{}; const bekend=new Set([...Object.keys(pers),...R,...A]);
+  const keys=Object.keys(docs).filter(k=>/^rooster\/\d{4}-\d{2}$/.test(k)).map(k=>k.slice(8)).sort();
+  const inMs=new Set(); for(const k of keys) for(const p in (docs['rooster/'+k].cellen||{})) inMs.add(p);
+  const onbekend=[...inMs].filter(p=>!bekend.has(p)).sort();
+  const isPost=c=>!!c&&!MS_LV.has(c);
+  const out=[];
+  for(const key of keys){
+    const M=docs['rooster/'+key].cellen||{}; const C=((months[key]||{}).cellen)||{};
+    const [y,m]=key.split('-').map(Number);
+    let hasW=false, hasP=false; for(const p in M) for(const d in M[p]){const x=M[p][d]; if(x.a&&MS_W.has(x.a)) hasW=true; if(x.pv||x.pn) hasP=true}
+    const byP={}, ch=[]; const n={wPlus:0,wWijz:0,wMin:0,vPlus:0,vMin:0,aPlus:0,aMin:0,pWijz:0};
+    const zet=(p,d,o)=>{byP[p]=byP[p]||{}; byP[p][d]={...(byP[p][d]||{}),...o}};
+    const pp=new Set([...Object.keys(M),...Object.keys(C)].filter(p=>bekend.has(p)&&inMs.has(p)));
+    for(const p of pp){
+      const days=new Set([...Object.keys(M[p]||{}),...Object.keys(C[p]||{})]);
+      for(const d of days){ if(+d<1||+d>dim(y,m)) continue;
+        const mc=(M[p]||{})[d]||{}, cc=(C[p]||{})[d]||{}; const dl=msDag(key,d);
+        /* avondrij: wacht en/of verlof */
+        const mA=mc.a||'', cA=cc.a||'';
+        const wDeel=cat.w&&hasW?(MS_W.has(mA)?mA:''):(MS_W.has(cA)?cA:'');
+        const vDeel=cat.v?(MS_LV.has(mA)?mA:''):(MS_LV.has(cA)?cA:'');
+        const rest=(!MS_W.has(cA)&&!MS_LV.has(cA))?cA:'';
+        const doelA=wDeel||vDeel||rest;
+        if(doelA!==cA){const o={a:doelA}; if(cc.au) o.au=0; zet(p,d,o);
+          if(MS_W.has(doelA)&&MS_W.has(cA)){n.wWijz++; ch.push({t:'w',x:`${dl} ${p}: ${msW(cA)} → ${msW(doelA)}`})}
+          else if(MS_W.has(doelA)){n.wPlus++; ch.push({t:'w',x:`${dl} ${p}: ${msW(doelA)} erbij`})}
+          else if(MS_W.has(cA)){n.wMin++; ch.push({t:'w',x:`${dl} ${p}: ${msW(cA)} weg${cc.au?' (uitrol app)':''}`})}}
+        else if(cat.w&&hasW&&cc.au&&MS_W.has(cA)) zet(p,d,{au:0}); // zelfde wacht: wordt een Medspace-wacht
+        /* voormiddag/namiddag: eerst verlof, dan dagposten */
+        let nd=cc.d||'', nn=cc.n||''; const o={};
+        if(cat.v){
+          const mD=MS_LV.has(mc.d)?mc.d:'', mN=MS_LV.has(mc.n)?mc.n:'';
+          const cDl=MS_LV.has(nd), cNl=MS_LV.has(nn);
+          if(mD){ if(nd!==mD){ if(isPost(nd)&&!ABSENT.has(nd)){n.post=(n.post||0)+1; ch.push({t:'p',x:`${dl} ${p}: ${nd} vervalt door ${mD}`})} n.vPlus++; ch.push({t:'v',x:`${dl} ${p}: ${cDl?nd+' → ':''}${mD}${cDl?'':' erbij'}`}); nd=mD; o.pa=0; o.ru=0; o.pu=0} }
+          else if(cDl){n.vMin++; ch.push({t:'v',x:`${dl} ${p}: ${nd} weg${cc.ru?' (recup uitrol app)':cc.vd?' (vaste vrije dag app)':''}`}); nd=''; o.ru=0}
+          if(mN){ if(nn!==mN){ if(!mD){n.vPlus++; ch.push({t:'v',x:`${dl} ${p}: ${mN} in de namiddag erbij`})} nn=mN} }
+          else if(mD){ if(nn&&nn!==mD) nn='' }
+          else if(cNl){ if(!cDl){n.vMin++; ch.push({t:'v',x:`${dl} ${p}: ${nn} in de namiddag weg`})} nn='' }
+          if(!!mc.vd!==!!cc.vd) o.vd=mc.vd?1:0;
+        }
+        /* dagposten; ASO-planning (GK/MA) nooit overschrijven: Medspace gebruikt daar assistentcodes */
+        if(cat.p&&hasP&&(pers[p]||{}).soort!=='aso'&&!cc.pa){
+          const vmL=MS_LV.has(nd), nmL=MS_LV.has(nn)||(vmL&&!nn);
+          const dp=(v,n)=>{v=isPost(v)?v:''; n=isPost(n)?n:''; return !v&&!n?'–':v===n?v:`${v||'–'}/${n||'–'}`};
+          const oud=dp(cc.d,nmOf(cc));
+          if(!vmL) nd=mc.pv||'';
+          if(!nmL) nn=(mc.pn&&mc.pn!==(vmL?'':nd))?mc.pn:(vmL&&mc.pv?mc.pv:'');
+          if(!vmL&&nn===nd) nn='';
+          o.pu=0; o.e=mc.pe||[]; o.ea=[]; o.h=mc.ph?'dag':''; o.ha='';
+          const nieuw=dp(nd,nn||nd);
+          const evOud=[...new Set([...(cc.e||[]),...(cc.ea||[])])].sort().join(','), evNw=[...(mc.pe||[])].sort().join(',');
+          const hOud=!!((cc.h&&cc.h!=='-')||cc.ha), hNw=!!mc.ph;
+          if(oud!==nieuw||evOud!==evNw||hOud!==hNw){n.pWijz++; ch.push({t:'p',x:`${dl} ${p}: ${oud} → ${nieuw}${evOud!==evNw?` · kransen ${evOud||'–'} → ${evNw||'–'}`:''}${hOud!==hNw?(hNw?' · thuiswerk':' · geen thuiswerk'):''}`})}
+        }
+        if(nd!==(cc.d||'')) o.d=nd;
+        if(nn!==(cc.n||'')) o.n=nn;
+        // enkel echte wijzigingen bewaren
+        for(const k of Object.keys(o)){const cur=cc[k]; const v=o[k]; if(Array.isArray(v)?JSON.stringify(v)===JSON.stringify(cur||[]):(v||'')==(cur||'')) delete o[k]}
+        if(Object.keys(o).length) zet(p,d,o);
+        /* lopende aanvragen */
+        if(cat.a){const mV=mc.aanv||'', cV=cc.aanv||'';
+          if(mV!==cV){zet(p,d,{aanv:mV}); if(mV){n.aPlus++; ch.push({t:'a',x:`${dl} ${p}: aanvraag ${mV}${cV?` (was ${cV})`:''}`})} else {n.aMin++; ch.push({t:'a',x:`${dl} ${p}: aanvraag ${cV} niet meer lopend`})}}}
+      }
+    }
+    const aantal=Object.values(byP).reduce((s,x)=>s+Object.keys(x).length,0);
+    out.push({key,byP,ch,n,aantal,hasW,hasP,nieuw:!months[key],bron:docs['rooster/'+key].bron||''});
+  }
+  return {maanden:out,onbekend,gemaakt:data.gemaakt||''};
+}
+/* het rooster zoals het wordt na samenvoegen van alle maanden (enkel in het geheugen, voor de vergelijking) */
+function msNaSamenvoegen(plan){
+  const kopie=JSON.parse(JSON.stringify(months));
+  for(const x of plan.maanden){const m=kopie[x.key]=kopie[x.key]||{maand:x.key,cellen:{}}; m.cellen=m.cellen||{};
+    for(const p in x.byP) for(const d in x.byP[p]){m.cellen[p]=m.cellen[p]||{}; m.cellen[p][d]={...(m.cellen[p][d]||{}),...x.byP[p][d]}}}
+  return kopie;
+}
+
+/* ---------- wachtscore van een bestaand rooster: alle wachten vast, geen zoekstappen ---------- */
+function msScore(y,mnd){
+  const bewaar=months;
+  try{
+    const vast=JSON.parse(JSON.stringify(mnd)); for(const k in vast) for(const p in (vast[k].cellen||{})) for(const d in vast[k].cellen[p]) if(vast[k].cellen[p][d].au) vast[k].cellen[p][d].au=0;
+    months=vast; const prep=wuPrepare(y);
+    let res=null; const nep={postMessage:m=>{if(m.type==='done') res=m.variants[0]}};
+    new Function('self','('+WU_WORKER.toString()+')()')(nep);
+    nep.onmessage({data:{data:prep,n:1,iters:0,seed:1}});
+    return {prep,res};
+  } finally {months=bewaar}
+}
+function msVergelijk(y){
+  const app=msScore(y,months), med=msScore(y,msNaSamenvoegen(ms.plan));
+  const per=[]; const pa=app.prep.persons, pm=med.prep.persons;
+  const namen=[...new Set([...pa.map(x=>x.p),...pm.map(x=>x.p)])].sort((a,b)=>((pers[a]||{}).volgorde||99)-((pers[b]||{}).volgorde||99));
+  const rij=(r,prep,p)=>{const i=prep.persons.findIndex(x=>x.p===p); return i<0?null:r.res.stats.per[i]};
+  for(const p of namen){const a=rij(app,app.prep,p), m=rij(med,med.prep,p); per.push({p,a,m})}
+  const st=r=>{const s=r.res.stats; const ext=r.prep.slots.filter(x=>x.fixed&&x.owner===-2).length; return {cost:s.cost,unfilled:s.unfilled,close:s.close,weL:s.weL,krit:s.krit,maxDev:s.maxDev,ext,total:r.prep.slots.length}};
+  return {y,app:st(app),med:st(med),per,periode:periodLabel(y)};
+}
+function msVergelijkHtml(v){
+  const f=x=>x==null?'–':(Math.round(x*10)/10).toString().replace('.',',');
+  const L=[['Score (lager = beter)','cost'],['Open wachten','unfilled'],['Wachten kort na elkaar (onder streeftijd)','close'],['Wacht in weekend naast verlofweek','weL'],['Recup op dag met kritieke bezetting','krit'],['Grootste afwijking totaal t.o.v. eerlijk aandeel','maxDev'],['Wachten bij collega\'s buiten het wachtsysteem','ext']];
+  const kl=(a,b,k)=>a[k]===b[k]?'':(a[k]<b[k]?' class="ms-beter"':'');
+  return `<h3 class="ms-h3">Wachtscore wachtjaar ${v.y} <span class="muted" style="font-weight:400">(${esc(v.periode)})</span></h3>
+  <table class="ms-tab"><thead><tr><th></th><th>App (huidige uitrol)</th><th>Medspace</th></tr></thead><tbody>
+  ${L.map(([t,k])=>`<tr><td>${t}</td><td${kl(v.app,v.med,k)}>${f(v.app[k])}</td><td${kl(v.med,v.app,k)}>${f(v.med[k])}</td></tr>`).join('')}</tbody></table>
+  <details class="ms-det2"><summary>Per collega: totaal (zonder W2) · weekend + feestdag · W2, telkens t.o.v. eerlijk aandeel</summary>
+  <table class="ms-tab"><thead><tr><th></th><th colspan="3">App</th><th colspan="3">Medspace</th></tr><tr><th></th><th>tot</th><th>we</th><th>W2</th><th>tot</th><th>we</th><th>W2</th></tr></thead><tbody>
+  ${v.per.map(r=>{const c=(x,k,t)=>x?`${x[k]} <span class="muted">(${f(x[t])})</span>`:'–'; return `<tr><td><b>${esc(r.p)}</b></td><td>${c(r.a,'tot','totT')}</td><td>${c(r.a,'we','weT')}</td><td>${c(r.a,'w2','w2T')}</td><td>${c(r.m,'tot','totT')}</td><td>${c(r.m,'we','weT')}</td><td>${c(r.m,'w2','w2T')}</td></tr>`}).join('')}</tbody></table></details>
+  <p class="muted" style="font-size:.82rem">Beide versies met dezelfde regels en kostfunctie als de wachtuitrol. App = het rooster zoals het nu in de app staat; Medspace = het rooster na samenvoegen (verlof en wachten uit Medspace).</p>`;
+}
+/* compacte kopie van de Medspace-stand en het resultaat in de db, zodat Claude verder kan analyseren */
+function msBewaar(v){
+  if(!db||!canWrite) return;
+  const w={}; for(const k of Object.keys(ms.data.docs||{})){ if(!/^rooster\//.test(k)) continue; const mk=k.slice(8); const c=ms.data.docs[k].cellen||{};
+    for(const p in c) for(const d in c[p]){const x=c[p][d]; const v2=[x.a||'',x.d||'',x.n||'',x.aanv||'',x.vd?1:0]; if(v2.some(Boolean)) ((w[mk]=w[mk]||{})[p]=w[mk][p]||{})[d]=v2.join('|').replace(/\|+0?$/,'')}}
+  queueWrite(()=>db.doc('medspace/stand').set({gemaakt:ms.plan.gemaakt||'',opgehaald:Date.now(),formaat:'maanden[JJJJ-MM][ini][dag] = "a|d|n|aanv|vd" (lege velden achteraan weggelaten)',maanden:w}));
+  if(v) queueWrite(()=>db.doc('medspace/vergelijk-'+v.y).set({...v,t:Date.now(),gemaakt:ms.plan.gemaakt||''}));
+}
+
+/* ---------- venster ---------- */
+let msOv=null;
+function msToon(html){
+  if(!msOv){msOv=document.createElement('div'); msOv.className='ms-ov'; msOv.addEventListener('click',e=>{if(e.target===msOv) msSluit()}); document.addEventListener('keydown',e=>{if(e.key==='Escape'&&msOv&&!msOv.hidden) msSluit()})}
+  msOv.innerHTML=`<div class="ms-box" role="dialog" aria-modal="true" aria-labelledby="msT"><div class="ms-kop"><h2 id="msT">Medspace-stand ophalen</h2><button class="btn" id="msX" aria-label="Sluiten">×</button></div>${html}</div>`;
+  msOv.hidden=false; if(!msOv.isConnected) document.body.append(msOv);
+  msOv.querySelector('#msX').onclick=msSluit;
+}
+function msSluit(){if(msOv) msOv.hidden=true; ms.env=null; ms.plan=null; ms.data=null; ms.verg=null}
+
+async function msStart(){
+  if(!canWrite){toast('Je kan dit rooster niet wijzigen.','warn');return}
+  ms.env=null; ms.plan=null; ms.kies={}; ms.open={}; ms.bron=''; ms.verg=null;
+  msToon('<p class="muted">Stand ophalen van GitHub…</p>');
+  const env=await msHaal();
+  if(!env){msHandmatig();return}
+  ms.env=env;
+  if(window.WR_PW){msToon('<p class="muted">Ontsleutelen…</p>'); try{ms.data=await msOntsleutel(env,window.WR_PW); ms.verg=null; msHerbereken(true); msBewaar(null); msOverzicht(); return}catch(e){} }
+  msVraagPw();
+}
+function msHandmatig(fout){
+  msToon(`${fout?`<p class="err">${esc(fout)}</p>`:'<p>De stand kon niet rechtstreeks van GitHub gehaald worden (deze pagina mag geen andere sites aanspreken).</p>'}
+    <ol class="ms-stap"><li>Open <a href="${MS_BRONNEN[0]}" target="_blank" rel="noopener">data.enc op GitHub</a> (of <a href="${MS_BRONNEN[1]}" target="_blank" rel="noopener">de kopie op Pages</a>).</li>
+    <li>Bewaar het bestand en kies het hieronder, of kopieer alle tekst en plak ze in het vak.</li></ol>
+    <label class="ms-lbl" for="msFile">Bestand<input type="file" id="msFile" accept=".enc,.json,.txt,application/json,text/plain"></label>
+    <label class="ms-lbl" for="msPlak">Of plak de inhoud<textarea id="msPlak" rows="4" placeholder='{"v":1,"iter":310000,…}'></textarea></label>
+    <div class="bar"><button class="btn primary" id="msVerder">Verder</button></div>`);
+  const verder=async()=>{
+    const f=document.getElementById('msFile').files[0]; const txt=f?await f.text():document.getElementById('msPlak').value;
+    const env=msLeesEnv(txt); if(!env){msHandmatig(f?'Dat bestand is geen geldige data.enc.':'Kies een bestand of plak de inhoud van data.enc.');return}
+    ms.env=env; ms.bron=f?'bestand '+f.name:'geplakte tekst'; msVraagPw();
+  };
+  document.getElementById('msVerder').onclick=verder;
+  document.getElementById('msFile').onchange=verder;
+}
+function msVraagPw(fout){
+  msToon(`<p>Stand gevonden (${esc(ms.bron)}). Geef het wachtwoord van de wachtwissel. Het wordt niet bewaard.</p>
+    ${fout?`<p class="err">${esc(fout)}</p>`:''}
+    <form id="msPwF" class="bar" style="gap:8px;flex-wrap:wrap"><input id="msPw" type="password" autocomplete="off" aria-label="Wachtwoord" style="flex:1;min-width:12em"><button class="btn primary">Ontsleutelen</button></form>`);
+  const f=document.getElementById('msPwF'), i=document.getElementById('msPw'); i.focus();
+  f.onsubmit=async e=>{e.preventDefault(); const pw=i.value; i.value=''; if(!pw){msVraagPw('Geef het wachtwoord.');return}
+    msToon('<p class="muted">Ontsleutelen…</p>');
+    let data; try{data=await msOntsleutel(ms.env,pw)}catch(err){msVraagPw('Dat wachtwoord klopt niet, of het bestand is beschadigd.');return}
+    ms.data=data; ms.verg=null; msHerbereken(true); msBewaar(null); msOverzicht()};
+}
+function msHerbereken(eerste){
+  ms.plan=msPlan(ms.data,ms.cat);
+  if(eerste) for(const mo of ms.plan.maanden) ms.kies[mo.key]=mo.aantal>0&&(mo.hasW||mo.hasP);
+}
+function msOverzicht(){
+  const P=ms.plan; const mm=P.maanden; const met=mm.filter(x=>x.aantal);
+  const st=x=>{const n=x.n; const d=[];
+    if(n.wPlus) d.push(`+${n.wPlus} wacht`); if(n.wWijz) d.push(`${n.wWijz} wacht gewijzigd`); if(n.wMin) d.push(`−${n.wMin} wacht`);
+    if(n.vPlus) d.push(`+${n.vPlus} verlof`); if(n.vMin) d.push(`−${n.vMin} verlof`);
+    if(n.aPlus) d.push(`+${n.aPlus} aanvraag`); if(n.aMin) d.push(`−${n.aMin} aanvraag`);
+    if(n.pWijz) d.push(`${n.pWijz} dagen dagposten anders`); if(n.post&&!n.pWijz) d.push(`${n.post} dagpost vervalt`); return d.join(' · ')||(x.aantal?`${x.aantal} kleine aanpassingen`:'geen wijzigingen')};
+  const gem=P.gemaakt?new Date(P.gemaakt):null;
+  const stamp=gem&&!isNaN(gem)?`${gem.getDate()}/${gem.getMonth()+1} ${String(gem.getHours()).padStart(2,'0')}:${String(gem.getMinutes()).padStart(2,'0')}`:'';
+  const T={w:'Wachten',v:'Verlof',a:'Lopende aanvragen',p:'Dagposten'};
+  const rij=x=>`<div class="ms-maand"><label class="bar" for="msK-${x.key}"><input type="checkbox" id="msK-${x.key}" data-mk="${x.key}"${ms.kies[x.key]?' checked':''}${x.aantal?'':' disabled'}> <b>${esc(msMaand(x.key))}</b>${x.nieuw?' <span class="pill warn">nieuwe maand</span>':''}${x.hasW?'':' <span class="pill">geen wachten in Medspace</span>'}${x.hasP?'':' <span class="pill">geen dagposten in Medspace</span>'}</label>
+    <span class="muted">${esc(st(x))}</span>${x.ch.length?` <button class="btn" data-mo="${x.key}" aria-expanded="${!!ms.open[x.key]}">${ms.open[x.key]?'Verbergen':'Details'}</button>`:''}
+    ${ms.open[x.key]?`<div class="ms-det">${['w','v','a','p'].map(t=>{const L=x.ch.filter(c=>c.t===t); return L.length?`<h4 class="lbl">${T[t]} (${L.length})</h4><ul>${L.slice(0,400).map(c=>`<li>${esc(c.x)}</li>`).join('')}${L.length>400?`<li class="muted">… en ${L.length-400} meer</li>`:''}</ul>`:''}).join('')}</div>`:''}</div>`;
+  msToon(`<p>Stand van Medspace${stamp?` (opgeslagen ${esc(stamp)})`:''}: ${mm.length} maanden, ${met.length} met wijzigingen. Vink aan welke maanden je wil samenvoegen.</p>
+    ${P.onbekend.length?`<p class="err" style="font-size:.88rem">Niet in de app gekend en overgeslagen: ${esc(P.onbekend.join(', '))}</p>`:''}
+    <fieldset class="ms-cat"><legend>Overnemen uit Medspace</legend>${MS_CAT.map(([k,t])=>`<label class="bar" for="msC-${k}"><input type="checkbox" id="msC-${k}" data-cat="${k}"${ms.cat[k]?' checked':''}> ${t}</label>`).join('')}
+    <p class="muted" style="font-size:.84rem;margin:2px 0 0">Wat je aanvinkt, wordt in de gekozen maanden exact wat Medspace heeft, ook wat de app zelf uitrolde. Wat je niet aanvinkt, blijft zoals het in de app staat. Wachten en dagposten worden enkel vervangen in maanden waar Medspace er al heeft.${mm.some(x=>x.hasP)?'':' <b>Deze Medspace-stand bevat nog geen dagposten</b> (userscript 1.6 nodig).'}</p></fieldset>
+    <div class="ms-verg">${ms.verg?msVergelijkHtml(ms.verg):`<div class="bar" style="gap:8px"><label for="msVy" class="muted">Wachtscore vergelijken, wachtjaar</label><select id="msVy">${[...new Set(mm.map(x=>+x.key.slice(0,4)))].map(y=>`<option${y===2027?' selected':''}>${y}</option>`).join('')}</select><button class="btn" id="msVb">App vs Medspace</button></div>`}</div>
+    <div class="bar" style="gap:6px"><button class="btn" id="msAlle">Alle maanden met Medspace-gegevens</button><button class="btn" id="msGeen">Geen</button></div>
+    <div class="ms-lijst">${mm.map(rij).join('')||'<p class="muted">Geen maanden gevonden in de stand.</p>'}</div>
+    <div class="bar" style="justify-content:flex-end;gap:8px"><button class="btn" id="msAnn">Annuleren</button><button class="btn primary" id="msOk">Samenvoegen</button></div>`);
+  const sel=()=>mm.filter(x=>ms.kies[x.key]&&x.aantal);
+  const upd=()=>{const s=sel(); const b=document.getElementById('msOk'); b.disabled=!s.length; b.textContent=s.length?`${s.length} maand${s.length>1?'en':''} samenvoegen`:'Samenvoegen'};
+  msOv.querySelectorAll('[data-mk]').forEach(c=>c.onchange=()=>{ms.kies[c.dataset.mk]=c.checked; upd()});
+  msOv.querySelectorAll('[data-mo]').forEach(b=>b.onclick=()=>{ms.open[b.dataset.mo]=!ms.open[b.dataset.mo]; msOverzicht()});
+  const vb=document.getElementById('msVb'); if(vb) vb.onclick=()=>{vb.disabled=true; vb.textContent='Rekenen…'; setTimeout(()=>{try{ms.verg=msVergelijk(+document.getElementById('msVy').value); msBewaar(ms.verg)}catch(e){console.error(e); toast('De vergelijking liep vast.','warn')} msOverzicht()},30)};
+  msOv.querySelectorAll('[data-cat]').forEach(c=>c.onchange=()=>{ms.cat[c.dataset.cat]=c.checked?1:0; ms.verg=null; msHerbereken(false); msOverzicht()});
+  document.getElementById('msAlle').onclick=()=>{for(const x of mm) ms.kies[x.key]=x.aantal>0&&(x.hasW||x.hasP); msOverzicht()};
+  document.getElementById('msGeen').onclick=()=>{for(const x of mm) ms.kies[x.key]=false; msOverzicht()};
+  document.getElementById('msAnn').onclick=msSluit;
+  document.getElementById('msOk').onclick=()=>msToepassen(sel(),stamp);
+  upd();
+}
+function msToepassen(sel,stamp){
+  if(!sel.length||!canWrite) return;
+  const byKey={}; let n=0; for(const x of sel){byKey[x.key]=x.byP; n+=x.aantal}
+  const lbl=sel.length===1?msMaand(sel[0].key):`${msMaand(sel[0].key)} – ${msMaand(sel[sel.length-1].key)}`;
+  writeCells(byKey,`Medspace-stand${stamp?' van '+stamp:''} samengevoegd: ${lbl} (${n} dagen aangepast)`);
+  if(db) for(const x of sel){months[x.key].medspace=stamp||''; queueWrite(()=>db.doc('rooster/'+x.key).update({medspace:stamp||new Date().toISOString()}))}
+  msSluit(); toast(`Medspace-stand samengevoegd: ${lbl}, ${n} dagen aangepast.`);
+}
+
+/* knop in de kop, naast het thema (niet in de wachtwissel- of collegaweergave) */
+(function(){
+  if(window.WISSEL_ONLY) return;
+  const t=document.getElementById('thema'); if(!t) return;
+  const b=document.createElement('button'); b.type='button'; b.className='btn'; b.id='msBtn'; b.textContent='Medspace-stand ophalen';
+  b.title='Wachten, verlof en lopende aanvragen uit Medspace samenvoegen'; b.onclick=msStart;
+  t.before(b);
+})();
+
+/* ---------- Selectief wissen (tabblad Uitrol) ----------
+   Per periode en per categorie wissen, om uitrol van de app en Medspace-stand vrij te kunnen combineren en vergelijken:
+   wachten (enkel uitgerold / alle behalve feestdagwachten / alle) met hun recup, verlof, lopende aanvragen,
+   dagposten (enkel automatisch geplaatst / alle, met kransen en thuiswerk) en vaste vrije dagen.
+   Andere afwezigheden (CON, ZV, …) en ASO-planning blijven altijd staan. */
+const ws={jaar:null,van:1,tot:12,cat:{w:'',v:false,a:false,p:'',vd:false},plan:null};
+const WS_LV=new Set(['V08','V09','V10','Ext']);
+function wsPlan(){
+  const y=+ws.jaar, byKey={}, n={w:0,rw:0,v:0,a:0,p:0,vd:0}; const c0=ws.cat;
+  for(let m=+ws.van;m<=+ws.tot;m++){
+    const key=ymKey(y,m); const cel=((months[key]||{}).cellen)||{};
+    for(const p in cel) for(const d in cel[p]){const c=cel[p][d]; const o={};
+      const a=c.a||'';
+      // wachten en recup
+      if(c0.w&&WCODES.includes(a)&&(c0.w==='alle'||(c0.w==='feest'?!FEEST_W.has(a):c.au))){o.a=''; o.au=0; n.w++}
+      if(c0.w&&c.d==='RW-'&&(c.ru||c0.w!=='auto')){o.d=''; if(nmOf(c)==='RW-') o.n=''; o.ru=0; n.rw++}
+      // vaste vrije dagen
+      if(c0.vd&&c.vd){o.vd=0; if(WS_LV.has(c.d)){o.d=''; if(!c.n||c.n===c.d) o.n=''} n.vd++}
+      // verlof (niet de vaste vrije dagen: die zijn een eigen keuze)
+      if(c0.v&&!c.vd){let x=0; if(WS_LV.has(c.d)){o.d=''; x=1} if(WS_LV.has(c.n)){o.n=''; x=1} if(WS_LV.has(a)&&o.a===undefined){o.a=''; x=1} if(x) n.v++}
+      // lopende aanvragen
+      if(c0.a&&c.aanv){o.aanv=''; n.a++}
+      // dagposten
+      /* dagposten; ASO-planning blijft */
+      if(c0.p&&!c.pa&&(pers[p]||{}).soort!=='aso'){const vmP=c.d&&!ABSENT.has(c.d)&&o.d===undefined, nmP=c.n&&!ABSENT.has(c.n)&&o.n===undefined;
+        const ev=(c.e||[]).length||(c.ea||[]).length, hm=(c.h&&c.h!=='-')||c.ha;
+        if(c0.p==='auto'){ if(c.pu&&(vmP||nmP)){if(vmP) o.d=''; if(nmP) o.n=''; o.pu=0} if((c.ea||[]).length) o.ea=[]; if(c.ha) o.ha=''; if(c.pu||(c.ea||[]).length||c.ha) n.p++}
+        else if(vmP||nmP||ev||hm){if(vmP) o.d=''; if(nmP) o.n=''; o.pu=0; o.e=[]; o.ea=[]; o.h=''; o.ha=''; n.p++}}
+      if(Object.keys(o).length) putCell(byKey,key,p,d,o);
+    }
+  }
+  // dagposten wissen = ook de markeringen "laten vervallen" opheffen
+  if(c0.p) for(let m=+ws.van;m<=+ws.tot;m++){const V=(months[ymKey(y,m)]||{}).vervallen||{}; for(const d in V) n.vv=(n.vv||0)+(V[d]||[]).length}
+  const dagen=Object.values(byKey).reduce((s,k)=>s+Object.values(k).reduce((t,pp)=>t+Object.keys(pp).length,0),0);
+  return {byKey,n,dagen};
+}
+function wsHtml(){
+  if(ws.jaar===null) ws.jaar=PLANJAAR();
+  const yrs=[PLANJAAR()-1,PLANJAAR(),PLANJAAR()+1].map(v=>[v,v]);
+  const r=(nm,val,txt)=>`<label class="bar" for="ws-${nm}-${val||'0'}"><input type="radio" name="ws-${nm}" id="ws-${nm}-${val||'0'}" value="${val}"${ws.cat[nm]===val?' checked':''}${DIS()}> ${txt}</label>`;
+  const cb=(nm,txt)=>`<label class="bar" for="ws-${nm}"><input type="checkbox" id="ws-${nm}"${ws.cat[nm]?' checked':''}${DIS()}> ${txt}</label>`;
+  const P=ws.plan; const N=P&&P.n;
+  return `<div class="panel" id="wsPanel"><div class="phead"><h2>Selectief wissen</h2></div><div class="eb" style="padding:14px 16px;display:grid;gap:12px">
+    <p class="muted" style="margin:0;font-size:.88rem">Om de uitrol van de app te testen naast de stand van Medspace: wis per periode enkel wat je wil, en neem daarna eventueel selectief over met <b>Medspace-stand ophalen</b>. Andere afwezigheden (CON, ZV, …) en ASO-planning blijven altijd staan. Elke wissing staat in de wissellog en kan je ongedaan maken.</p>
+    <div class="bar"><label for="wsJaar">Jaar</label>${sel('wsJaar',yrs,ws.jaar)}<label for="wsVan">van</label>${sel('wsVan',MONTHS.map((n,i)=>[i+1,n]),ws.van)}<label for="wsTot">t/m</label>${sel('wsTot',MONTHS.map((n,i)=>[i+1,n]),ws.tot)}</div>
+    <div class="ws-grid">
+      <fieldset><legend>Wachten en recup</legend>${r('w','','niet wissen')}${r('w','auto','enkel uitgerold door de app')}${r('w','feest','alle, behalve feestdagwachten (WGF, WZF)')}${r('w','alle','alle, ook feestdagwachten')}</fieldset>
+      <fieldset><legend>Dagposten, kransen, thuiswerk</legend>${r('p','','niet wissen')}${r('p','auto','enkel automatisch geplaatst')}${r('p','alle','alle (ook manueel of uit Medspace)')}</fieldset>
+      <fieldset><legend>Verlof</legend>${cb('v','verlof (V08, V09, V10, Ext)')}${cb('vd','vaste vrije dagen')}${cb('a','lopende aanvragen uit Medspace')}</fieldset>
+    </div>
+    <div class="bar"><button class="btn" id="wsBekijk"${DIS()}>Bekijken</button>${P?`<span style="font-size:.92rem">${P.dagen||N.vv?`<b>${P.dagen}</b> dagen worden aangepast: ${[[N.w,'wachten'],[N.rw,'recup'],[N.v,'verlofdagen'],[N.vd,'vaste vrije dagen'],[N.a,'aanvragen'],[N.p,'dagen met dagposten'],[N.vv,'posten "laten vervallen" (weer nodig)']].filter(x=>x[0]).map(x=>`${x[0]} ${x[1]}`).join(', ')}.`:'Er is niets te wissen met deze keuze.'}</span>${P.dagen||N.vv?`<button class="btn danger" id="wsGo"${DIS()}>Wissen</button>`:''}`:''}</div>
+  </div></div>`;
+}
+function wsBind(){
+  const el=document.getElementById('wsPanel'); if(!el) return;
+  const lees=()=>{ws.jaar=+document.getElementById('wsJaar').value; ws.van=+document.getElementById('wsVan').value; ws.tot=+document.getElementById('wsTot').value;
+    if(ws.tot<ws.van){ws.tot=ws.van}
+    ws.cat.w=(el.querySelector('input[name="ws-w"]:checked')||{}).value||''; ws.cat.p=(el.querySelector('input[name="ws-p"]:checked')||{}).value||'';
+    for(const k of ['v','vd','a']) ws.cat[k]=!!document.getElementById('ws-'+k)?.checked};
+  el.querySelectorAll('select,input').forEach(x=>x.onchange=()=>{lees(); ws.plan=null; wsHerteken()});
+  const b=document.getElementById('wsBekijk'); if(b) b.onclick=()=>{lees(); ws.plan=wsPlan(); wsHerteken()};
+  const g=document.getElementById('wsGo'); if(g) g.onclick=()=>{ if(!ws.plan||!canWrite) return;
+    const wat=[ws.cat.w&&'wachten',ws.cat.p&&'dagposten',ws.cat.v&&'verlof',ws.cat.vd&&'vaste vrije dagen',ws.cat.a&&'aanvragen'].filter(Boolean).join(', ');
+    const per=ws.van===ws.tot?`${MONTHS[ws.van-1]} ${ws.jaar}`:`${MONTHS[ws.van-1]}–${MONTHS[ws.tot-1]} ${ws.jaar}`;
+    const nv=ws.cat.p?vervallenWissen(ws.jaar,ws.van,ws.tot):0;
+    if(Object.keys(ws.plan.byKey).length) writeCells(ws.plan.byKey,`Gewist (${per}): ${wat}${nv?`, ${nv} × laten vervallen opgeheven`:''}`); else renderAll(); toast(`Gewist: ${wat} (${per}).`); ws.plan=null; wsHerteken()};
+}
+function wsHerteken(){const el=document.getElementById('wsPanel'); if(!el) return; el.outerHTML=wsHtml(); wsBind()}
+(function(){
+  if(window.WISSEL_ONLY||typeof renderUitrol!=='function') return;
+  const orig=renderUitrol;
+  renderUitrol=function(){orig.apply(this,arguments); const v=document.getElementById('v-uitrol'); if(!v||v.hidden) return; if(!document.getElementById('wsPanel')){v.insertAdjacentHTML('beforeend',wsHtml()); wsBind()}};
+})();
+
 
 /* ---------- misc ---------- */
 async function createMonth(){
@@ -3937,8 +4591,11 @@ const grid=document.getElementById('gridWrap');
     ghost.style.left=x+'px'; ghost.style.top=y+'px';
     const t=cellAt(x,y);
     trash.classList.toggle('over',t==='trash');
-    if(overTd&&overTd!==t) overTd.classList.remove('drop');
-    overTd=(t&&t!=='trash'&&t!==st.td)?t:null; if(overTd) overTd.classList.add('drop');
+    if(overTd&&overTd!==t) overTd.classList.remove('drop','nodrop');
+    overTd=(t&&t!=='trash'&&t!==st.td)?t:null;
+    if(overTd){ let nok=false; if(compStrikt()&&overTd.dataset.s==='d'&&st.td.dataset.s==='d'){const ca=cellOf(st.td.dataset.p,+st.td.dataset.d), cb=cellOf(overTd.dataset.p,+overTd.dataset.d);
+        nok=geenCompetentie(overTd.dataset.p,[ca.d,ca.n]).length>0||geenCompetentie(st.td.dataset.p,[cb.d,cb.n]).length>0}
+      overTd.classList.toggle('nodrop',nok); overTd.classList.toggle('drop',!nok)}
   }
   function end(x,y,cancel){
     clearTimeout(timer);
@@ -3954,7 +4611,7 @@ const grid=document.getElementById('gridWrap');
       suppressClick=true; setTimeout(()=>suppressClick=false,50);
     }
     if(ghost){ghost.remove(); ghost=null}
-    if(overTd){overTd.classList.remove('drop'); overTd=null}
+    if(overTd){overTd.classList.remove('drop','nodrop'); overTd=null}
     if(st&&st.td) st.td.classList.remove('dragsrc');
     trash.classList.remove('show','over'); document.body.classList.remove('dragging'); st=null;
   }
@@ -3993,14 +4650,21 @@ grid.addEventListener('click',e=>{
   if(armed){ if(selDay!==d){selDay=d} assign(armed,p,d,s); return }
   if(selDay!==d) openPalette(d);
 });
-grid.addEventListener('dragover',e=>{const td=e.target.closest('td.c'); if(!td) return; e.preventDefault(); grid.querySelectorAll('.drop').forEach(x=>x.classList.remove('drop')); td.classList.add('drop')});
-grid.addEventListener('dragleave',e=>{const td=e.target.closest('td.c'); if(td) td.classList.remove('drop')});
+grid.addEventListener('dragover',e=>{const td=e.target.closest('td.c'); if(!td) return; e.preventDefault(); grid.querySelectorAll('.drop,.nodrop').forEach(x=>x.classList.remove('drop','nodrop'));
+  const c=dragCode; const nok=compStrikt()&&c&&td.dataset.s==='d'&&geenCompetentie(td.dataset.p,[c==='VERLOF'?'':c]).length>0; td.classList.add(nok?'nodrop':'drop')});
+grid.addEventListener('dragleave',e=>{const td=e.target.closest('td.c'); if(td) td.classList.remove('drop','nodrop')});
 grid.addEventListener('drop',e=>{const td=e.target.closest('td.c'); if(!td) return; e.preventDefault(); td.classList.remove('drop');
-  const code=e.dataTransfer.getData('text/plain'); if(!code) return;
+  const code=e.dataTransfer.getData('text/plain'); dragCode=null; if(!code) return; td.classList.remove('nodrop');
   const d=+td.dataset.d; if(d!==selDay){toast(`Dit palet hoort bij dag ${selDay}. Sleep binnen dezelfde dagkolom.`,'warn');return}
   assign(code,td.dataset.p,d,td.dataset.s)});
 const palBody=document.getElementById('palBody');
-palBody.addEventListener('dragstart',e=>{const c=e.target.closest('.chip'); if(!c) return; e.dataTransfer.setData('text/plain',c.dataset.code); e.dataTransfer.effectAllowed='copy'});
+let dragCode=null;
+palBody.addEventListener('dragstart',e=>{const c=e.target.closest('.chip'); if(!c) return; dragCode=c.dataset.code; e.dataTransfer.setData('text/plain',c.dataset.code); e.dataTransfer.effectAllowed='copy'});
+palBody.addEventListener('dragend',()=>{dragCode=null; grid.querySelectorAll('.drop,.nodrop').forEach(x=>x.classList.remove('drop','nodrop'))});
+/* met een gekozen post: vakjes van wie die post niet kan, rood markeren in de dagkolom */
+function markeerGekozen(){grid.querySelectorAll('td.c.nok').forEach(x=>x.classList.remove('nok'));
+  if(!armed||!CFG.posten[armed]||!compStrikt()) return;
+  grid.querySelectorAll(`td.c[data-s="d"][data-d="${selDay}"]`).forEach(td=>{if(!canDo(td.dataset.p,armed)) td.classList.add('nok')})}
 palBody.addEventListener('change',e=>{if(e.target.id==='tmDay'){const v=+e.target.value; fillTo=v>0?v:null}});
 palBody.addEventListener('click',e=>{
   const sgb=e.target.closest('[data-sug]'); if(sgb){applySuggestion(selDay,suggestionsFor(selDay)[+sgb.dataset.sug]); return}
@@ -4010,7 +4674,7 @@ palBody.addEventListener('click',e=>{
   if(e.target.id==='dNext'){if(selDay<dim(curY,curM)){selDay++; armed=null; renderAll()} return}
   const c=e.target.closest('.chip'); if(!c) return;
   if(swapMode) setSwap(false);
-  armed=armed===c.dataset.code?null:c.dataset.code; renderPalette();
+  armed=armed===c.dataset.code?null:c.dataset.code; renderPalette(); markeerGekozen();
   document.getElementById('hint').textContent=armed?`${armed==='VERLOF'?'Verlof':armed==='CLEAR'?'Wissen':armed} gekozen: tik op het vakje van een radioloog in kolom ${selDay}.`:'Klik op een dag om het palet te openen. Sleep een post naar een radioloog, of tik eerst op de post en dan op het vakje.';
 });
 // draggable palette window
