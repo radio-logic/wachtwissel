@@ -584,6 +584,10 @@ async function start(fout){
     }catch(e){try{localStorage.removeItem(KEY)}catch(_){} vraag('Dat wachtwoord klopt niet. Probeer opnieuw.')}};
   if(pw) probeer(pw,false); else vraag();
 }
+// fouten zichtbaar maken in plaats van eindeloos te laden
+const fouten=[]; const meld=m=>{fouten.push(String(m).slice(0,300)); toon(`<p>Er liep iets mis bij het openen. Stuur deze melding door aan WM:</p><pre style="white-space:pre-wrap;font-size:.8rem;background:var(--bg);padding:8px;border-radius:6px">${fouten.map(x=>x.replace(/[<&]/g,c=>c==='<'?'&lt;':'&amp;')).join('\n')}</pre><button class="btn" onclick="location.reload()">Opnieuw laden</button>`)};
+window.addEventListener('error',e=>meld((e.message||'fout')+(e.filename?` (${(e.filename.split('/').pop()||'')}:${e.lineno})`:'')));
+window.addEventListener('unhandledrejection',e=>meld('async: '+((e.reason&&(e.reason.stack||e.reason.message))||e.reason)));
 start();
 })();
 
@@ -3872,9 +3876,9 @@ function zoekWissels(p,s,venster,zelfde){
   const soort=wSoort(code,s); const neem=[], ruil=[];
   for(const q of R){ if(q===p||isExt(q)) continue;
     const kan=wachtMogelijk(q,s,code,[]);
-    if(!kan.ok) continue;
-    neem.push({q,warn:kan.warn});
-    const {y:jy}=dOf(s); const k0=venster==='jaar'?Math.round((Date.UTC(jy,0,1)-Date.UTC(jy,dOf(s).m-1,dOf(s).d))/864e5):-venster*7, k1=venster==='jaar'?Math.round((Date.UTC(jy,11,31)-Date.UTC(jy,dOf(s).m-1,dOf(s).d))/864e5):venster*7;
+    if(kan.ok) neem.push({q,warn:kan.warn}); // ook als q nu geblokkeerd is, kan een ruil die blokkerende wacht net wegnemen (controle 'heen' hieronder)
+    // 'jaar': van vandaag (terugkijken mag zolang het niet in het verleden ligt) tot het einde van het kalenderjaar van de wacht
+    const {y:jy}=dOf(s); const k0=venster==='jaar'?Math.round((Date.parse(todayISO())-Date.parse(s))/864e5):-venster*7, k1=venster==='jaar'?Math.round((Date.UTC(jy,11,31)-Date.UTC(jy,dOf(s).m-1,dOf(s).d))/864e5):venster*7;
     for(let k=k0;k<=k1;k++){ if(!k) continue; const s2=addD(s,k); if(s2<todayISO()) continue; const c2=wachtOp(q,s2); if(!c2) continue;
       if(zelfde==='code'&&c2!==code) continue; const zelfS=zelfdeSoort(code,s,c2,s2); if(zelfde==='type'&&!zelfS) continue; if(zelfde==='breder'&&!zelfS&&!(PROB.has(code)&&PROB.has(c2))) continue;
       const terug=wachtMogelijk(p,s2,c2,[s]); if(!terug.ok) continue;
@@ -3891,7 +3895,7 @@ function ruilPast(zelfde,a,sa,b,sb){ if(zelfde==='code') return a===b; const zs=
 function zoekKetens(res,venster,zelfde,max){
   if(!res) return []; const {p,s,code}=res; max=max||80;
   const direct=new Set(res.ruil.map(x=>x.q)); const now=todayISO();
-  const {y:jy,m:jm,d:jd}=dOf(s); const lo=venster==='jaar'?iso(jy,1,1):addD(s,-venster*7), hi=venster==='jaar'?iso(jy,12,31):addD(s,venster*7);
+  const {y:jy,m:jm,d:jd}=dOf(s); const lo=venster==='jaar'?now:addD(s,-venster*7), hi=venster==='jaar'?iso(jy,12,31):addD(s,venster*7);
   const wachtenVan=q=>{const out=[]; for(const k of Object.keys(months).sort()){const [y,m]=k.split('-').map(Number); const row=((months[k].cellen||{})[q])||{};
     for(const d of Object.keys(row).map(Number)){const a=row[d].a; const s2=iso(y,m,d); if(a&&WCODES.includes(a)&&s2>=now&&s2>=lo&&s2<=hi) out.push([s2,a])}} return out};
   const ppl=R.filter(q=>q!==p&&!isExt(q)); const W={}; ppl.forEach(q=>W[q]=wachtenVan(q));
@@ -4001,7 +4005,7 @@ function renderWissel(){
       <p class="muted" style="margin:0;font-size:.85rem">Je keuze wordt op dit toestel onthouden. Daarna zie je je wachten tijdens verlof en de mogelijke ruilen.</p></div></div>`:'')+`<div class="panel"><div class="phead"><h2>Wachtwissel zoeken</h2>${!collega?`<button class="btn" id="wzMode">${collega?'Terug naar het beheer':'Bekijk zoals een collega'}</button>`:''}</div><div class="eb" style="padding:14px 16px;display:grid;gap:12px">${vw}
     <p class="muted" style="margin:0;font-size:.88rem">${wo?'Kies de wacht':'Kies je naam en de wacht'} die je wil wisselen. Je ziet met wie je kan ruilen en welke wacht je dan in ruil doet, rekening houdend met verlof, wie wachten doet en de minimale rust tussen twee wachten. Zo gaat je vraag enkel naar de collega's voor wie het past.</p>
     <div class="bar">${wo?'':collega&&mijnIni&&ps.includes(mijnIni)?`<span class="muted">Jouw</span>`:`<label for="wzP">Collega</label>${selX('wzP',ps.map(p=>[p,p]),wz.p)}`}<label for="wzD">wacht</label>${selX('wzD',eig.map(([s,a])=>[s,`${fmtW(s)}/${dOf(s).y} · ${wn(a)}${inVs.has(s)?' · in verlof':''}`]),wz.datum)}
-      <label for="wzZ">ruilen tegen</label>${selX('wzZ',[['code','dezelfde wacht'],['type','hetzelfde soort wacht'],...(PROB.has(wachtOp(wz.p,wz.datum)||'')?[['breder','breder: ook andere Genk- en ZMK-weekendwachten']]:[])],wz.zelfde)}<label for="wzV">zoeken in</label>${selX('wzV',[['jaar','het hele kalenderjaar'],[2,'2 weken'],[4,'4 weken'],[6,'6 weken'],[10,'10 weken']],wz.venster)}</div>
+      <label for="wzZ">ruilen tegen</label>${selX('wzZ',[['code','dezelfde wacht'],['type','hetzelfde soort wacht'],...(PROB.has(wachtOp(wz.p,wz.datum)||'')?[['breder','breder: ook andere Genk- en ZMK-weekendwachten']]:[])],wz.zelfde)}<label for="wzV">zoeken in</label>${selX('wzV',[['jaar',`vanaf vandaag tot eind ${wz.datum?dOf(wz.datum).y:'het jaar'}`],[2,'2 weken'],[4,'4 weken'],[6,'6 weken'],[10,'10 weken']],wz.venster)}</div>
     <div class="vermijd" role="group" aria-label="Rustdagen tussen wachten"><span class="muted">Rust tussen wachten</span>
       <label class="vchip ochip${wz.perType!==false?' on':''}"><input type="checkbox" id="wzPerType"${wz.perType!==false?' checked':''}>zoals de uitrol (per type wacht)</label>
       <label class="vchip ochip${wz.w2kort!==false?' on':''}"><input type="checkbox" id="wzW2"${wz.w2kort!==false?' checked':''}>W2 mag met 1 vrije dag tot een andere wacht</label>
