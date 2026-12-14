@@ -393,6 +393,18 @@ body.wisselonly{padding-bottom:0!important}
 .wzket summary{cursor:pointer;font-size:.9rem}
 .vchip.ochip input{accent-color:var(--accent)}
 .vchip.ochip.on{border-color:var(--accent);background:var(--accent-soft);color:inherit;text-decoration:none}
+/* keuzemenu's en vinkjes volgen het gekozen thema (ook als het toestel zelf in donkere modus staat) */
+:root{color-scheme:light}
+:root[data-theme="light"]{color-scheme:light}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){color-scheme:dark}}
+:root[data-theme="dark"]{color-scheme:dark}
+select,input:not([type=checkbox]):not([type=radio]):not([type=range]),textarea{background-color:var(--panel);color:var(--fg)}
+select option{background-color:var(--panel);color:var(--fg)}
+.wzmails{display:grid;gap:8px;margin-top:6px}
+.wzmails .mail{margin-top:0}
+.wzlijst{display:grid;gap:5px;position:relative}
+.wzlijst.scrolt{overflow-y:auto;padding-right:4px;border-bottom:1px dashed var(--line);overscroll-behavior:contain}
+.vchip.ochip input[type=radio]{margin:0;accent-color:var(--accent)}
 
 </style>
 <style>
@@ -1920,9 +1932,9 @@ function renderPostregels(){
       <label for="pStrikt" style="display:grid;gap:4px">Post bij iemand zonder die competentie${sel('pStrikt',[['1','niet toelaten'],['0','toelaten met waarschuwing']],P.competentie_strikt===false?'0':'1')}<span class="muted" style="font-size:.82rem">Geldt voor het palet, slepen en wisselen, en voor kransen. Zoals in Medspace: wie een post niet kan, krijgt ze niet.</span></label>
       <label for="pTeamMr" style="display:grid;gap:4px">MRI-posten binnen een team${sel('pTeamMr',[['1','zo gelijk mogelijk verdelen'],['0','niet opvolgen']],P.team_mr===false?'0':'1')}<span class="muted" style="font-size:.82rem">Per maand, in verhouding tot de aanwezige werkdagen. Teams: ${esc(teamsOf().map(t=>t.naam+' ('+t.posten.join(', ')+')').join(' · '))}. Wie minstens één teampost kan doen, hoort bij het team.</span></label>
     </div></div>
-    <div class="rblok"><h3 class="rtitel">Verschuifbare posten</h3><p class="muted" style="margin:-4px 0 10px;font-size:.85rem">Verplichte posten moeten de dag zelf. Een verschuifbare post mag naar een andere dag als dat nodig is om een verplichte post te vullen. De uitrol doet dat zelf (naar een dag met overschot: iemand zonder post of op een overlooppost); bij tekorten in het rooster staat het bij de suggesties.</p>
-      <div class="scroll" style="max-height:none"><table class="t"><thead><tr><th>Post</th><th style="text-align:left">Mag schuiven naar</th><th>Maximaal (dagen)</th></tr></thead><tbody>
-      ${Object.keys(CFG.posten).filter(c=>modOf(c)==='mr'||(P.verschuifbaar||{})[c]).map(c=>{const V=verschuifOf(c); return `<tr><td class="code">${esc(c)}</td><td style="text-align:left">${sel('vs-'+c,[['','niet (de dag zelf)'],['later','een latere dag'],['vroeger','een eerdere dag'],['beide','een latere of eerdere dag']],V?V.r:'',`data-vsr="${esc(c)}"`)}</td><td>${V?numIn('vsm-'+c,V.max,`min="1" max="28" data-vsm="${esc(c)}" style="width:5em"`):''}</td></tr>`}).join('')}
+    <div class="rblok"><h3 class="rtitel">Verschuifbare posten</h3><p class="muted" style="margin:-4px 0 10px;font-size:.85rem">Verplichte posten moeten de dag zelf. Een verschuifbare post mag naar een andere dag als dat nodig is om een verplichte post te vullen. Met <b>Enkel op</b> geldt dat alleen voor de post op die weekdag(en); op de andere dagen blijft hij vast (bv. ORL: dinsdag vast, vrijdag mag 1 dag eerder). De uitrol doet dat zelf (naar een dag met overschot: iemand zonder post of op een overlooppost); bij tekorten in het rooster staat het bij de suggesties.</p>
+      <div class="scroll" style="max-height:none"><table class="t"><thead><tr><th>Post</th><th style="text-align:left">Mag schuiven naar</th><th>Maximaal (dagen)</th><th style="text-align:left">Enkel op (leeg = elke dag)</th></tr></thead><tbody>
+      ${Object.keys(CFG.posten).filter(c=>modOf(c)==='mr'||(P.verschuifbaar||{})[c]).map(c=>{const V=verschuifOf(c); return `<tr><td class="code">${esc(c)}</td><td style="text-align:left">${sel('vs-'+c,[['','niet (de dag zelf)'],['later','een latere dag'],['vroeger','een eerdere dag'],['beide','een latere of eerdere dag']],V?V.r:'',`data-vsr="${esc(c)}"`)}</td><td>${V?numIn('vsm-'+c,V.max,`min="1" max="28" data-vsm="${esc(c)}" style="width:5em"`):''}</td><td style="text-align:left">${V?`<span class="toggles">${['ma','di','wo','do','vr'].map(w=>`<button class="tog" data-vsw="${esc(c)}" data-w="${w}" aria-pressed="${(V.wds||[]).includes(w)}"${DIS()}>${w}</button>`).join('')}</span>`:''}</td></tr>`}).join('')}
       </tbody></table></div></div>
     <div class="rblok"><h3 class="rtitel">Voorkeursposten</h3><p class="muted" style="margin:-4px 0 10px;font-size:.85rem">Per collega, eventueel per weekdag en voor een periode.</p><div style="display:grid;gap:8px">
       ${(()=>{const per={}; for(const v of P.voorkeuren||[]) (per[v.p]=per[v.p]||[]).push(v.post+(v.wd?' ('+v.wd+')':'')); const ks=Object.keys(per).sort((a,b)=>a.localeCompare(b,'nl',{sensitivity:'base'}));
@@ -1963,9 +1975,12 @@ function renderPostregels(){
   on('pStrikt',['posten','competentie_strikt'],v=>v==='1',i=>`Post zonder competentie: ${i.options[i.selectedIndex].text}`);
   on('pTeamMr',['posten','team_mr'],v=>v==='1',i=>`MRI-posten binnen een team: ${i.options[i.selectedIndex].text}`);
   el.querySelectorAll('[data-vsr]').forEach(x=>x.onchange=()=>{const c=x.dataset.vsr, r=x.value; const V=verschuifOf(c); const max=r?(V&&V.r===r?V.max:(r==='vroeger'?1:14)):0;
-    saveRegel(['posten','verschuifbaar',c],{r,max},`${c} ${r?'mag schuiven naar '+x.options[x.selectedIndex].text+` (max ${max} dagen)`:'kan niet schuiven'}`)});
+    saveRegel(['posten','verschuifbaar',c],r?{r,max,wds:V&&V.r?V.wds:[]}:{r,max},`${c} ${r?'mag schuiven naar '+x.options[x.selectedIndex].text+` (max ${max} dagen)`:'kan niet schuiven'}`)});
   el.querySelectorAll('[data-vsm]').forEach(x=>x.onchange=()=>{const c=x.dataset.vsm, V=verschuifOf(c); if(!V) return; const max=Math.max(1,Math.min(28,+x.value||1));
-    saveRegel(['posten','verschuifbaar',c],{r:V.r,max},`${c} schuift maximaal ${max} dagen`)});
+    saveRegel(['posten','verschuifbaar',c],{r:V.r,max,wds:V.wds},`${c} schuift maximaal ${max} dagen`)});
+  el.querySelectorAll('[data-vsw]').forEach(x=>x.onclick=()=>{const c=x.dataset.vsw, w=x.dataset.w, V=verschuifOf(c); if(!V) return; const on=!(V.wds||[]).includes(w);
+    const wds=['ma','di','wo','do','vr'].filter(z=>z===w?on:(V.wds||[]).includes(z));
+    saveRegel(['posten','verschuifbaar',c],{r:V.r,max:V.max,wds},`${c} schuift ${wds.length?'enkel op '+wds.join(', '):'op elke dag'}`)});
   const op=document.getElementById('oP'); if(op) op.onchange=()=>{oSel=op.value; renderPostregels()};
   el.querySelectorAll('[data-osel]').forEach(b=>b.onclick=()=>{oSel=b.dataset.osel; renderPostregels()});
   el.querySelectorAll('[data-otog]').forEach(b=>b.onclick=()=>{const p=oSel&&R.includes(oSel)?oSel:R[0]; const c=b.dataset.otog; const L=P.ontraden||[]; const on=!L.some(v=>v.p===p&&v.post===c);
@@ -2352,9 +2367,11 @@ function hungarian(C){ // n rijen <= m kolommen, minimale kost
 }
 let pu={plan:null};
 /* verschuifbare posten: {r:'later'|'vroeger'|'beide', max: kalenderdagen}. Niet ingesteld: MR-lijsten later (max 14), andere posten niet. */
-function verschuifOf(c){const P=regels.posten||{}; const v=(P.verschuifbaar||{})[c];
-  if(v) return v.r?{r:v.r,max:Math.max(1,+v.max||(v.r==='vroeger'?1:14))}:null;
-  if((CFG.posten[c]||{}).type==='lijst') return {r:P.lijst_richting==='beide'?'beide':'later',max:14};
+/* optioneel wds: enkel op die weekdagen (bv. ORL enkel op vrijdag 1 dag vroeger). Zonder wd: de algemene instelling (instellingen-scherm). */
+function verschuifOf(c,wd){const P=regels.posten||{}; const v=(P.verschuifbaar||{})[c];
+  if(v){ if(!v.r) return null; const wds=Array.isArray(v.wds)?v.wds:[]; if(wd&&wds.length&&!wds.includes(wd)) return null;
+    return {r:v.r,max:Math.max(1,+v.max||(v.r==='vroeger'?1:14)),wds}}
+  if((CFG.posten[c]||{}).type==='lijst') return {r:P.lijst_richting==='beide'?'beide':'later',max:14,wds:[]};
   return null}
 /* teams voor de gelijke verdeling van MRI-posten: lid = wie minstens één teampost kan doen */
 const TEAMS_STD=[{naam:'MSK',posten:['MSK','MMK','KNI']},{naam:'Neuro',posten:['NZO','NMK']},{naam:'Mammo',posten:['MAM']},{naam:'Abdomen',posten:['ABD']},{naam:'ORL',posten:['ORL']}];
@@ -2483,7 +2500,7 @@ function puCompute(){
       const isOpen=o=>o.base===-1000&&!done.has(o.c+'|'+o.w)&&!(o.w!=='dag'&&done.has(o.c+'|dag'));
       // verplichte post open: iemand van een verschuifbare post halen; die post schuift naar een dag met overschot
       for(const o of opn.filter(isOpen)){
-        const Vo=verschuifOf(o.c);
+        const Vo=verschuifOf(o.c,wd);
         if(Vo&&o.w==='dag'){ // de verschuifbare post zelf is open
           if(Vo.r!=='later'){const r=vroegerPlaatsen(o.c,y,m,d,Vo.r==='vroeger'?Vo.max:Math.min(Vo.max,1)); if(r){done.add(o.c+'|dag'); shifts.push({tekst:`${d}/${m}: niemand voor ${o.c}; ${o.c} schuift naar ${wdOf(r.y2,r.m2,r.d2)} ${r.d2}/${r.m2} bij ${r.q}`,ops:[{key:r.key,p:r.q,d:r.d2,oud:r.oud}],vv:[{key,d,c:o.c}],gap:{key,d,c:o.c}}); continue}}
           if(Vo.r!=='vroeger'){const sh={tekst:'',ops:[],vv:[],gap:{key,d,c:o.c}}; shifts.push(sh); carry.push({c:o.c,y,m,d,max:Vo.max,sh}); done.add(o.c+'|dag'); continue}
@@ -2500,7 +2517,7 @@ function puCompute(){
             const vq=vrijeVandaag().find(q=>!used.has(q)&&canDo(q,x));
             if(vq){auto={stappen,eind:{t:'vrij',q:vq,post:x}}; break}
             if((ovl[x]&&!req.posts.includes(x))||(!req.posts.includes(x)&&!req.gewenst.includes(x))){auto={stappen,eind:{t:'leeg',post:x}}; break}
-            const V=verschuifOf(x); if(V){ if(!schuif) schuif={stappen,V,L:x}; continue}
+            const V=verschuifOf(x,wd); if(V){ if(!schuif) schuif={stappen,V,L:x}; continue}
             if(req.posts.includes(x)||req.gewenst.includes(x)) q0.push({post:x,stappen,used})}}
         const zet=(st,eerste)=>{const nm=(half[wd]||{})[st.naar]||''; set(st.p,eerste&&o.w==='NM'?{d:'',n:st.naar}:eerste&&o.w==='VM'?{d:st.naar,n:nm||'-'}:{d:st.naar,n:nm});
           (count[st.p]||{})[st.van]=Math.max(0,((count[st.p]||{})[st.van]||1)-1); (count[st.p]=count[st.p]||{})[st.naar]=((count[st.p]||{})[st.naar]||0)+1};
@@ -2663,12 +2680,13 @@ function setVervallen(d,code,on){
    30 wisselketen · 45 MR-lijst schuift (als "na andere oplossingen") · 50 gewenste post blijft open ·
    60 opofferbare post vervalt · 70 MR-lijst zonder andere dag. Verplichte posten moeten de dag zelf; een MR-lijst kan schuiven. */
 function suggestionsFor(d){
+  const wdD=wdOf(curY,curM,d);
   const s=dayStatus(d); const out=[]; const W=regels.posten; const ovl=overloopOf();
   const opof=regels.bezetting.opofferbaar||[];
   const postOf=p=>cellOf(p,d).d||'';
   const half=halveMap()[wdOf(curY,curM,d)]||{};
   const lijstEerst=W.lijst_opvang==='eerst', lijstAan=!!W.lijst_opvang;
-  const offsVan=L=>{const V=verschuifOf(L); if(!V) return []; const o=[]; for(let k=1;k<=V.max;k++){if(V.r!=='vroeger') o.push(k); if(V.r!=='later') o.push(-k)} return o};
+  const offsVan=L=>{const V=verschuifOf(L,wdD); if(!V) return []; const o=[]; for(let k=1;k<=V.max;k++){if(V.r!=='vroeger') o.push(k); if(V.r!=='later') o.push(-k)} return o};
   const mv=(p,c)=>{const w=(CFG.posten[c]||{}).type==='lijst'?'dag':((s.openWhich||{})[c]||'dag'); const cc=cellOf(p,d);
     if(w==='VM') return [{p,d,f:'d',v:c},{p,d,f:'n',v:(cc.d===c?'':nmOf(cc))||half[c]||'-'}];
     if(w==='NM') return [{p,d,f:'n',v:c},{p,d,f:'d',v:cc.d||''}];
@@ -2686,8 +2704,8 @@ function suggestionsFor(d){
     for(const p of R){const cur=postOf(p); if(!cur||cur===c) continue;
       const gew=s.req.gewenst.includes(cur);
       if((ovl[cur]&&!s.req.posts.includes(cur))||gew) if(canDo(p,c)) push(gew?50:20,{tekst:`${p} schuift van ${cur} naar ${name}${gew?` (gewenste post ${cur} blijft open)`:''}`,changes:mv(p,c)});}
-    const isLijst=!!verschuifOf(c);
-    if(lijstAan&&!isLijst) for(const p of R){const cur=postOf(p); if(!cur||!verschuifOf(cur)||!canDo(p,c)) continue;
+    const isLijst=!!verschuifOf(c,wdD);
+    if(lijstAan&&!isLijst) for(const p of R){const cur=postOf(p); if(!cur||!verschuifOf(cur,wdD)||!canDo(p,c)) continue;
       const alt=andereDag(cur);
       if(alt) push(lijstEerst?15:45,{tekst:`${p} laat ${cur} en neemt ${name}; ${cur} schuift naar ${dagTxt(alt.d2)} bij ${alt.q}`,changes:[...mv(p,c),{p:alt.q,d:alt.d2,f:'d',v:cur},{p:alt.q,d:alt.d2,f:'n',v:''},{p:alt.q,d:alt.d2,f:'vs',v:`${cur}|${iso(curY,curM,d)}`}],verschuift:{c:cur}});
       else push(70,{tekst:`${p} laat ${cur} en neemt ${name} (geen dag met overschot gevonden voor ${cur}: zelf inplannen)`,changes:mv(p,c)});}
@@ -2703,9 +2721,9 @@ function suggestionsFor(d){
             const f=s.free.find(q=>!used.has(q)&&canDo(q,x));
             if(f){push(22+2*L,{tekst:`${txt(stappen)}, ${f} (nog zonder post) neemt ${x}`,changes:[...ch(stappen),...mv(f,x)]}); n++; continue}
             if(ovl[x]&&!s.req.posts.includes(x)){push(30+2*L,{tekst:`${txt(stappen)} (overlooppost ${x} valt weg)`,changes:ch(stappen)}); n++; continue}
-            if(lijstAan&&verschuifOf(x)){const alt=andereDag(x); if(alt){push((lijstEerst?18:46)+2*L,{tekst:`${txt(stappen)}; ${x} schuift naar ${dagTxt(alt.d2)} bij ${alt.q}`,changes:[...ch(stappen),{p:alt.q,d:alt.d2,f:'d',v:x},{p:alt.q,d:alt.d2,f:'n',v:''},{p:alt.q,d:alt.d2,f:'vs',v:`${x}|${iso(curY,curM,d)}`}],verschuift:{c:x}}); n++; continue}}
+            if(lijstAan&&verschuifOf(x,wdD)){const alt=andereDag(x); if(alt){push((lijstEerst?18:46)+2*L,{tekst:`${txt(stappen)}; ${x} schuift naar ${dagTxt(alt.d2)} bij ${alt.q}`,changes:[...ch(stappen),{p:alt.q,d:alt.d2,f:'d',v:x},{p:alt.q,d:alt.d2,f:'n',v:''},{p:alt.q,d:alt.d2,f:'vs',v:`${x}|${iso(curY,curM,d)}`}],verschuift:{c:x}}); n++; continue}}
           }
-          if(s.req.posts.includes(x)||s.req.gewenst.includes(x)||verschuifOf(x)) q0.push({post:x,stappen,used})}}
+          if(s.req.posts.includes(x)||s.req.gewenst.includes(x)||verschuifOf(x,wdD)) q0.push({post:x,stappen,used})}}
     }
     if(isLijst){ // de lijst zelf kan naar een andere dag
       const alt=andereDag(c);
@@ -3809,7 +3827,8 @@ function bindAanvragen(list){
 
 /* ---------- wachtwissel zoeken ---------- */
 const WE_W=new Set(['WGV','WGZ','WGG','WZV','WZZ','WZG']);
-let wz={p:'',datum:'',venster:'jaar',zelfde:'type',soepel:false,perType:true,w2kort:true,res:null,sel:new Set()};
+let wz={p:'',datum:'',venster:'jaar',zelfde:'type',soepel:false,perType:true,w2kort:true,res:null,keuze:new Map(),keuzeP:''};
+// gekozen voorstellen over meerdere eigen wachten heen; sleutel 'datum#q|s2' (ruil) of 'datum#K|q|sq|r|sr' (keten)
 // bij breder zoeken eventueel ook 1 vrije dag tussen twee wachten toelaten (nooit twee dagen na elkaar)
 const wzSoepel=()=>wz.zelfde==='breder'&&wz.soepel;
 const dOf=s=>{const [y,m,d]=s.split('-').map(Number); return {y,m,d,key:ymKey(y,m)}};
@@ -3904,26 +3923,55 @@ function eigenWachten(p){const out=[]; const now=todayISO();
 // wacht van p op datum s valt in zijn verlof (verlofdag, of het weekend/de vrijdagavond rond een verlofweek)?
 function inVerlof(p,s){const {key,d}=dOf(s); const c=cellAt(key,p,d); return (isVerlofCode(c.d)&&!c.vd)||rondVerlofweek(p,s)}
 function verlofWachten(p){return eigenWachten(p).filter(([s])=>inVerlof(p,s))}
-function wisselMail(r,sel){
-  const ruil=r.ruil.filter(x=>!sel||sel.has(x.q+'|'+x.s2)); const neem=[];
-  const wie=[...new Set(ruil.map(x=>x.q).concat(neem.map(x=>x.q)))];
-  const per=wie.map(q=>{const opt=ruil.filter(x=>x.q===q).map(x=>`jouw ${wn(x.c2)} op ${fmtW(x.s2)}`); const kan=neem.some(x=>x.q===q);
-    return `- ${q}: ${opt.length?'ruilen tegen '+opt.join(' of '):''}${opt.length&&kan?', of ':''}${kan?'overnemen zonder ruil':''}`});
-  const ket=(r.ketens||[]).filter(k=>sel&&sel.has(ketKey(k)));
-  const wieK=[...new Set(ket.flatMap(k=>[k.q,k.r]))].filter(x=>!wie.includes(x)); const alle=wie.concat(wieK);
-  const ketT=ket.map(k=>`- ${k.q} neemt mijn ${wn(r.code)} op ${fmtW(r.s)}, ${k.r} neemt de ${wn(k.cq)} van ${k.q} op ${fmtW(k.sq)}, en ik neem de ${wn(k.cr)} van ${k.r} op ${fmtW(k.sr)}`);
-  const delen=[per.length?per.join('\n'):'', ketT.length?`Een ruil met drie (iedereen geeft één wacht en krijgt er één terug):\n${ketT.join('\n')}`:''].filter(Boolean).join('\n\n');
-  return {aan:alle.join(', '),onderwerp:`Wachtwissel gezocht: ${wn(r.code)} ${fmtW(r.s)}`,
-    tekst:`Beste collega's,\n\nIk zoek iemand om mijn ${wn(r.code)} op ${fmtW(r.s)}/${dOf(r.s).y} mee te wisselen. Volgens het rooster zou dit passen:\n\n${delen}\n\nWie kan, laat het me weten; we geven de wissel dan samen door aan de regulator.\n\nGroeten,\n${r.p}`};
+const fmtJ=s=>`${fmtW(s)}/${dOf(s).y}`;
+// één bericht per collega, met enkel de ruilen die hem/haar aanbelangen, gegroepeerd per eigen wacht
+function wisselMails(p){
+  // rechtstreekse ruil: bericht aan die ene collega; ketenruil: één gezamenlijk bericht aan beide collega's
+  const items=[...wz.keuze.values()]; const per=new Map(); // ontvangers (gesorteerd, ', ') -> Map(eigen datum -> regels)
+  const add=(aan,s,code,regel)=>{const k=aan.slice().sort((a,b)=>a.localeCompare(b,'nl',{sensitivity:'base'})).join(', '); if(!per.has(k)) per.set(k,new Map()); const m=per.get(k); if(!m.has(s)) m.set(s,{code,regels:[]}); m.get(s).regels.push(regel)};
+  for(const it of items){
+    if(it.t==='r') add([it.q],it.s,it.code,`jij neemt mijn ${wn(it.code)} en ik neem jouw ${wn(it.c2)} op ${fmtJ(it.s2)}`);
+    else add([it.q,it.r],it.s,it.code,`${it.q} neemt mijn ${wn(it.code)}, ${it.r} neemt de ${wn(it.cq)} van ${it.q} op ${fmtJ(it.sq)}, en ik neem de ${wn(it.cr)} van ${it.r} op ${fmtJ(it.sr)}`) }
+  return [...per.keys()].sort((a,b)=>(a.includes(',')-b.includes(','))||a.localeCompare(b,'nl',{sensitivity:'base'})).map(k=>{const m=per.get(k); const ds=[...m.keys()].sort(); const wie=k.split(', '); const keten=wie.length>1;
+    const blok=ds.map(s=>{const {code,regels}=m.get(s); return `Mijn ${wn(code)} op ${fmtLang(s)}:\n${regels.map((x,i)=>`- ${i?'of ':''}${x}`).join('\n')}`}).join('\n\n');
+    const onderwerp=ds.length===1?`Wachtwissel: mijn ${wn(m.get(ds[0]).code)} ${fmtJ(ds[0])}`:`Wachtwissel: ${ds.length} wachten (${ds.map(s=>fmtW(s)).join(', ')})`;
+    const intro=keten?`Ik zoek een ruil voor ${ds.length===1?'een van mijn wachten':'enkele van mijn wachten'}. Rechtstreeks ruilen past niet, maar met ons drieën wel: iedereen geeft één wacht en krijgt er één terug.`
+      :`Ik zoek een ruil voor ${ds.length===1?'een van mijn wachten':'enkele van mijn wachten'}. Volgens het rooster zou dit met jou passen:`;
+    const tekst=`Dag ${wie.join(' en ')},\n\n${intro}\n\n${blok}\n\n${keten?'Past dit voor jullie allebei?':'Past er iets voor jou?'} Dan geven we de wissel samen door aan de regulator.\n\nGroeten,\n${p}`;
+    return {q:wie.join(' en '),keten,onderwerp,tekst,n:ds.reduce((t,s)=>t+m.get(s).regels.length,0),wachten:ds.length}});
 }
-function wzMailHtml(r){
-  const n=[...wz.sel].length; const m=wisselMail(r,wz.sel); const wie=m.aan?m.aan.split(', '):[];
-  if(!n) return `<div class="wzmail-leeg">Vink hierboven de voorstellen aan die je overweegt, bijvoorbeeld een vijftal. Het bericht gaat dan enkel naar die collega's.</div>`;
-  return `<details class="mail" open><summary>Bericht aan ${wie.length} ${wie.length===1?'collega':'collega\'s'} (${n} ${n===1?'voorstel':'voorstellen'})</summary><input id="wzTo" value="${esc(m.aan)}" aria-label="Aan"><input id="wzSub" value="${esc(m.onderwerp)}" aria-label="Onderwerp"><textarea id="wzTxt" rows="${Math.min(16,8+n)}" aria-label="Bericht">${esc(m.tekst)}</textarea><div class="bar"><button class="btn" id="wzCopy">Tekst kopiëren</button><button class="btn" id="wzWis">Selectie wissen</button></div></details>`;
+// één gezamenlijk bericht aan alle betrokken collega's, gegroepeerd per eigen wacht en per collega
+function wisselMailSamen(p){
+  const items=[...wz.keuze.values()]; const per=new Map(); const wie=new Set();
+  for(const it of items){ if(!per.has(it.s)) per.set(it.s,{code:it.code,ruil:new Map(),ket:[]}); const w=per.get(it.s);
+    if(it.t==='r'){ wie.add(it.q); if(!w.ruil.has(it.q)) w.ruil.set(it.q,[]); w.ruil.get(it.q).push(`jouw ${wn(it.c2)} op ${fmtJ(it.s2)}`) }
+    else { wie.add(it.q); wie.add(it.r); w.ket.push(`ruil met drie: ${it.q} neemt mijn ${wn(it.code)}, ${it.r} neemt de ${wn(it.cq)} van ${it.q} op ${fmtJ(it.sq)}, en ik neem de ${wn(it.cr)} van ${it.r} op ${fmtJ(it.sr)}`) } }
+  const srt=(a,b)=>a.localeCompare(b,'nl',{sensitivity:'base'}); const ds=[...per.keys()].sort();
+  const blok=ds.map(s=>{const w=per.get(s); const r=[...w.ruil.keys()].sort(srt).map(q=>`- ${q}: ruilen tegen ${w.ruil.get(q).join(' of ')}`).concat(w.ket.map(x=>`- ${x}`));
+    return `Mijn ${wn(w.code)} op ${fmtLang(s)}:\n${r.join('\n')}`}).join('\n\n');
+  const lijst=[...wie].sort(srt);
+  return {q:lijst.join(', '),onderwerp:ds.length===1?`Wachtwissel gezocht: ${wn(per.get(ds[0]).code)} ${fmtJ(ds[0])}`:`Wachtwissel gezocht: ${ds.length} wachten (${ds.map(s=>fmtW(s)).join(', ')})`,
+    tekst:`Beste collega's,\n\nIk zoek een ruil voor ${ds.length===1?'een van mijn wachten':'enkele van mijn wachten'}. Volgens het rooster zou dit passen:\n\n${blok}\n\nWie kan, laat het me weten; we geven de wissel dan samen door aan de regulator.\n\nGroeten,\n${p}`,
+    n:items.length,wachten:ds.length,samen:true};
+}
+function mailModus(){try{return localStorage.getItem('ww-mailmodus')==='samen'?'samen':'apart'}catch(e){return wz.mailModus||'apart'}}
+function zetMailModus(v){wz.mailModus=v; try{localStorage.setItem('ww-mailmodus',v)}catch(e){}}
+function wzMailHtml(){
+  const n=wz.keuze.size;
+  if(!n) return `<div class="wzmail-leeg">Vink hierboven de voorstellen aan die je overweegt. Je kan daarna een andere wacht kiezen en ook daar voorstellen aanvinken. Elke collega krijgt één bericht met enkel de ruilen die voor hem of haar gelden; een ketenruil gaat naar beide collega's samen.</div>`;
+  const modus=mailModus(); const mails=modus==='samen'?[wisselMailSamen(wz.p)]:wisselMails(wz.p);
+  const perW=new Map(); for(const it of wz.keuze.values()) perW.set(it.s,{code:it.code,n:(perW.get(it.s)||{n:0}).n+1});
+  const ov=[...perW.keys()].sort().map(s=>`<button type="button" class="tog wzgaan" data-wzgaan="${s}" aria-pressed="${s===wz.datum}" title="Naar deze wacht">${esc(fmtW(s))} ${esc(perW.get(s).code)} · ${perW.get(s).n}</button>`).join('');
+  return `<div class="wzmails"><div class="bar" style="gap:6px;flex-wrap:wrap"><b>Berichten</b><span class="muted">${n} ${n===1?'voorstel':'voorstellen'} voor ${perW.size} ${perW.size===1?'wacht':'wachten'} → ${mails.length} ${mails.length===1?'bericht':'berichten'}</span><span class="toggles">${ov}</span><button class="btn" id="wzWis">Selectie wissen</button></div>
+  <div class="vermijd" role="radiogroup" aria-label="Soort bericht"><span class="muted">Bericht</span><label class="vchip ochip${modus==='apart'?' on':''}"><input type="radio" name="wzMm" value="apart"${modus==='apart'?' checked':''}>apart per collega</label><label class="vchip ochip${modus==='samen'?' on':''}"><input type="radio" name="wzMm" value="samen"${modus==='samen'?' checked':''}>één gezamenlijk bericht aan iedereen</label></div>
+  ${mails.map((m,i)=>`<details class="mail"${mails.length<=3?' open':''}><summary>Aan ${esc(m.q)}${m.keten?' (ketenruil)':''}${m.samen?' (samen)':''} · ${m.n} ${m.n===1?'voorstel':'voorstellen'}${m.wachten>1?` voor ${m.wachten} wachten`:''}</summary><input id="wzSub${i}" value="${esc(m.onderwerp)}" aria-label="Onderwerp voor ${esc(m.q)}"><textarea id="wzTxt${i}" rows="${Math.min(18,9+m.n+2*m.wachten)}" aria-label="Bericht aan ${esc(m.q)}">${esc(m.tekst)}</textarea><div class="bar"><button class="btn" data-wzcopy="${i}">Tekst kopiëren</button></div></details>`).join('')}</div>`;
 }
 function bindWzMail(){
-  const cp=document.getElementById('wzCopy'); if(cp) cp.onclick=async()=>{try{await navigator.clipboard.writeText(document.getElementById('wzTxt').value); toast('Tekst gekopieerd.')}catch(e){toast('Kopiëren lukt niet in deze browser; selecteer de tekst zelf.','warn')}};
-  const wi=document.getElementById('wzWis'); if(wi) wi.onclick=()=>{wz.sel=new Set(); renderWissel()};
+  document.querySelectorAll('[data-wzcopy]').forEach(b=>b.onclick=async()=>{const i=b.dataset.wzcopy; const t=document.getElementById('wzTxt'+i).value;
+    try{await navigator.clipboard.writeText(t); toast('Tekst gekopieerd.')}catch(e){toast('Kopiëren lukt niet in deze browser; selecteer de tekst zelf.','warn')}});
+  const wi=document.getElementById('wzWis'); if(wi) wi.onclick=()=>{wz.keuze=new Map(); renderWissel()};
+  document.querySelectorAll('input[name=wzMm]').forEach(i=>i.onchange=()=>{zetMailModus(i.value); const mb=document.getElementById('wzMail'); if(mb){mb.innerHTML=wzMailHtml(); bindWzMail()}});
+  document.querySelectorAll('[data-wzgaan]').forEach(b=>b.onclick=()=>{wz.datum=b.dataset.wzgaan; wz.res=null; renderWissel()});
 }
 // weekdagen waarop iemand liever geen (nieuwe) wacht krijgt; standaard geen, onthouden op dit toestel
 function vermijdVan(p){ if(!p) return []; try{const v=localStorage.getItem('ww-vermijd-'+p); if(v!==null) return JSON.parse(v)}catch(e){} return [] }
@@ -3933,6 +3981,7 @@ function renderWissel(){
   const ps=R.filter(p=>!isExt(p)&&eigenWachten(p).length);
   if(collega&&mijnIni&&ps.includes(mijnIni)) wz.p=mijnIni;
   if(!wz.p||!ps.includes(wz.p)) wz.p=ps.includes(topP)?topP:(ps[0]||'');
+  if(wz.keuzeP!==wz.p){wz.keuze=new Map(); wz.keuzeP=wz.p}
   const eig=wz.p?eigenWachten(wz.p):[];
   const inV=wz.p?verlofWachten(wz.p):[]; const inVs=new Set(inV.map(([s])=>s));
   if(!eig.some(([s])=>s===wz.datum)) {wz.datum=inV[0]?inV[0][0]:(eig[0]?eig[0][0]:''); wz.res=null}
@@ -3942,6 +3991,7 @@ function renderWissel(){
   const vermijd=vermijdVan(wz.p);
   const vmd=s2=>vermijd.includes(WDK[new Date(s2+'T12:00:00').getDay()]);
   const r=wz.res?{...wz.res,ruil:wz.res.ruil.filter(x=>!vmd(x.s2)),ketens:(wz.res.ketens||[]).filter(k=>!vmd(k.sr))}:null; const weg=wz.res?wz.res.ruil.length-r.ruil.length+(wz.res.ketens||[]).length-r.ketens.length:0;
+  const kz=k=>wz.datum+'#'+k, aan=k=>wz.keuze.has(kz(k));
   let vw=''; if(inV.length) vw=`<div class="vwacht"><h4 class="lbl" style="margin:0">${collega&&wz.p===mijnIni?'Jouw wachten':'Wachten van '+esc(wz.p)} tijdens verlof (${inV.length})</h4><p class="muted" style="margin:0;font-size:.85rem">Deze wachten vallen in goedgekeurd verlof, of in het weekend rond een verlofweek. Zoek een ruil en spreek die af met je collega.</p>
     <div class="plist">${inV.map(([s,a])=>`<div class="prow wzrij${s===wz.datum?' on':''}" data-wzrij="${s}" role="button" tabindex="0" aria-label="Ruil zoeken voor ${esc(fmtLang(s))}"><div><b>${esc(fmtLang(s))}</b><span>${esc(wn(a))}</span></div><button type="button" class="btn${s===wz.datum?' primary':''}" data-wzin="${s}">${s===wz.datum?'Geselecteerd':'Ruil zoeken'}</button></div>`).join('')}</div></div>`;
   else if(wz.p&&eig.length) vw=`<p class="muted" style="margin:0;font-size:.88rem">Geen wachten van ${esc(wz.p)} tijdens verlof.</p>`;
@@ -3961,20 +4011,24 @@ function renderWissel(){
   if(!ps.length) h+=`<p class="muted" style="margin:0">Er staan nog geen toekomstige wachten in het rooster.</p>`;
 
   if(r){
-    h+=`<div><h4 class="lbl">Ruilen: ${esc(r.p)} geeft ${esc(wn(r.code))} op ${esc(fmtW(r.s))}</h4>${r.ruil.length?`<label class="wzalle"><input type="checkbox" class="wzchk" id="wzAlle"${r.ruil.slice(0,100).every(x=>wz.sel.has(x.q+'|'+x.s2))?' checked':''}> Alle ${Math.min(100,r.ruil.length)} voorstellen selecteren</label><div style="display:grid;gap:5px">${r.ruil.slice(0,100).map(x=>`<div class="sugg${wz.sel.has(x.q+'|'+x.s2)?' on':''}"><input type="checkbox" class="wzchk" id="wzc-${esc(x.q)}-${x.s2}" data-wzs="${esc(x.q)}|${x.s2}"${wz.sel.has(x.q+'|'+x.s2)?' checked':''} aria-label="Voorstel kiezen"><label for="wzc-${esc(x.q)}-${x.s2}" style="flex:1"><b>${esc(x.q)}</b> neemt ${esc(wn(r.code))} op ${esc(fmtW(r.s))} · <b>${esc(r.p)}</b> neemt ${esc(wn(x.c2))} van ${esc(x.q)} op ${esc(fmtW(x.s2))}${!x.zelfS?` <span class="tag">${esc(wSoort(x.c2,x.s2))}</span>`:''}${x.warn?`<br><span class="muted" style="font-size:.85em">${esc(x.warn)}</span>`:''}</label>${!collega&&dOf(x.s2).key===dOf(r.s).key?`<button class="btn" data-wzx="${esc(x.q)}|${x.s2}"${DIS()}>Doorvoeren</button>`:''}</div>`).join('')}</div>${r.ruil.length<5&&(wz.zelfde==='code'||(wz.zelfde==='type'&&PROB.has(r.code)))?`<div class="bar" style="margin-top:6px"><span class="muted" style="font-size:.88rem">Weinig mogelijkheden of dringend?</span><button class="btn" id="wzBreder">Breder zoeken</button></div>`:''}`:`<p class="muted" style="margin:0">Geen ruil gevonden.${(wz.zelfde==='code'||(wz.zelfde==='type'&&PROB.has(r.code)))?' <button class="btn" id="wzBreder">Breder zoeken</button>':''}</p>`}</div>`;
-    if(r.ketens.length){ const open=r.ruil.length<5||r.ketens.some(k=>wz.sel.has(ketKey(k)));
+    h+=`<div><h4 class="lbl">Ruilen: ${esc(r.p)} geeft ${esc(wn(r.code))} op ${esc(fmtW(r.s))}</h4>${r.ruil.length?`<label class="wzalle"><input type="checkbox" class="wzchk" id="wzAlle"${r.ruil.slice(0,100).every(x=>aan(x.q+'|'+x.s2))?' checked':''}> Alle ${Math.min(100,r.ruil.length)} voorstellen selecteren${r.ruil.length>5?' <span class="muted" style="font-weight:400;margin-left:6px">(scroll voor meer)</span>':''}</label><div class="wzlijst">${r.ruil.slice(0,100).map(x=>`<div class="sugg${aan(x.q+'|'+x.s2)?' on':''}"><input type="checkbox" class="wzchk" id="wzc-${esc(x.q)}-${x.s2}" data-wzs="${esc(x.q)}|${x.s2}"${aan(x.q+'|'+x.s2)?' checked':''} aria-label="Voorstel kiezen"><label for="wzc-${esc(x.q)}-${x.s2}" style="flex:1"><b>${esc(x.q)}</b> neemt ${esc(wn(r.code))} op ${esc(fmtW(r.s))} · <b>${esc(r.p)}</b> neemt ${esc(wn(x.c2))} van ${esc(x.q)} op ${esc(fmtW(x.s2))}${!x.zelfS?` <span class="tag">${esc(wSoort(x.c2,x.s2))}</span>`:''}${x.warn?`<br><span class="muted" style="font-size:.85em">${esc(x.warn)}</span>`:''}</label>${!collega&&dOf(x.s2).key===dOf(r.s).key?`<button class="btn" data-wzx="${esc(x.q)}|${x.s2}"${DIS()}>Doorvoeren</button>`:''}</div>`).join('')}</div>${r.ruil.length<5&&(wz.zelfde==='code'||(wz.zelfde==='type'&&PROB.has(r.code)))?`<div class="bar" style="margin-top:6px"><span class="muted" style="font-size:.88rem">Weinig mogelijkheden of dringend?</span><button class="btn" id="wzBreder">Breder zoeken</button></div>`:''}`:`<p class="muted" style="margin:0">Geen ruil gevonden.${(wz.zelfde==='code'||(wz.zelfde==='type'&&PROB.has(r.code)))?' <button class="btn" id="wzBreder">Breder zoeken</button>':''}</p>`}</div>`;
+    if(r.ketens.length){ const open=r.ruil.length<5||r.ketens.some(k=>aan(ketKey(k)));
       h+=`<details class="wzket"${open?' open':''}><summary><b>Ketenruil met drie</b> · ${r.ketens.length}${r.ketens.length>=80?'+':''} ${r.ketens.length===1?'mogelijkheid':'mogelijkheden'}</summary>
       <p class="muted" style="margin:6px 0;font-size:.85rem">Voor collega's met wie geen rechtstreekse ruil past: een tweede collega neemt hun wacht over, zodat zij de jouwe kunnen doen. Iedereen geeft één wacht en krijgt er één terug.</p>
-      <div style="display:grid;gap:5px">${r.ketens.map(k=>{const key=ketKey(k), id='wzk-'+esc(key.replace(/\|/g,'-')); const on=wz.sel.has(key);
+      <div class="wzlijst">${r.ketens.map(k=>{const key=ketKey(k), id='wzk-'+esc(key.replace(/\|/g,'-')); const on=aan(key);
         return `<div class="sugg${on?' on':''}"><input type="checkbox" class="wzchk" id="${id}" data-wzk="${esc(key)}"${on?' checked':''} aria-label="Ketenvoorstel kiezen"><label for="${id}" style="flex:1">
         <b>${esc(k.q)}</b> neemt ${esc(wn(r.code))} op ${esc(fmtW(r.s))} · <b>${esc(k.r)}</b> neemt ${esc(wn(k.cq))} van ${esc(k.q)} op ${esc(fmtW(k.sq))} · <b>${esc(r.p)}</b> neemt ${esc(wn(k.cr))} van ${esc(k.r)} op ${esc(fmtW(k.sr))}${k.gelijk===2?' <span class="tag">breder</span>':''}${k.warn?`<br><span class="muted" style="font-size:.85em">${esc(k.warn)}</span>`:''}</label></div>`}).join('')}</div></details>`;
     } else if(r.ruil.length<5) h+=`<p class="muted" style="margin:0;font-size:.88rem">Ook geen ketenruil met drie gevonden${wz.zelfde!=='breder'&&PROB.has(r.code)?'; breder zoeken kan er meer opleveren':''}.</p>`;
-    if(r.ruil.length||r.ketens.length) h+=`<div id="wzMail">${wzMailHtml(r)}</div>`;
+    h+=`<div id="wzMail">${wzMailHtml()}</div>`;
     h+=collega?`<p class="muted" style="margin:0;font-size:.85rem">Spreek de wissel af met je collega en geef hem door aan de regulator; die past het rooster aan.</p>`:`<p class="muted" style="margin:0;font-size:.85rem">Doorvoeren kan voor een ruil binnen dezelfde maand; precup en recup worden mee aangepast. Een ruil over twee maanden voer je in het rooster uit met Wisselen.</p>`;
   }
+  else if(wz.keuze.size) h+=`<div id="wzMail">${wzMailHtml()}</div>`;
   h+=`</div></div>`;
   el.innerHTML=h;
-  const rer=()=>{wz.res=null; wz.sel=new Set(); renderWissel()};
+  // lijsten tonen de eerste 5 voorstellen; de rest via scrollen
+  const maat=()=>el.querySelectorAll('.wzlijst').forEach(l=>{const k=l.children; if(k.length>5&&l.offsetParent){l.style.maxHeight=(k[5].offsetTop-k[0].offsetTop-2)+'px'; l.classList.add('scrolt')}});
+  maat(); el.querySelectorAll('details.wzket').forEach(d=>d.addEventListener('toggle',maat));
+  const rer=()=>{wz.res=null; renderWissel()};
   const br=document.getElementById('wzBreder'); if(br) br.onclick=()=>{wz.zelfde=wz.zelfde==='code'?'type':(PROB.has(r.code)?'breder':'type'); wz.venster='jaar'; rer()};
   const mb=document.getElementById('wzMode'); if(mb) mb.onclick=()=>{collegaPreview=!collega; setCollega(!collega)};
   document.getElementById('wzP')?.addEventListener('change',e=>{wz.p=e.target.value; wz.datum=''; rer()});
@@ -3987,13 +4041,16 @@ function renderWissel(){
   document.getElementById('wzW2')?.addEventListener('change',e=>{wz.w2kort=e.target.checked; rer()});
   document.getElementById('wzV')?.addEventListener('change',e=>{wz.venster=e.target.value==='jaar'?'jaar':+e.target.value; rer()});
   bindWzMail();
-  el.querySelectorAll('[data-vmd]').forEach(c=>c.onchange=()=>{const v=new Set(vermijdVan(wz.p)); if(c.checked) v.add(c.dataset.vmd); else v.delete(c.dataset.vmd); zetVermijd(wz.p,[...v]); wz.sel=new Set(); renderWissel()});
-  const al=document.getElementById('wzAlle'); if(al) al.onchange=()=>{const keys=r.ruil.slice(0,100).map(x=>x.q+'|'+x.s2); keys.forEach(k=>al.checked?wz.sel.add(k):wz.sel.delete(k));
-    el.querySelectorAll('.sugg .wzchk').forEach(c=>{c.checked=al.checked; c.closest('.sugg').classList.toggle('on',al.checked)}); const mb=document.getElementById('wzMail'); if(mb){mb.innerHTML=wzMailHtml(r); bindWzMail()}};
-  el.querySelectorAll('.sugg .wzchk').forEach(c=>c.onchange=()=>{const k=c.dataset.wzs; if(c.checked) wz.sel.add(k); else wz.sel.delete(k); c.closest('.sugg')?.classList.toggle('on',c.checked); if(al) al.checked=r.ruil.slice(0,100).every(x=>wz.sel.has(x.q+'|'+x.s2));
-    const mb=document.getElementById('wzMail'); if(mb){mb.innerHTML=wzMailHtml(r); bindWzMail()}});
-  el.querySelectorAll('[data-wzk]').forEach(c=>c.onchange=()=>{const k=c.dataset.wzk; if(c.checked) wz.sel.add(k); else wz.sel.delete(k); c.closest('.sugg')?.classList.toggle('on',c.checked);
-    const mb=document.getElementById('wzMail'); if(mb){mb.innerHTML=wzMailHtml(r); bindWzMail()}});
+  el.querySelectorAll('[data-vmd]').forEach(c=>c.onchange=()=>{const v=new Set(vermijdVan(wz.p)); if(c.checked) v.add(c.dataset.vmd); else v.delete(c.dataset.vmd); zetVermijd(wz.p,[...v]); renderWissel()});
+  const ruilItem=x=>({t:'r',s:r.s,code:r.code,q:x.q,s2:x.s2,c2:x.c2});
+  const ketItem=k=>({t:'k',s:r.s,code:r.code,q:k.q,sq:k.sq,cq:k.cq,r:k.r,sr:k.sr,cr:k.cr});
+  const zet=(key,item,on)=>{if(on) wz.keuze.set(kz(key),item); else wz.keuze.delete(kz(key))};
+  const verversMail=()=>{const mb=document.getElementById('wzMail'); if(mb){mb.innerHTML=wzMailHtml(); bindWzMail()}};
+  const toon=r?r.ruil.slice(0,100):[]; const rMap=new Map(toon.map(x=>[x.q+'|'+x.s2,x])); const kMap=new Map(r?r.ketens.map(k=>[ketKey(k),k]):[]);
+  const al=document.getElementById('wzAlle'); if(al) al.onchange=()=>{toon.forEach(x=>zet(x.q+'|'+x.s2,ruilItem(x),al.checked));
+    el.querySelectorAll('.sugg .wzchk[data-wzs]').forEach(c=>{c.checked=al.checked; c.closest('.sugg').classList.toggle('on',al.checked)}); verversMail()};
+  el.querySelectorAll('.sugg .wzchk[data-wzs]').forEach(c=>c.onchange=()=>{const k=c.dataset.wzs; zet(k,ruilItem(rMap.get(k)),c.checked); c.closest('.sugg')?.classList.toggle('on',c.checked); if(al) al.checked=toon.every(x=>aan(x.q+'|'+x.s2)); verversMail()});
+  el.querySelectorAll('[data-wzk]').forEach(c=>c.onchange=()=>{const k=c.dataset.wzk; zet(k,ketItem(kMap.get(k)),c.checked); c.closest('.sugg')?.classList.toggle('on',c.checked); verversMail()});
   el.querySelectorAll('[data-wzx]').forEach(b=>b.onclick=()=>{const [q,s2]=b.dataset.wzx.split('|'); const a=dOf(r.s), c=dOf(s2);
     const kY=curY,kM=curM; curY=a.y; curM=a.m; voerRuilUit(r.p,a.d,r.code,q,c.d,wachtOp(q,s2)); curY=kY; curM=kM; wz.res=null; renderAll()});
 }
